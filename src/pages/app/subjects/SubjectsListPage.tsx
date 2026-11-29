@@ -20,6 +20,8 @@ import {
   ChevronRight,
   Pencil,
   RotateCcw,
+  ArrowUpDown,
+  Info,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import toast from "react-hot-toast";
@@ -78,14 +80,164 @@ type Subject = {
   gradeLevelTitle?: string;
   gradeLevelId: string;
   isActive: boolean;
-  teachers: Array<{ _id: string; firstName: string; lastName: string }>;
+  teachers: Teacher[];
   children: any[];
   classes: any[];
   createdAt: string;
   updatedAt: string;
 };
 
-type ViewLayout = "ledger" | "grades";
+type SortField = "alphabetical" | "createdAt" | "students" | "teachers";
+type SortDirection = "asc" | "desc";
+
+type RoleInfoConfig = {
+  eyebrow: string;
+  subtitle: string;
+  description: string;
+};
+
+/* ------------------------------------------------- Helpers ------------------------------------------------- */
+
+const ROLE_PAGE_INFO: Record<
+  "student" | "parent" | "teacher" | "admin",
+  RoleInfoConfig
+> = {
+  student: {
+    eyebrow: "Student",
+    subtitle:
+      "Browse your subjects, see who teaches each module, and open course details.",
+    description:
+      "Here you can view available subjects and modules, check assigned teachers and enrollment counts, search or sort the list, and click Open to access your course details and learning materials.",
+  },
+  parent: {
+    eyebrow: "Parent",
+    subtitle:
+      "Explore subjects, check assigned teachers, and open course details.",
+    description:
+      "Here you can browse curriculum subjects and modules, see which teachers are assigned, check student enrollment counts, sort or search subjects, and click Open to inspect course details.",
+  },
+  teacher: {
+    eyebrow: "Teacher",
+    subtitle:
+      "View subjects, check assigned teachers and student counts, and open course details.",
+    description:
+      "This page lists curriculum subjects and modules along with assigned teachers, student counts, and status. Search or sort to find a subject quickly, and click Open to view course details.",
+  },
+  admin: {
+    eyebrow: "Admin",
+    subtitle:
+      "Browse subjects, view assigned teachers, and manage or open course details.",
+    description:
+      "This directory lists all curriculum subjects and modules with assigned teachers, enrolled student counts, and catalog status. Use search or sorting to filter the list, click Open to view subject details, or use Add, Edit, and Delete to manage subjects.",
+  },
+};
+
+const getRolePageInfo = (rawUserType?: string | null): RoleInfoConfig => {
+  const normalized = (rawUserType || "").trim().toLowerCase();
+  if (normalized === "student") return ROLE_PAGE_INFO.student;
+  if (normalized === "parent") return ROLE_PAGE_INFO.parent;
+  if (normalized === "teacher") return ROLE_PAGE_INFO.teacher;
+  if (normalized === "admin" || normalized.includes("admin")) {
+    return ROLE_PAGE_INFO.admin;
+  }
+  return {
+    eyebrow: "Curriculum",
+    subtitle:
+      "Browse subjects, view assigned teachers, and open course details.",
+    description:
+      "This directory lists curriculum subjects and modules along with assigned teachers, student counts, and catalog status. Search or sort the list, and click Open to view subject details.",
+  };
+};
+
+const compareBySubjectName = (
+  a: { name?: string },
+  b: { name?: string },
+): number =>
+  (a.name || "").trim().localeCompare((b.name || "").trim(), undefined, {
+    sensitivity: "base",
+  });
+
+const getCreatedTimestamp = (s: Subject): number => {
+  const raw = s.createdAt || s.updatedAt;
+  if (!raw) return 0;
+  const time = Date.parse(raw);
+  return Number.isNaN(time) ? 0 : time;
+};
+
+const compareSubjects = (
+  a: Subject,
+  b: Subject,
+  sortField: SortField,
+  sortDirection: SortDirection,
+): number => {
+  const dir = sortDirection === "asc" ? 1 : -1;
+
+  if (sortField === "alphabetical") {
+    return compareBySubjectName(a, b) * dir;
+  }
+
+  if (sortField === "createdAt") {
+    const diff = getCreatedTimestamp(a) - getCreatedTimestamp(b);
+    return (diff !== 0 ? diff : compareBySubjectName(a, b)) * dir;
+  }
+
+  if (sortField === "students") {
+    const diff = (a.children?.length ?? 0) - (b.children?.length ?? 0);
+    return (diff !== 0 ? diff : compareBySubjectName(a, b)) * dir;
+  }
+
+  const diff = (a.teachers?.length ?? 0) - (b.teachers?.length ?? 0);
+  return (diff !== 0 ? diff : compareBySubjectName(a, b)) * dir;
+};
+
+const formatTeacherName = (teacher: Partial<Teacher>): string => {
+  const fullName =
+    `${teacher.firstName || ""} ${teacher.lastName || ""}`.trim();
+  return fullName || teacher.email || "Assigned Teacher";
+};
+
+const normalizeTeachers = (
+  rawTeachers: any[] | undefined,
+  knownTeachers: Teacher[],
+): Teacher[] => {
+  if (!Array.isArray(rawTeachers)) return [];
+  const knownById = new Map(knownTeachers.map((t) => [String(t._id), t]));
+  const result: Teacher[] = [];
+  const seen = new Set<string>();
+
+  for (const raw of rawTeachers) {
+    if (!raw) continue;
+    if (typeof raw === "string") {
+      const id = raw.trim();
+      if (!id || seen.has(id)) continue;
+      seen.add(id);
+      const match = knownById.get(id);
+      result.push(
+        match || {
+          _id: id,
+          firstName: "",
+          lastName: "",
+        },
+      );
+      continue;
+    }
+
+    if (typeof raw === "object") {
+      const id = String(raw._id || raw.id || "").trim();
+      if (!id || seen.has(id)) continue;
+      seen.add(id);
+      const match = knownById.get(id);
+      result.push({
+        _id: id,
+        firstName: raw.firstName ?? match?.firstName ?? "",
+        lastName: raw.lastName ?? match?.lastName ?? "",
+        email: raw.email ?? match?.email,
+      });
+    }
+  }
+
+  return result;
+};
 
 /* ------------------------------------------------- Component ------------------------------------------------- */
 
@@ -94,7 +246,10 @@ export default function SubjectsManager() {
   const navigate = useNavigate();
   const token = getCookie("token") || "";
   const userType = getUserType();
-  const isAdmin = userType === "admin";
+  const isAdmin =
+    (userType || "").trim().toLowerCase() === "admin" ||
+    (userType || "").trim().toLowerCase().includes("admin");
+  const roleInfo = getRolePageInfo(userType);
 
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [grades, setGrades] = useState<Grade[]>([]);
@@ -103,15 +258,16 @@ export default function SubjectsManager() {
   const [loadingGrades, setLoadingGrades] = useState(true);
   const [loadingTeachers, setLoadingTeachers] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [showPageInfo, setShowPageInfo] = useState(false);
 
-  const [viewLayout, setViewLayout] = useState<ViewLayout>("ledger");
   const [isAddEditOpen, setIsAddEditOpen] = useState(false);
   const [editingSubject, setEditingSubject] = useState<Subject | null>(null);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [subjectToDelete, setSubjectToDelete] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [search, setSearch] = useState("");
-  const [selectedGrade, setSelectedGrade] = useState<string>("");
+  const [sortField, setSortField] = useState<SortField>("alphabetical");
+  const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
   const [submitted, setSubmitted] = useState(false);
   const [formLoading, setFormLoading] = useState(false);
   const [teacherDropdownOpen, setTeacherDropdownOpen] = useState(false);
@@ -126,6 +282,36 @@ export default function SubjectsManager() {
     teachers: [],
   });
 
+  const normalizeSubjectItem = useCallback(
+    (s: any, teacherCatalog: Teacher[], gradeCatalog: Grade[]): Subject => {
+      const primaryGrade = s.gradeLevel?.[0] || s.grades?.[0];
+      const gradeId =
+        typeof primaryGrade === "string"
+          ? primaryGrade
+          : primaryGrade?._id || primaryGrade?.id || "";
+      const gradeTitle =
+        (typeof primaryGrade === "object" ? primaryGrade?.title : undefined) ||
+        gradeCatalog.find((g) => g._id === gradeId)?.title ||
+        "—";
+
+      return {
+        _id: s._id,
+        name: s.name || "",
+        code: s.code || "",
+        description: s.description,
+        gradeLevelTitle: gradeTitle,
+        gradeLevelId: gradeId,
+        isActive: s.isActive ?? true,
+        teachers: normalizeTeachers(s.teachers, teacherCatalog),
+        children: s.children ?? [],
+        classes: s.classes ?? [],
+        createdAt: s.createdAt,
+        updatedAt: s.updatedAt,
+      };
+    },
+    [],
+  );
+
   /* ---------- Load Subjects ---------- */
   const loadSubjects = useCallback(() => {
     setLoading(true);
@@ -133,24 +319,9 @@ export default function SubjectsManager() {
     dispatch(fetchSubjects())
       .unwrap()
       .then((subjectsFromApi: any[]) => {
-        const normalized: Subject[] = subjectsFromApi.map((s) => {
-          const primaryGrade = s.gradeLevel?.[0] || s.grades?.[0];
-
-          return {
-            _id: s._id,
-            name: s.name,
-            code: s.code,
-            description: s.description,
-            gradeLevelTitle: primaryGrade?.title ?? "—",
-            gradeLevelId: primaryGrade?._id || primaryGrade?.id || "",
-            isActive: s.isActive,
-            teachers: s.teachers ?? [],
-            children: s.children ?? [],
-            classes: s.classes ?? [],
-            createdAt: s.createdAt,
-            updatedAt: s.updatedAt,
-          };
-        });
+        const normalized = subjectsFromApi.map((s) =>
+          normalizeSubjectItem(s, teachers, grades),
+        );
         setSubjects(normalized);
         setLoading(false);
       })
@@ -160,7 +331,7 @@ export default function SubjectsManager() {
         toast.error(msg);
         setLoading(false);
       });
-  }, [dispatch]);
+  }, [dispatch, normalizeSubjectItem, teachers, grades]);
 
   useEffect(() => {
     loadSubjects();
@@ -294,7 +465,7 @@ export default function SubjectsManager() {
 
   const goToStep2 = () => {
     setSubmitted(true);
-    if (!form.name || !form.code || !form.gradeLevel) return;
+    if (!form.name.trim() || !form.code.trim()) return;
     setSubmitted(false);
     setFormStep(2);
   };
@@ -302,17 +473,18 @@ export default function SubjectsManager() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
-    if (!form.name || !form.code || !form.gradeLevel) {
+    if (!form.name.trim() || !form.code.trim()) {
       setFormStep(1);
       return;
     }
     setFormLoading(true);
 
+    const hasGrade = Boolean(form.gradeLevel);
     const payload = {
       name: form.name.trim(),
       code: form.code.trim(),
       description: form.description.trim() || undefined,
-      gradeLevel: [form.gradeLevel],
+      gradeLevel: hasGrade ? [form.gradeLevel] : [],
       teachers: form.teachers,
       isActive: form.isActive,
     };
@@ -323,13 +495,28 @@ export default function SubjectsManager() {
 
     try {
       const result: any = await dispatch(action as any).unwrap();
-      const normalizedResult = {
-        ...result,
-        gradeLevelTitle:
-          grades.find((g) => g._id === result.gradeLevel?.[0])?.title ?? "—",
-        gradeLevelId: result.gradeLevel?.[0] ?? "",
-        teachers: result.teachers || [],
+      const rawSubject = result?.data || result;
+      const mergedRaw = {
+        ...payload,
+        ...rawSubject,
+        createdAt: rawSubject?.createdAt || new Date().toISOString(),
+        teachers:
+          Array.isArray(rawSubject?.teachers) && rawSubject.teachers.length > 0
+            ? rawSubject.teachers
+            : form.teachers,
+        gradeLevel:
+          Array.isArray(rawSubject?.gradeLevel) &&
+          rawSubject.gradeLevel.length > 0
+            ? rawSubject.gradeLevel
+            : hasGrade
+              ? [form.gradeLevel]
+              : [],
       };
+      const normalizedResult = normalizeSubjectItem(
+        mergedRaw,
+        teachers,
+        grades,
+      );
 
       if (editingSubject) {
         setSubjects((prev) =>
@@ -369,57 +556,40 @@ export default function SubjectsManager() {
     }
   };
 
+  const handleSortFieldChange = (nextField: SortField) => {
+    setSortField(nextField);
+    if (
+      nextField === "createdAt" ||
+      nextField === "students" ||
+      nextField === "teachers"
+    ) {
+      setSortDirection("desc");
+    } else {
+      setSortDirection("asc");
+    }
+  };
+
+  const toggleSortDirection = () => {
+    setSortDirection((prev) => (prev === "asc" ? "desc" : "asc"));
+  };
+
   const filteredSubjects = React.useMemo(() => {
     let result = subjects;
-    if (selectedGrade) {
-      result = result.filter((s) => s.gradeLevelId === selectedGrade);
-    }
     const term = search?.trim()?.toLowerCase();
     if (term) {
       result = result.filter((s) => {
         const name = s.name?.toLowerCase() ?? "";
         const code = s.code?.toLowerCase() ?? "";
-        const grade = s.gradeLevelTitle?.toLowerCase() ?? "";
-        return (
-          name.includes(term) || code.includes(term) || grade.includes(term)
-        );
+        return name.includes(term) || code.includes(term);
       });
     }
-    return result;
-  }, [subjects, selectedGrade, search]);
-
-  const groupedByGrade = React.useMemo(() => {
-    const map = new Map<string, { title: string; items: Subject[] }>();
-    for (const subj of filteredSubjects) {
-      const key = subj.gradeLevelId || "unassigned";
-      const label =
-        subj.gradeLevelTitle && subj.gradeLevelTitle !== "—"
-          ? subj.gradeLevelTitle
-          : "General / Unassigned grade";
-      if (!map.has(key)) {
-        map.set(key, { title: label, items: [] });
-      }
-      map.get(key)!.items.push(subj);
-    }
-    return Array.from(map.entries()).map(([key, val]) => ({
-      key,
-      ...val,
-    }));
-  }, [filteredSubjects]);
-
-  const resetFilters = () => {
-    setSearch("");
-    setSelectedGrade("");
-  };
+    return [...result].sort((a, b) =>
+      compareSubjects(a, b, sortField, sortDirection),
+    );
+  }, [subjects, search, sortField, sortDirection]);
 
   const getEmptyMessage = () => {
-    if (search && selectedGrade) {
-      return "No subjects match both your search and selected grade level.";
-    }
     if (search) return "No subjects match your search query.";
-    if (selectedGrade) {
-      return "No subjects are assigned to this grade level yet.";
-    }
     return "No subjects are available yet.";
   };
 
@@ -461,33 +631,22 @@ export default function SubjectsManager() {
   return (
     <div className="page space-y-4 sm:space-y-6">
       <PageHeader
-        eyebrow={isAdmin ? "Admin" : "Curriculum"}
+        eyebrow={roleInfo.eyebrow}
         title="Subjects & modules"
         highlight="modules"
-        subtitle="Browse subjects by grade level, view assigned teachers, and open course details."
+        subtitle={roleInfo.subtitle}
         actions={
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setViewLayout("ledger")}
-                className={`btn !min-h-0 !py-1.5 !px-3 text-xs ${
-                  viewLayout === "ledger" ? "btn-primary" : "btn-secondary"
-                }`}
-              >
-                All subjects
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewLayout("grades")}
-                className={`btn !min-h-0 !py-1.5 !px-3 text-xs ${
-                  viewLayout === "grades" ? "btn-primary" : "btn-secondary"
-                }`}
-              >
-                By grade
-              </button>
-            </div>
-
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowPageInfo((prev) => !prev)}
+              aria-expanded={showPageInfo}
+              aria-label="Toggle page information"
+              className="btn btn-secondary inline-flex items-center gap-1.5"
+            >
+              <Info size={15} />
+              <span>Info</span>
+            </button>
             {isAdmin && (
               <button
                 type="button"
@@ -500,6 +659,31 @@ export default function SubjectsManager() {
           </div>
         }
       />
+
+      {showPageInfo && (
+        <div className="p-3.5 sm:px-4 bg-[var(--row-bg)] border border-[var(--color-card-border)] rounded-2xl flex items-start sm:items-center justify-between gap-3">
+          <div className="flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-[var(--color-muted)]">
+            <Info
+              size={16}
+              className="text-[var(--color-primary)] shrink-0 mt-0.5 sm:mt-0"
+            />
+            <span>
+              <strong className="font-medium text-[var(--color-primary)]">
+                About this page ({roleInfo.eyebrow}):
+              </strong>{" "}
+              {roleInfo.description}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowPageInfo(false)}
+            aria-label="Close page information"
+            className="p-1 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-card)] transition-colors shrink-0"
+          >
+            <X size={14} />
+          </button>
+        </div>
+      )}
 
       {error && subjects.length === 0 && !isInitialLoading && (
         <div className="p-4 bg-[var(--color-danger-bg)] border border-[var(--color-card-border)] rounded-2xl flex items-center justify-between gap-4">
@@ -522,19 +706,19 @@ export default function SubjectsManager() {
           isInitialLoading
             ? "Subjects"
             : `Subjects (${filteredSubjects.length}${
-                search || selectedGrade ? ` of ${subjects.length}` : ""
+                search ? ` of ${subjects.length}` : ""
               })`
         }
         actions={
           <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 w-full sm:w-auto">
-            <div className="relative w-full sm:w-60">
+            <div className="relative w-full sm:w-56">
               <Search
                 size={15}
                 className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-muted)] pointer-events-none"
               />
               <input
                 type="text"
-                placeholder="Search subject, code, grade…"
+                placeholder="Search subject or code…"
                 aria-label="Search subjects"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -542,25 +726,45 @@ export default function SubjectsManager() {
               />
             </div>
 
-            <div className="w-full sm:w-48">
-              <Select
-                value={selectedGrade}
-                onChange={(e) => setSelectedGrade(e.target.value)}
-                className="form-input w-full !min-h-0 !py-1.5 text-sm"
-              >
-                <option value="">All grade levels</option>
-                {grades.map((g) => (
-                  <option key={g._id} value={g._id}>
-                    {g.title}
-                  </option>
-                ))}
-              </Select>
-            </div>
+            <div className="flex items-center gap-1.5 w-full sm:w-auto">
+              <div className="w-full sm:w-44">
+                <Select
+                  aria-label="Sort subjects by"
+                  value={sortField}
+                  onChange={(e) =>
+                    handleSortFieldChange(e.target.value as SortField)
+                  }
+                  className="form-input w-full !min-h-0 !py-1.5 text-sm"
+                >
+                  <option value="alphabetical">Alphabetical (A–Z)</option>
+                  <option value="createdAt">Latest created</option>
+                  <option value="students">Student count</option>
+                  <option value="teachers">Teacher count</option>
+                </Select>
+              </div>
 
-            {(search || selectedGrade) && (
               <button
                 type="button"
-                onClick={resetFilters}
+                onClick={toggleSortDirection}
+                aria-label={`Sort order: ${
+                  sortDirection === "asc" ? "Ascending" : "Descending"
+                }`}
+                title={
+                  sortDirection === "asc"
+                    ? "Ascending (click for Descending)"
+                    : "Descending (click for Ascending)"
+                }
+                className="btn btn-secondary !min-h-0 !py-1.5 !px-2.5 text-xs inline-flex items-center gap-1 shrink-0"
+              >
+                <ArrowUpDown size={13} />
+                <span>{sortDirection === "asc" ? "Asc" : "Desc"}</span>
+              </button>
+            </div>
+
+            {search && (
+              <button
+                type="button"
+                onClick={() => setSearch("")}
                 className="btn btn-secondary !min-h-0 !py-1.5 !px-3 text-xs"
               >
                 Reset
@@ -576,16 +780,14 @@ export default function SubjectsManager() {
           </div>
         ) : filteredSubjects.length === 0 ? (
           <EmptyState title="No subjects found" text={getEmptyMessage()} />
-        ) : viewLayout === "ledger" ? (
+        ) : (
           <>
             {/* Mobile card list */}
             <div className="md:hidden divide-y divide-[var(--color-card-border)]">
               {filteredSubjects.map((subject) => {
                 const teachersLabel =
                   subject.teachers.length > 0
-                    ? subject.teachers
-                        .map((t) => `${t.firstName} ${t.lastName}`.trim())
-                        .join(", ")
+                    ? subject.teachers.map(formatTeacherName).join(", ")
                     : "Unassigned";
 
                 return (
@@ -600,10 +802,6 @@ export default function SubjectsManager() {
                         </p>
                         <p className="text-xs text-[var(--color-muted)] mt-0.5">
                           {subject.code}
-                          {subject.gradeLevelTitle &&
-                          subject.gradeLevelTitle !== "—"
-                            ? ` · ${subject.gradeLevelTitle}`
-                            : ""}
                         </p>
                       </div>
                       <StatusPill
@@ -631,7 +829,6 @@ export default function SubjectsManager() {
                 <thead>
                   <tr className="text-left">
                     <th className="py-2 pr-4">Subject</th>
-                    <th className="py-2 px-4">Grade</th>
                     <th className="py-2 px-4">Teachers</th>
                     <th className="py-2 px-4 whitespace-nowrap">Students</th>
                     <th className="py-2 px-4 whitespace-nowrap">Status</th>
@@ -644,9 +841,7 @@ export default function SubjectsManager() {
                   {filteredSubjects.map((subject) => {
                     const teachersLabel =
                       subject.teachers.length > 0
-                        ? subject.teachers
-                            .map((t) => `${t.firstName} ${t.lastName}`.trim())
-                            .join(", ")
+                        ? subject.teachers.map(formatTeacherName).join(", ")
                         : "Unassigned";
 
                     return (
@@ -660,9 +855,6 @@ export default function SubjectsManager() {
                               {subject.code}
                             </div>
                           </div>
-                        </td>
-                        <td className="py-3 px-4 whitespace-nowrap text-[var(--color-muted)]">
-                          {subject.gradeLevelTitle}
                         </td>
                         <td className="py-3 px-4">
                           <div className="inline-flex items-center gap-2 align-middle">
@@ -690,63 +882,6 @@ export default function SubjectsManager() {
               </table>
             </div>
           </>
-        ) : (
-          <div className="divide-y divide-[var(--color-card-border)]">
-            {groupedByGrade.map((group, idx) => (
-              <section
-                key={group.key}
-                className={`space-y-3 ${
-                  idx === 0
-                    ? "pb-5"
-                    : idx === groupedByGrade.length - 1
-                      ? "pt-5"
-                      : "py-5"
-                }`}
-              >
-                <div className="flex items-baseline justify-between gap-2">
-                  <div>
-                    <h2 className="text-base font-semibold text-[var(--color-primary)]">
-                      {group.title}
-                    </h2>
-                    <p className="text-xs text-[var(--color-muted)]">
-                      {group.items.length}{" "}
-                      {group.items.length === 1 ? "subject" : "subjects"}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="rounded-2xl border border-[var(--color-card-border)] bg-[var(--row-bg)] divide-y divide-[var(--color-card-border)] px-4">
-                  {group.items.map((subject) => (
-                    <div
-                      key={subject._id}
-                      className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                    >
-                      <div className="min-w-0 space-y-0.5">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-medium text-sm text-[var(--color-primary)]">
-                            {subject.name}
-                          </span>
-                          <span className="text-[11px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-[var(--color-card)] border border-[var(--color-card-border)] text-[var(--color-muted)]">
-                            {subject.code}
-                          </span>
-                          <StatusPill
-                            status={subject.isActive ? "active" : "inactive"}
-                          />
-                        </div>
-                        {subject.description && (
-                          <p className="text-xs text-[var(--color-muted)] truncate">
-                            {subject.description}
-                          </p>
-                        )}
-                      </div>
-
-                      {renderSubjectActions(subject)}
-                    </div>
-                  ))}
-                </div>
-              </section>
-            ))}
-          </div>
         )}
       </Panel>
 
@@ -804,7 +939,7 @@ export default function SubjectsManager() {
                         className="form-input w-full"
                         placeholder="e.g. Further Mathematics"
                       />
-                      {submitted && !form.name && (
+                      {submitted && !form.name.trim() && (
                         <p className="text-[var(--color-danger)] text-xs font-medium">
                           Title is required
                         </p>
@@ -822,7 +957,7 @@ export default function SubjectsManager() {
                         className="form-input w-full"
                         placeholder="MTH201"
                       />
-                      {submitted && !form.code && (
+                      {submitted && !form.code.trim() && (
                         <p className="text-[var(--color-danger)] text-xs font-medium">
                           Code is required
                         </p>
@@ -830,26 +965,31 @@ export default function SubjectsManager() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="form-label block">Grade level</label>
+                      <div className="flex items-center justify-between gap-2">
+                        <label className="form-label block">
+                          Grade level{" "}
+                          <span className="text-[var(--color-muted)] font-normal">
+                            (optional)
+                          </span>
+                        </label>
+                      </div>
                       <Select
                         name="gradeLevel"
                         value={form.gradeLevel}
                         onChange={handleChange}
-                        required
                         className="form-input w-full"
                       >
-                        <option value="">Select grade</option>
+                        <option value="">No grade / General (optional)</option>
                         {grades.map((g) => (
                           <option key={g._id} value={g._id}>
                             {g.title}
                           </option>
                         ))}
                       </Select>
-                      {submitted && !form.gradeLevel && (
-                        <p className="text-[var(--color-danger)] text-xs font-medium">
-                          Grade level is required
-                        </p>
-                      )}
+                      <p className="text-[11px] text-[var(--color-muted)]">
+                        Leave blank to create a general subject not tied to a
+                        specific grade level.
+                      </p>
                     </div>
 
                     <div className="flex flex-col-reverse sm:flex-row gap-2.5 pt-2">
@@ -876,7 +1016,10 @@ export default function SubjectsManager() {
                   <>
                     <div className="relative space-y-1.5">
                       <label className="form-label block">
-                        Assign teachers
+                        Assign teachers{" "}
+                        <span className="text-[var(--color-muted)] font-normal">
+                          (optional)
+                        </span>
                       </label>
                       <button
                         type="button"
@@ -893,7 +1036,7 @@ export default function SubjectsManager() {
                           }
                         >
                           {form.teachers.length === 0
-                            ? "Select teachers…"
+                            ? "Select teachers (optional)…"
                             : `${form.teachers.length} teacher${
                                 form.teachers.length === 1 ? "" : "s"
                               } selected`}
@@ -921,9 +1064,7 @@ export default function SubjectsManager() {
                                     : "text-[var(--color-primary)] hover:bg-[var(--row-bg)]/60"
                                 }`}
                               >
-                                <span>
-                                  {teacher.firstName} {teacher.lastName}
-                                </span>
+                                <span>{formatTeacherName(teacher)}</span>
                                 {isSelected && <Check size={14} />}
                               </button>
                             );
@@ -938,7 +1079,12 @@ export default function SubjectsManager() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="form-label block">Syllabus notes</label>
+                      <label className="form-label block">
+                        Syllabus notes{" "}
+                        <span className="text-[var(--color-muted)] font-normal">
+                          (optional)
+                        </span>
+                      </label>
                       <textarea
                         name="description"
                         value={form.description}

@@ -41,13 +41,17 @@ export type Permission =
   | "pay_fees"            // lesson fees, subscriptions, payment history
   | "add_students"        // parents add children
   | "view_child_profile"  // "My profile" with enrolled children / subjects
-  | "teach_live";         // host a live class
+  | "teach_live"          // host a live class
+  | "manage_bank_accounts"  // admin: add / edit / remove the school's bank accounts
+  | "review_payments"       // admin: approve / reject bank-transfer receipts
+  | "submit_bank_transfer"  // parent: upload transfer receipts for their children
+  | "manage_payment_methods"; // admin: switch Paystack / bank transfer / both
 
 export const PERMISSIONS: Record<Role, Permission[]> = {
-  admin: ["manage_users", "view_reports", "manage_awards", "manage_classes", "manage_subjects", "view_grades", "teach_live"],
+  admin: ["manage_users", "view_reports", "manage_awards", "manage_classes", "manage_subjects", "view_grades", "teach_live", "manage_bank_accounts", "review_payments", "manage_payment_methods"],
   teacher: ["manage_awards", "manage_classes", "teach_live"],
   student: ["view_grades", "pay_fees", "view_child_profile"],
-  parent: ["view_grades", "pay_fees", "add_students", "view_child_profile"],
+  parent: ["view_grades", "pay_fees", "add_students", "view_child_profile", "submit_bank_transfer"],
 };
 
 export const can = (role: string | null | undefined, permission: Permission): boolean =>

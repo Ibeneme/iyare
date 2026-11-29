@@ -1,3 +1,4 @@
+// src/pages/NotificationsManager.tsx
 import { getCookie } from "../../../utils/cookies";
 import Select from "../../../components/ui/Select";
 import { useEffect, useState, useCallback, useMemo } from "react";
@@ -169,14 +170,14 @@ export default function NotificationsManager() {
       : "broadcast";
 
     return (
-      <div className="flex flex-col h-full justify-between space-y-5">
-        <div className="space-y-5">
-          <div className="pb-4 border-b border-[var(--color-card-border)] flex items-start justify-between gap-3">
-            <div className="min-w-0 space-y-1.5">
-              <span className="text-[11px] uppercase tracking-wide px-2.5 py-0.5 rounded-full bg-[var(--row-bg)] text-[var(--color-muted)] font-medium inline-block">
+      <div className="flex flex-col h-full justify-between space-y-4">
+        <div className="space-y-3.5">
+          <div className="pb-3 border-b border-[var(--color-card-border)] flex items-start justify-between gap-2.5">
+            <div className="min-w-0 space-y-1">
+              <span className="text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-[var(--row-bg)] text-[var(--color-muted)] font-medium inline-block">
                 {typeLabel}
               </span>
-              <h2 className="text-lg sm:text-xl font-semibold text-[var(--color-primary)] leading-snug">
+              <h2 className="text-base sm:text-lg font-semibold text-[var(--color-primary)] leading-snug">
                 {notification.title}
               </h2>
             </div>
@@ -184,29 +185,33 @@ export default function NotificationsManager() {
           </div>
 
           <div>
-            <span className="form-label block mb-1.5">Message</span>
-            <div className="p-4 rounded-2xl bg-[var(--row-bg)] border border-[var(--color-card-border)] text-sm text-[var(--color-primary)] leading-relaxed whitespace-pre-wrap break-words">
+            <span className="form-label block mb-1 text-xs">Message</span>
+            <div className="p-3 rounded-xl bg-[var(--row-bg)] border border-[var(--color-card-border)] text-xs sm:text-sm text-[var(--color-primary)] leading-relaxed whitespace-pre-wrap break-words">
               {notification.description ||
                 "No description provided for this notification."}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="p-3.5 rounded-2xl bg-[var(--row-bg)] border border-[var(--color-card-border)] flex items-center gap-3">
-              <Avatar name={typeLabel} size={28} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div className="p-2.5 rounded-xl bg-[var(--row-bg)] border border-[var(--color-card-border)] flex items-center gap-2.5">
+              <Avatar name={typeLabel} size={24} />
               <div className="min-w-0">
-                <span className="form-label block">Category</span>
-                <span className="font-medium text-sm text-[var(--color-primary)] capitalize truncate block">
+                <span className="text-[11px] text-[var(--color-muted)] block">
+                  Category
+                </span>
+                <span className="font-medium text-xs sm:text-sm text-[var(--color-primary)] capitalize truncate block">
                   {typeLabel}
                 </span>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-[var(--row-bg)] border border-[var(--color-card-border)] flex items-center gap-3">
-              <Clock size={16} className="text-[var(--color-muted)] shrink-0" />
+            <div className="p-2.5 rounded-xl bg-[var(--row-bg)] border border-[var(--color-card-border)] flex items-center gap-2.5">
+              <Clock size={15} className="text-[var(--color-muted)] shrink-0" />
               <div className="min-w-0">
-                <span className="form-label block">Received</span>
-                <span className="font-medium text-sm text-[var(--color-primary)] truncate block">
+                <span className="text-[11px] text-[var(--color-muted)] block">
+                  Received
+                </span>
+                <span className="font-medium text-xs sm:text-sm text-[var(--color-primary)] truncate block">
                   {new Date(notification.createdAt).toLocaleString("en-NG", {
                     dateStyle: "medium",
                     timeStyle: "short",
@@ -217,7 +222,7 @@ export default function NotificationsManager() {
           </div>
 
           {(hasSubject || isClassSchedule) && (
-            <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <div className="flex flex-col sm:flex-row gap-2 pt-0.5">
               {hasSubject && (
                 <button
                   type="button"
@@ -227,9 +232,9 @@ export default function NotificationsManager() {
                       notification.meta!.subjectName,
                     )
                   }
-                  className="btn btn-primary flex-1 justify-center inline-flex items-center gap-2"
+                  className="btn btn-primary flex-1 !min-h-0 !py-2 text-xs justify-center inline-flex items-center gap-1.5"
                 >
-                  <BookOpen size={15} />
+                  <BookOpen size={14} />
                   <span>View {notification.meta!.subjectName}</span>
                 </button>
               )}
@@ -238,9 +243,9 @@ export default function NotificationsManager() {
                 <button
                   type="button"
                   onClick={() => goToClass(notification.meta?.subjectId)}
-                  className="btn btn-secondary flex-1 justify-center inline-flex items-center gap-2"
+                  className="btn btn-secondary flex-1 !min-h-0 !py-2 text-xs justify-center inline-flex items-center gap-1.5"
                 >
-                  <Calendar size={15} />
+                  <Calendar size={14} />
                   <span>View class</span>
                 </button>
               )}
@@ -248,12 +253,12 @@ export default function NotificationsManager() {
           )}
         </div>
 
-        <div className="pt-4 border-t border-[var(--color-card-border)] flex items-center justify-between text-xs text-[var(--color-muted)]">
-          <span className="inline-flex items-center gap-1.5">
-            <Info size={13} /> Notification record
+        <div className="pt-3 border-t border-[var(--color-card-border)] flex items-center justify-between text-[11px] text-[var(--color-muted)]">
+          <span className="inline-flex items-center gap-1">
+            <Info size={12} /> Notification record
           </span>
           <span className="inline-flex items-center gap-1 text-[var(--color-primary)] font-medium">
-            <Check size={14} /> Delivered
+            <Check size={13} /> Delivered
           </span>
         </div>
       </div>
@@ -261,7 +266,7 @@ export default function NotificationsManager() {
   };
 
   return (
-    <div className="page space-y-4 sm:space-y-6">
+    <div className="page space-y-3 sm:space-y-4">
       <PageHeader
         eyebrow="Inbox"
         title="Notifications"
@@ -272,7 +277,7 @@ export default function NotificationsManager() {
             {getCookie("userType") === "parent" && (
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="btn btn-secondary !min-h-0 !py-2 !px-3 text-xs"
                 onClick={() => navigate("/app/notifications/preferences")}
               >
                 Alert settings
@@ -282,9 +287,9 @@ export default function NotificationsManager() {
               <button
                 type="button"
                 onClick={handleMarkAllRead}
-                className="btn btn-primary inline-flex items-center gap-1.5"
+                className="btn btn-primary !min-h-0 !py-2 !px-3 text-xs inline-flex items-center gap-1.5"
               >
-                <CheckCheck size={15} />
+                <CheckCheck size={14} />
                 <span>Mark all read ({unreadCount})</span>
               </button>
             )}
@@ -301,10 +306,10 @@ export default function NotificationsManager() {
               })`
         }
         actions={
-          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 w-full sm:w-auto">
-            <div className="relative w-full sm:w-60">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 w-full sm:w-auto">
+            <div className="relative w-full sm:w-52">
               <Search
-                size={15}
+                size={14}
                 className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-muted)] pointer-events-none"
               />
               <input
@@ -313,15 +318,15 @@ export default function NotificationsManager() {
                 aria-label="Search notifications"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="form-input w-full !pl-9 !min-h-0 !py-1.5 text-sm"
+                className="form-input w-full !pl-8 !min-h-0 !py-1.5 text-xs sm:text-sm"
               />
             </div>
 
-            <div className="w-full sm:w-44">
+            <div className="w-full sm:w-40">
               <Select
                 value={selectedType}
                 onChange={(e) => setSelectedType(e.target.value)}
-                className="form-input w-full !min-h-0 !py-1.5 text-sm"
+                className="form-input w-full !min-h-0 !py-1.5 text-xs sm:text-sm"
               >
                 <option value="">All types</option>
                 {availableTypes.map((t) => (
@@ -336,7 +341,7 @@ export default function NotificationsManager() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="btn btn-secondary !min-h-0 !py-1.5 !px-3 text-xs"
+                className="btn btn-secondary !min-h-0 !py-1.5 !px-2.5 text-xs"
               >
                 Reset
               </button>
@@ -345,16 +350,16 @@ export default function NotificationsManager() {
         }
       >
         {loading && notifications.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-14 gap-3 text-[var(--color-muted)]">
-            <Loader2 className="w-7 h-7 animate-spin text-[var(--color-primary)]" />
+          <div className="flex flex-col items-center justify-center py-10 gap-2.5 text-[var(--color-muted)]">
+            <Loader2 className="w-6 h-6 animate-spin text-[var(--color-primary)]" />
             <p className="text-xs font-medium">Loading notifications…</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
             {/* Left List */}
-            <div className="lg:col-span-5 rounded-2xl border border-[var(--color-card-border)] bg-[var(--color-card)] max-h-[640px] overflow-y-auto divide-y divide-[var(--color-card-border)]">
+            <div className="lg:col-span-5 rounded-xl border border-[var(--color-card-border)] bg-[var(--color-card)] max-h-[540px] overflow-y-auto divide-y divide-[var(--color-card-border)]">
               {filteredNotifications.length === 0 ? (
-                <div className="py-12 px-4">
+                <div className="py-10 px-4">
                   <EmptyState
                     title="No notifications"
                     text={getEmptyMessage()}
@@ -373,24 +378,24 @@ export default function NotificationsManager() {
                       key={notification._id}
                       type="button"
                       onClick={() => handleSelectNotification(notification)}
-                      className={`w-full text-left p-4 transition-colors flex items-start justify-between gap-3 group ${
+                      className={`w-full text-left px-3 py-2.5 transition-colors flex items-center justify-between gap-2 group ${
                         isSelected
                           ? "bg-[var(--row-bg)]"
                           : "hover:bg-[var(--row-bg)]/60"
                       }`}
                     >
-                      <div className="min-w-0 flex-1 space-y-1">
+                      <div className="min-w-0 flex-1 space-y-0.5">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] uppercase tracking-wide text-[var(--color-muted)] font-medium truncate">
+                          <span className="text-[10px] uppercase tracking-wide text-[var(--color-muted)] font-medium truncate">
                             {typeLabel}
                           </span>
                           <div className="flex items-center gap-1.5 shrink-0">
                             {!notification.isRead && (
-                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--color-primary)] text-[var(--color-brand-fg)]">
+                              <span className="text-[9px] font-semibold px-1.5 py-0.2 rounded-full bg-[var(--color-primary)] text-[var(--color-brand-fg)]">
                                 New
                               </span>
                             )}
-                            <span className="text-xs text-[var(--color-muted)]">
+                            <span className="text-[11px] text-[var(--color-muted)]">
                               {new Date(
                                 notification.createdAt,
                               ).toLocaleDateString("en-NG", {
@@ -402,7 +407,7 @@ export default function NotificationsManager() {
                         </div>
 
                         <h4
-                          className={`text-sm truncate ${
+                          className={`text-xs sm:text-sm truncate leading-snug ${
                             !notification.isRead || isSelected
                               ? "font-semibold text-[var(--color-primary)]"
                               : "font-medium text-[var(--color-primary)]"
@@ -411,15 +416,15 @@ export default function NotificationsManager() {
                           {notification.title}
                         </h4>
 
-                        <p className="text-xs text-[var(--color-muted)] line-clamp-2">
+                        <p className="text-[11px] text-[var(--color-muted)] truncate">
                           {notification.description ||
                             "No preview description."}
                         </p>
                       </div>
 
                       <ChevronRight
-                        size={16}
-                        className="text-[var(--color-muted)] group-hover:text-[var(--color-primary)] shrink-0 mt-1"
+                        size={14}
+                        className="text-[var(--color-muted)] group-hover:text-[var(--color-primary)] shrink-0"
                       />
                     </button>
                   );
@@ -428,11 +433,11 @@ export default function NotificationsManager() {
             </div>
 
             {/* Right Detail Pane (Desktop) */}
-            <div className="hidden lg:block lg:col-span-7 rounded-2xl border border-[var(--color-card-border)] bg-[var(--color-card)] p-6 sticky top-6 min-h-[460px]">
+            <div className="hidden lg:block lg:col-span-7 rounded-xl border border-[var(--color-card-border)] bg-[var(--color-card)] p-4 sm:p-5 sticky top-4 min-h-[380px]">
               {selectedNotification ? (
                 <DetailContent notification={selectedNotification} />
               ) : (
-                <div className="py-16">
+                <div className="py-12">
                   <EmptyState
                     title="Select a notification"
                     text="Choose a message on the left to read its full details and actions."
@@ -462,20 +467,20 @@ export default function NotificationsManager() {
               transition={{ duration: 0.16, ease: "easeOut" }}
               className="relative bg-[var(--color-card)] border border-[var(--color-card-border)] rounded-t-3xl sm:rounded-3xl shadow-[var(--shadow-elevated)] w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden"
             >
-              <div className="px-5 py-4 border-b border-[var(--color-card-border)] flex items-center justify-between gap-4 shrink-0">
-                <h3 className="text-base font-semibold text-[var(--color-primary)] truncate">
+              <div className="px-4 py-3 border-b border-[var(--color-card-border)] flex items-center justify-between gap-3 shrink-0">
+                <h3 className="text-sm sm:text-base font-semibold text-[var(--color-primary)] truncate">
                   Notification details
                 </h3>
                 <button
                   type="button"
                   onClick={handleCloseMobileDetail}
                   aria-label="Close notification details"
-                  className="p-2 rounded-xl text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
+                  className="p-1.5 rounded-xl text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
                 >
-                  <X size={18} />
+                  <X size={16} />
                 </button>
               </div>
-              <div className="overflow-y-auto flex-1 px-5 py-4">
+              <div className="overflow-y-auto flex-1 px-4 py-3.5">
                 <DetailContent notification={selectedNotification} />
               </div>
             </motion.div>

@@ -89,8 +89,11 @@ export interface Student {
   expiryGraceEndsAt: ISODate | null;
   adminGraceUntil: ISODate | null;
   adminGraceDuration: GraceDuration | null;
+  /** Manual bank-transfer flow (see ManualPayment). */
+  enrollmentStatus?: EnrollmentStatus;
 }
 export type Ward = Student;
+export type EnrollmentStatus = "not_enrolled" | "pending" | "enrolled";
 
 // ───────── Academic structure ─────────
 export interface Grade {
@@ -304,6 +307,16 @@ export interface PlatformAnnouncement {
 }
 export interface PlatformSettings {
   trial: { enabled: boolean; days: number };
+  payments?: { mode: PaymentMode; updatedAt?: ISODate | null };
+}
+
+/** Admin switch for how parents can pay. */
+export type PaymentMode = "paystack" | "bank_transfer" | "both";
+/** GET /api/platform-settings/payment-methods */
+export interface PaymentMethods {
+  mode: PaymentMode;
+  paystack: boolean;
+  bankTransfer: boolean;
 }
 
 export interface AppNotification {
@@ -318,6 +331,52 @@ export interface AppNotification {
 
 /** Shape of the server's error envelope. */
 export interface ApiErrorBody { success?: false; message?: string; error?: string; maintenance?: boolean; readOnly?: boolean }
+
+// ───────── Manual bank transfers ─────────
+/** GET /api/bank-accounts (admin) or /api/bank-accounts/active (parent: only the first three fields). */
+export interface BankAccount {
+  _id: Id;
+  bankName: string;
+  accountNumber: string;
+  accountName: string;
+  isActive?: boolean;
+  createdAt?: ISODate;
+  updatedAt?: ISODate;
+}
+export type BankAccountInput = Pick<BankAccount, "bankName" | "accountNumber" | "accountName"> & { isActive?: boolean };
+
+export type ManualPaymentStatus = "pending" | "approved" | "rejected";
+
+export interface PaymentReceipt {
+  _id: Id;
+  url: string;
+  fileName: string;
+  mimeType: string;
+  size: number;
+}
+
+export interface ManualPayment {
+  _id: Id;
+  parentId: Id | Pick<Parent, "_id" | "firstName" | "lastName" | "email" | "phoneNumber">;
+  studentIds: Array<
+    | Id
+    | (Pick<Student, "_id" | "firstName" | "lastName"> &
+        Partial<Pick<Student, "email" | "enrollmentStatus" | "isPaid" | "isSubscribed" | "gradeId">>)
+  >;
+  bankAccountId: Id | null;
+  bankAccountSnapshot?: Pick<BankAccount, "bankName" | "accountNumber" | "accountName">;
+  amount: number | null;
+  currency: Currency;
+  payerNote: string;
+  receipts: PaymentReceipt[];
+  status: ManualPaymentStatus;
+  reviewedBy?: Id | Pick<Admin, "_id" | "firstName" | "lastName" | "email"> | null;
+  reviewedAt: ISODate | null;
+  reviewNote: string;
+  durationDays: number | null;
+  createdAt: ISODate;
+  updatedAt: ISODate;
+}
 
 // ───────── Awards (admin-issued, with perks) ─────────
 export type PerkKind = "none" | "free_month" | "discount" | "custom";

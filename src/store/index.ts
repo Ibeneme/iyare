@@ -24,6 +24,8 @@ import pricing from "./features/pricing/pricing.slice";
 import checkout from "./features/payments/checkout.slice";
 import transactions from "./features/payments/transactions.slice";
 import lessonFees from "./features/payments/lessonFees.slice";
+import bankAccounts from "./features/payments/bankAccounts.slice";
+import manualPayments from "./features/payments/manualPayments.slice";
 import access from "./features/access/access.slice";
 // Work, platform
 import tasks from "./features/tasks/tasks.slice";
@@ -39,7 +41,7 @@ export const store = configureStore({
     session, auth, users, accounts, superAdmin, wards,
     grades, subjects, groups, resources, awards,
     sessions, classes, adminClasses, classroom,
-    pricing, checkout, transactions, lessonFees, access,
+    pricing, checkout, transactions, lessonFees, access, bankAccounts, manualPayments,
     tasks, announcements, platform, notifications, settings, awardGrants, notificationPrefs,
   },
 });

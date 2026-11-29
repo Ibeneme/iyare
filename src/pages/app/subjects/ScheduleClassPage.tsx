@@ -15,6 +15,7 @@ import {
   GraduationCap,
   Search,
   Mail,
+  Info,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import DateInput from "../../../components/ui/DateInput";
@@ -30,6 +31,7 @@ import {
   SubjectStudentInfo,
   TeacherInfo,
 } from "../../../store/features/classes/classes.slice";
+import { getUserType } from "../../../utils/userType";
 import { PageHeader, Panel, StatusPill, Avatar } from "../../../components/ui";
 
 /* ---------- Recurring schedule types (mirrors backend Class model) ---------- */
@@ -73,6 +75,78 @@ export interface ClassFormState {
   schedules: ScheduleItem[];
 }
 
+type ScheduleRoleInfo = {
+  roleLabel: string;
+  createSubtitle: string;
+  editSubtitle: string;
+  description: string;
+};
+
+const SCHEDULE_ROLE_INFO: Record<
+  "student" | "parent" | "teacher" | "admin",
+  ScheduleRoleInfo
+> = {
+  student: {
+    roleLabel: "Student",
+    createSubtitle:
+      "Review class session details, teachers, and schedule rules for this subject.",
+    editSubtitle:
+      "Review updated session details, assigned teachers, and schedule rules.",
+    description:
+      "This page shows class session setup details, assigned teachers, student/parent notification scope, and recurring or specific-date schedule rules for the subject.",
+  },
+  parent: {
+    roleLabel: "Parent",
+    createSubtitle:
+      "Review class session timing, teachers, and student/parent alert scope.",
+    editSubtitle:
+      "Review updated session timing, teachers, and schedule rules.",
+    description:
+      "This page shows how class sessions are scheduled—including whether a session is general or for specific students, which teachers are assigned, and when classes repeat.",
+  },
+  teacher: {
+    roleLabel: "Teacher",
+    createSubtitle:
+      "Set up class teachers, general or specific student audience, and recurring or one-off schedule rules.",
+    editSubtitle:
+      "Update session title, assigned teachers, audience scope, or schedule rules.",
+    description:
+      "Here you can configure a class session's title, assign teachers, choose General (all students in the subject) or Specific student(s), and define Daily, Weekly, Monthly, or Specific dates rules.",
+  },
+  admin: {
+    roleLabel: "Admin",
+    createSubtitle:
+      "Assign teachers, schedule a general or student-specific class, and alert enrolled students and their parents.",
+    editSubtitle:
+      "Update the session title, assigned teachers, audience scope, or schedule rules.",
+    description:
+      "Here you can create or edit class sessions, assign lead and supporting teachers, choose General vs. Specific student(s) (which controls student and parent notifications), and manage one or more schedule rules.",
+  },
+};
+
+const getScheduleRoleInfo = (rawType?: string | null): ScheduleRoleInfo => {
+  const normalized = (rawType || "").trim().toLowerCase();
+  if (normalized === "student") return SCHEDULE_ROLE_INFO.student;
+  if (normalized === "parent") return SCHEDULE_ROLE_INFO.parent;
+  if (normalized === "teacher") return SCHEDULE_ROLE_INFO.teacher;
+  if (
+    normalized === "admin" ||
+    normalized === "superadmin" ||
+    normalized.includes("admin")
+  ) {
+    return SCHEDULE_ROLE_INFO.admin;
+  }
+  return {
+    roleLabel: "Schedule",
+    createSubtitle:
+      "Set up class teachers, general or specific student audience, and schedule rules.",
+    editSubtitle:
+      "Update the session title, assigned teachers, audience scope, or schedule rules.",
+    description:
+      "This page lets you configure class session details, teacher assignments, student/parent audience scope, and recurring or specific-date schedule rules.",
+  };
+};
+
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 const FREQUENCY_OPTIONS: { value: Frequency; label: string }[] = [
@@ -105,6 +179,17 @@ export const makeEmptyClassForm = (): ClassFormState => ({
   schedules: [makeEmptySchedule()],
 });
 
+const getOptionalGradeTitle = (subjectData: any): string => {
+  const firstGrade =
+    (Array.isArray(subjectData?.gradeLevel) && subjectData.gradeLevel[0]) ||
+    (Array.isArray(subjectData?.grades) && subjectData.grades[0]) ||
+    null;
+
+  if (!firstGrade) return "";
+  if (typeof firstGrade === "string") return firstGrade.trim();
+  return String(firstGrade?.title || firstGrade?.name || "").trim();
+};
+
 const isActiveEntity = (item: any): boolean => {
   if (!item) return false;
   if (typeof item === "string") return Boolean(item.trim());
@@ -132,7 +217,9 @@ const extractIdsFromList = (rawItems: any[] | undefined): string[] => {
   );
 };
 
-const normalizeTeachersList = (rawTeachers: any[] | undefined): TeacherInfo[] => {
+const normalizeTeachersList = (
+  rawTeachers: any[] | undefined,
+): TeacherInfo[] => {
   if (!Array.isArray(rawTeachers)) return [];
   const map = new Map<string, TeacherInfo>();
 
@@ -415,6 +502,9 @@ export default function ScheduleClassPage() {
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
 
+  const userType = getUserType();
+  const roleInfo = getScheduleRoleInfo(userType);
+
   const subjectId =
     params.subjectId || params.id || searchParams.get("subjectId") || "";
   const classId = params.classId || searchParams.get("classId") || "";
@@ -431,6 +521,7 @@ export default function ScheduleClassPage() {
   const [existingClass, setExistingClass] = useState<any | null>(null);
   const [loadingInitial, setLoadingInitial] = useState<boolean>(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [showPageInfo, setShowPageInfo] = useState<boolean>(false);
 
   const [form, setForm] = useState<ClassFormState>(makeEmptyClassForm());
   const [submitted, setSubmitted] = useState<boolean>(false);
@@ -466,11 +557,7 @@ export default function ScheduleClassPage() {
         if (!active) return;
 
         setSubjectName(subjectData?.name || "");
-        setGradeTitle(
-          subjectData?.gradeLevel?.[0]?.title ||
-            subjectData?.grades?.[0]?.title ||
-            "",
-        );
+        setGradeTitle(getOptionalGradeTitle(subjectData));
 
         const subjectTeachers = normalizeTeachersList(subjectData?.teachers);
         const allTeachers = normalizeTeachersList(
@@ -485,7 +572,6 @@ export default function ScheduleClassPage() {
         const mergedTeachers = Array.from(mergedTeachersMap.values());
         setAvailableTeachers(mergedTeachers);
 
-        // Merge any subject.children fallback if fetchSubjectStudents returned empty
         const mergedStudents: SubjectStudentInfo[] =
           studentsList.length > 0
             ? studentsList
@@ -913,10 +999,20 @@ export default function ScheduleClassPage() {
   };
 
   const handleBack = () => {
-    if (subjectId) {
+    const canGoBack =
+      typeof window !== "undefined" &&
+      window.history.length > 1 &&
+      window.history.state &&
+      typeof window.history.state.idx === "number"
+        ? window.history.state.idx > 0
+        : typeof window !== "undefined" && window.history.length > 1;
+
+    if (canGoBack) {
+      navigate(-1);
+    } else if (subjectId) {
       navigate(`/app/subjects/${subjectId}`);
     } else {
-      navigate(-1);
+      navigate("/app/subjects");
     }
   };
 
@@ -1035,10 +1131,48 @@ export default function ScheduleClassPage() {
           <span>Back to subject</span>
         </button>
 
-        {isEditing && existingClass?.status && (
-          <StatusPill status={existingClass.status} />
-        )}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowPageInfo((prev) => !prev)}
+            aria-expanded={showPageInfo}
+            aria-label="Toggle page information"
+            className="btn btn-secondary !min-h-0 !py-1.5 !px-3 text-xs inline-flex items-center gap-1.5"
+          >
+            <Info size={14} />
+            <span>Info</span>
+          </button>
+
+          {isEditing && existingClass?.status && (
+            <StatusPill status={existingClass.status} />
+          )}
+        </div>
       </div>
+
+      {showPageInfo && (
+        <div className="p-3.5 sm:px-4 bg-[var(--row-bg)] border border-[var(--color-card-border)] rounded-2xl flex items-start sm:items-center justify-between gap-3">
+          <div className="flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-[var(--color-muted)]">
+            <Info
+              size={16}
+              className="text-[var(--color-primary)] shrink-0 mt-0.5 sm:mt-0"
+            />
+            <span>
+              <strong className="font-medium text-[var(--color-primary)]">
+                About this page ({roleInfo.roleLabel}):
+              </strong>{" "}
+              {roleInfo.description}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowPageInfo(false)}
+            aria-label="Close page information"
+            className="p-1 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-card)] transition-colors shrink-0"
+          >
+            <X size={14} />
+          </button>
+        </div>
+      )}
 
       <PageHeader
         eyebrow={
@@ -1050,11 +1184,7 @@ export default function ScheduleClassPage() {
         }
         title={isEditing ? "Edit scheduled class" : "Schedule a class"}
         highlight={isEditing ? "scheduled class" : "class"}
-        subtitle={
-          isEditing
-            ? "Update the session title, assigned teachers, audience scope, or schedule rules."
-            : "Assign teachers, schedule a general class for everyone in the subject or a specific class for selected students, and alert their parents."
-        }
+        subtitle={isEditing ? roleInfo.editSubtitle : roleInfo.createSubtitle}
       />
 
       {loadingInitial ? (
@@ -1546,6 +1676,16 @@ export default function ScheduleClassPage() {
                       </span>
                       <span className="text-xs font-medium text-[var(--color-primary)]">
                         {subjectName}
+                      </span>
+                    </div>
+                  )}
+                  {gradeTitle && (
+                    <div className="py-2 flex items-center justify-between gap-2">
+                      <span className="text-xs text-[var(--color-muted)]">
+                        Grade
+                      </span>
+                      <span className="text-xs font-medium text-[var(--color-primary)]">
+                        {gradeTitle}
                       </span>
                     </div>
                   )}

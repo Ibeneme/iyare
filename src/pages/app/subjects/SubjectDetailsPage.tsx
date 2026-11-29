@@ -37,6 +37,7 @@ import {
   GraduationCap,
   ChevronDown,
   ChevronUp,
+  Info,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import toast from "react-hot-toast";
@@ -169,6 +170,63 @@ interface ResourceRecord {
   description?: string;
   createdAt?: string;
 }
+
+type SubjectRoleInfo = {
+  roleLabel: string;
+  subtitle: string;
+  description: string;
+};
+
+const SUBJECT_ROLE_INFO: Record<
+  "student" | "parent" | "teacher" | "admin",
+  SubjectRoleInfo
+> = {
+  student: {
+    roleLabel: "Student",
+    subtitle: "View class sessions, join lessons, and check course resources.",
+    description:
+      "Here you can check scheduled class sessions, click a session to open the live lesson view, and switch between Assignments, Notes, and Announcements under Course resources.",
+  },
+  parent: {
+    roleLabel: "Parent",
+    subtitle: "View class schedules and check subject resources.",
+    description:
+      "Here you can review class session schedules for this subject and browse posted Assignments, Notes, and Announcements in Course resources.",
+  },
+  teacher: {
+    roleLabel: "Teacher",
+    subtitle: "Manage your assigned class sessions and post course resources.",
+    description:
+      "Here you can view and manage class sessions assigned to you, start or edit sessions, and add, edit, or delete Assignments, Notes, and Announcements for this subject.",
+  },
+  admin: {
+    roleLabel: "Admin",
+    subtitle:
+      "Manage class sessions, resources, assigned teachers, and students.",
+    description:
+      "Here you can manage all class sessions and recordings, post or edit Assignments, Notes, and Announcements, assign or remove teachers and students, or delete the subject.",
+  },
+};
+
+const getSubjectRoleInfo = (rawType?: string | null): SubjectRoleInfo => {
+  const normalized = (rawType || "").trim().toLowerCase();
+  if (normalized === "student") return SUBJECT_ROLE_INFO.student;
+  if (normalized === "parent") return SUBJECT_ROLE_INFO.parent;
+  if (normalized === "teacher") return SUBJECT_ROLE_INFO.teacher;
+  if (
+    normalized === "admin" ||
+    normalized === "superadmin" ||
+    normalized.includes("admin")
+  ) {
+    return SUBJECT_ROLE_INFO.admin;
+  }
+  return {
+    roleLabel: "Subject",
+    subtitle: "Course sessions and resources.",
+    description:
+      "Here you can view class sessions for this subject and browse Assignments, Notes, and Announcements under Course resources.",
+  };
+};
 
 const resourceIcons: Record<ResourceType, typeof ClipboardList> = {
   assignment: ClipboardList,
@@ -524,6 +582,7 @@ export default function SubjectDetails() {
   const isTeacher = type === "teacher";
   const canManage = isAdmin || isTeacher;
   const currentUser = getCurrentUserIdentity();
+  const roleInfo = getSubjectRoleInfo(type);
 
   const usersState = useSelector(
     (state: RootState) =>
@@ -573,6 +632,7 @@ export default function SubjectDetails() {
 
   const [isDeleteSubjectOpen, setIsDeleteSubjectOpen] = useState(false);
   const [deletingSubject, setDeletingSubject] = useState(false);
+  const [showPageInfo, setShowPageInfo] = useState(false);
 
   const [recordingsClass, setRecordingsClass] =
     useState<ClassSessionRecord | null>(null);
@@ -1618,17 +1678,55 @@ export default function SubjectDetails() {
           <span>Back</span>
         </button>
 
-        {isAdmin && subject && !subjectError && (
+        <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => setIsDeleteSubjectOpen(true)}
-            className="btn btn-danger !min-h-0 !py-1.5 !px-3 text-xs inline-flex items-center gap-1.5"
+            onClick={() => setShowPageInfo((prev) => !prev)}
+            aria-expanded={showPageInfo}
+            aria-label="Toggle page information"
+            className="btn btn-secondary !min-h-0 !py-1.5 !px-3 text-xs inline-flex items-center gap-1.5"
           >
-            <Trash2 size={14} />
-            <span>Delete subject</span>
+            <Info size={14} />
+            <span>Info</span>
           </button>
-        )}
+
+          {isAdmin && subject && !subjectError && (
+            <button
+              type="button"
+              onClick={() => setIsDeleteSubjectOpen(true)}
+              className="btn btn-danger !min-h-0 !py-1.5 !px-3 text-xs inline-flex items-center gap-1.5"
+            >
+              <Trash2 size={14} />
+              <span>Delete subject</span>
+            </button>
+          )}
+        </div>
       </div>
+
+      {showPageInfo && (
+        <div className="p-3.5 sm:px-4 bg-[var(--row-bg)] border border-[var(--color-card-border)] rounded-2xl flex items-start sm:items-center justify-between gap-3">
+          <div className="flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-[var(--color-muted)]">
+            <Info
+              size={16}
+              className="text-[var(--color-primary)] shrink-0 mt-0.5 sm:mt-0"
+            />
+            <span>
+              <strong className="font-medium text-[var(--color-primary)]">
+                About this page ({roleInfo.roleLabel}):
+              </strong>{" "}
+              {roleInfo.description}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowPageInfo(false)}
+            aria-label="Close page information"
+            className="p-1 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-card)] transition-colors shrink-0"
+          >
+            <X size={14} />
+          </button>
+        </div>
+      )}
 
       {subject && !subjectError && (
         <PageHeader
@@ -1637,7 +1735,7 @@ export default function SubjectDetails() {
           }
           title={subjectDisplayName}
           highlight={subjectDisplayName}
-          subtitle={subject.description || "Course sessions and resources."}
+          subtitle={subject.description || roleInfo.subtitle}
           actions={<StatusPill status={isActive ? "active" : "inactive"} />}
         />
       )}

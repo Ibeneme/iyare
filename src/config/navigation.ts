@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import {
   BookOpen, CalendarDays, Bell, CreditCard, ClipboardList, GraduationCap, Users, UserCog,
   UserRound, FileBarChart,Settings, Award, School, Baby, Star,
-  KanbanSquare, Receipt, Tag, Megaphone, ShieldCheck, Crown, Users2,
+  KanbanSquare, Receipt, Tag, Megaphone, ShieldCheck, Crown, Users2, Landmark, BadgeCheck,
 } from "lucide-react";
 import { PATHS } from "../routes/paths";
 import type { Role } from "./roles";
@@ -45,12 +45,15 @@ export const NAV_ITEMS: NavItem[] = [
   { title: "My tasks",      icon: KanbanSquare,  path: PATHS.tasks,         roles: ["teacher", "admin"] },
   { title: "My children",   icon: Users2,        path: PATHS.wards,         roles: ["parent"] },
   { title: "Payments",      icon: Receipt,       path: PATHS.transactions,  roles: ["parent", "admin"] },
+  { title: "Bank transfer", icon: Landmark,      path: PATHS.bankTransfer,  roles: ["parent"] },
+  { title: "Payment approvals", icon: BadgeCheck, path: PATHS.paymentApprovals, roles: ["admin"] },
   { title: "Reports",       icon: FileBarChart,  path: PATHS.reports,       roles: ["admin"] },
   {
     title: "Platform", icon: ShieldCheck, roles: ["admin"],
     children: [
       { title: "Task tracker",  icon: KanbanSquare, path: PATHS.taskTracker,         roles: ["admin"] },
       { title: "Pricing",       icon: Tag,          path: PATHS.pricingAdmin,        roles: ["admin"] },
+      { title: "Bank accounts", icon: Landmark,     path: PATHS.bankAccountsAdmin,   roles: ["admin"] },
       { title: "Access & trial",icon: ShieldCheck,  path: PATHS.accessAdmin,         roles: ["admin"] },
       { title: "Announcements", icon: Megaphone,    path: PATHS.announcementsAdmin,  roles: ["admin"] },
       { title: "Super Admin",   icon: Crown,        path: PATHS.superAdmin,          roles: ["admin"], superOnly: true },
