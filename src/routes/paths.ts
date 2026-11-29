@@ -66,6 +66,10 @@ export const PATHS = {
   announcementsAdmin: "/app/admin/announcements",
   accessAdmin: "/app/admin/access",
   superAdmin: "/app/admin/super",
+  // Manual bank transfers
+  bankTransfer: "/app/bank-transfer",
+  bankAccountsAdmin: "/app/admin/bank-accounts",
+  paymentApprovals: "/app/admin/payment-approvals",
 } as const;
 
 /** Old URLs that still work (bookmarks, emails) and where they now go. */

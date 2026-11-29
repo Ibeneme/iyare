@@ -10,6 +10,8 @@ import AppLayout from "./components/layout/AppLayout";
 import AssignmentsPage from "./pages/app/assignments/AssignmentsPage";
 import AwardFormPage from "./pages/app/awards/AwardFormPage";
 import AwardsHubPage from "./pages/app/awards/AwardsHubPage";
+import BankAccountsPage from "./pages/app/admin/BankAccountsPage";
+import BankTransferPage from "./pages/app/payments/BankTransferPage";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import CareersPage from "./Landing/Careers/CareersPage";
 import ClassDetailsPage from "./pages/app/classes/ClassDetailsPage";
@@ -30,6 +32,7 @@ import NotFoundPage from "./Landing/NotFound/NotFoundPage";
 import NotificationPreferencesPage from "./pages/app/notifications/NotificationPreferencesPage";
 import NotificationsPage from "./pages/app/notifications/NotificationsPage";
 import { PATHS, LEGACY_REDIRECTS } from "./routes/paths";
+import PaymentApprovalsPage from "./pages/app/admin/PaymentApprovalsPage";
 import PaymentStatusPage from "./pages/app/subscriptions/PaymentStatusPage";
 import PaymentsPage from "./pages/app/payments/PaymentsPage";
 import PlansPage from "./Landing/Pricing/PlansPage";
@@ -236,19 +239,11 @@ function App() {
         <Route element={<ProtectedRoute />}>
           <Route
             path="/app/subjects/:id/classes/:classId/edit"
-            element={
-              <InApp>
-                <ScheduleClassPage />
-              </InApp>
-            }
+            element={<ScheduleClassPage />}
           />
           <Route
             path="/app/subjects/:id/classes/new"
-            element={
-              <InApp>
-                <ScheduleClassPage />
-              </InApp>
-            }
+            element={<ScheduleClassPage />}
           />
           <Route
             path={PATHS.account}
@@ -377,6 +372,14 @@ function App() {
           <Route element={<RoleRoute allow={["parent"]} />}>
             <Route path={PATHS.addStudent} element={<AddStudentPage />} />
             <Route
+              path={PATHS.bankTransfer}
+              element={
+                <InApp>
+                  <BankTransferPage />
+                </InApp>
+              }
+            />
+            <Route
               path={PATHS.notificationPrefs}
               element={
                 <InApp>
@@ -444,6 +447,22 @@ function App() {
               element={
                 <InApp>
                   <AccessPage />
+                </InApp>
+              }
+            />
+            <Route
+              path={PATHS.bankAccountsAdmin}
+              element={
+                <InApp>
+                  <BankAccountsPage />
+                </InApp>
+              }
+            />
+            <Route
+              path={PATHS.paymentApprovals}
+              element={
+                <InApp>
+                  <PaymentApprovalsPage />
                 </InApp>
               }
             />

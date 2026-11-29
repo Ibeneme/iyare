@@ -1,3 +1,4 @@
+// src/pages/GradesManagement.tsx
 import { useNavigate } from "react-router-dom";
 import { PATHS, buildPath } from "../../../routes/paths";
 import React, { useEffect, useState, useMemo } from "react";
@@ -10,7 +11,6 @@ import {
   X,
   User,
   Lock,
-  Layers,
   Search,
   AlertTriangle,
   ChevronRight,
@@ -258,7 +258,7 @@ const GradesManagement: React.FC = () => {
     subjectsCache[gradeId]?.length || 0;
 
   return (
-    <div className="page space-y-4 sm:space-y-6">
+    <div className="page space-y-3 sm:space-y-4">
       <PageHeader
         eyebrow={isAdmin ? "Admin" : "Curriculum"}
         title="Grades & levels"
@@ -273,9 +273,9 @@ const GradesManagement: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate(PATHS.gradeNew)}
-              className="btn btn-primary inline-flex items-center gap-2"
+              className="btn btn-primary !min-h-0 !py-2 !px-3.5 text-xs sm:text-sm inline-flex items-center gap-1.5"
             >
-              <Plus size={16} /> Add level
+              <Plus size={15} /> Add level
             </button>
           ) : undefined
         }
@@ -290,10 +290,10 @@ const GradesManagement: React.FC = () => {
               })`
         }
         actions={
-          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 w-full sm:w-auto">
-            <div className="relative w-full sm:w-64">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 w-full sm:w-auto">
+            <div className="relative w-full sm:w-56">
               <Search
-                size={15}
+                size={14}
                 className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-muted)] pointer-events-none"
               />
               <input
@@ -302,7 +302,7 @@ const GradesManagement: React.FC = () => {
                 aria-label="Search levels"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="form-input w-full !pl-9 !min-h-0 !py-1.5 text-sm"
+                className="form-input w-full !pl-8 !min-h-0 !py-1.5 text-xs sm:text-sm"
               />
             </div>
 
@@ -311,12 +311,12 @@ const GradesManagement: React.FC = () => {
                 <button
                   type="button"
                   onClick={toggleSelectAll}
-                  className="btn btn-secondary !min-h-0 !py-1.5 !px-3 text-xs inline-flex items-center gap-1.5"
+                  className="btn btn-secondary !min-h-0 !py-1.5 !px-2.5 text-xs inline-flex items-center gap-1.5"
                 >
                   {allVisibleSelected ? (
-                    <CheckSquare size={14} />
+                    <CheckSquare size={13} />
                   ) : (
-                    <Square size={14} />
+                    <Square size={13} />
                   )}
                   <span>{allVisibleSelected ? "Unmark all" : "Mark all"}</span>
                 </button>
@@ -326,16 +326,16 @@ const GradesManagement: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setSelectedIds([])}
-                      className="btn btn-secondary !min-h-0 !py-1.5 !px-3 text-xs"
+                      className="btn btn-secondary !min-h-0 !py-1.5 !px-2.5 text-xs"
                     >
                       Clear ({selectedIds.length})
                     </button>
                     <button
                       type="button"
                       onClick={() => setIsBulkDeleteOpen(true)}
-                      className="btn btn-danger !min-h-0 !py-1.5 !px-3 text-xs inline-flex items-center gap-1.5"
+                      className="btn btn-danger !min-h-0 !py-1.5 !px-2.5 text-xs inline-flex items-center gap-1.5"
                     >
-                      <Trash2 size={14} />
+                      <Trash2 size={13} />
                       <span>Delete ({selectedIds.length})</span>
                     </button>
                   </>
@@ -346,8 +346,8 @@ const GradesManagement: React.FC = () => {
         }
       >
         {loading ? (
-          <div className="flex flex-col items-center justify-center py-14 gap-3 text-[var(--color-muted)]">
-            <Loader2 className="w-7 h-7 animate-spin text-[var(--color-primary)]" />
+          <div className="flex flex-col items-center justify-center py-10 gap-2.5 text-[var(--color-muted)]">
+            <Loader2 className="w-6 h-6 animate-spin text-[var(--color-primary)]" />
             <p className="text-xs font-medium">Loading levels…</p>
           </div>
         ) : filteredGrades.length === 0 ? (
@@ -360,7 +360,7 @@ const GradesManagement: React.FC = () => {
             }
           />
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="rounded-xl border border-[var(--color-card-border)] bg-[var(--color-card)] divide-y divide-[var(--color-card-border)] overflow-hidden">
             {filteredGrades.map((grade) => {
               const isChecked = selectedIds.includes(grade._id);
               const subjectCount = getSubjectCount(grade._id);
@@ -368,98 +368,91 @@ const GradesManagement: React.FC = () => {
               return (
                 <div
                   key={grade._id}
-                  className={`rounded-2xl border p-4 sm:p-5 flex flex-col justify-between bg-[var(--color-card)] transition-colors ${
+                  className={`px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between gap-3 transition-colors ${
                     isChecked
-                      ? "border-[var(--color-primary)] bg-[var(--row-bg)]/60"
-                      : "border-[var(--color-card-border)]"
+                      ? "bg-[var(--row-bg)]/80"
+                      : "hover:bg-[var(--row-bg)]/45"
                   }`}
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 min-w-0">
-                        {isAdmin && (
-                          <button
-                            type="button"
-                            onClick={() => toggleSelect(grade._id)}
-                            aria-label={
-                              isChecked
-                                ? `Unmark ${grade.title}`
-                                : `Mark ${grade.title}`
-                            }
-                            aria-pressed={isChecked}
-                            className="p-1.5 rounded-lg bg-[var(--row-bg)] text-[var(--color-primary)] hover:opacity-80 transition-opacity shrink-0"
-                          >
-                            {isChecked ? (
-                              <CheckSquare size={15} />
-                            ) : (
-                              <Square
-                                size={15}
-                                className="text-[var(--color-muted)]"
-                              />
-                            )}
-                          </button>
+                  <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+                    {isAdmin && (
+                      <button
+                        type="button"
+                        onClick={() => toggleSelect(grade._id)}
+                        aria-label={
+                          isChecked
+                            ? `Unmark ${grade.title}`
+                            : `Mark ${grade.title}`
+                        }
+                        aria-pressed={isChecked}
+                        className="p-1 rounded-md text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
+                      >
+                        {isChecked ? (
+                          <CheckSquare size={15} />
+                        ) : (
+                          <Square
+                            size={15}
+                            className="text-[var(--color-muted)]"
+                          />
                         )}
-                        <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wide px-2.5 py-0.5 rounded-full bg-[var(--row-bg)] text-[var(--color-muted)] font-medium">
-                          <Layers size={12} />
-                          <span>Level</span>
-                        </span>
-                      </div>
+                      </button>
+                    )}
 
-                      {isAdmin ? (
-                        <div className="flex items-center gap-1 shrink-0">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              navigate(
-                                buildPath(PATHS.gradeEdit, { id: grade._id }),
-                              )
-                            }
-                            aria-label="Edit level"
-                            className="p-1.5 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors"
-                          >
-                            <Edit2 size={14} />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => openDelete(grade)}
-                            aria-label="Delete level"
-                            className="p-1.5 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-danger)] hover:bg-[var(--color-danger-bg)] transition-colors"
-                          >
-                            <Trash2 size={14} />
-                          </button>
-                        </div>
-                      ) : (
-                        <Lock
-                          size={14}
-                          className="text-[var(--color-muted)] shrink-0"
-                        />
-                      )}
-                    </div>
-
-                    <div>
-                      <h3 className="font-semibold text-base text-[var(--color-primary)] leading-snug">
+                    <div className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center sm:gap-4">
+                      <span className="font-semibold text-xs sm:text-sm text-[var(--color-primary)] truncate shrink-0 sm:min-w-[120px]">
                         {grade.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[var(--color-muted)] mt-1 line-clamp-2 leading-relaxed">
-                        {grade.description ||
-                          "No description provided for this level."}
-                      </p>
+                      </span>
+                      <span className="text-xs text-[var(--color-muted)] truncate">
+                        {grade.description || "No description"}
+                      </span>
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-[var(--color-card-border)] flex items-center justify-between gap-2 text-xs">
-                    <span className="text-[var(--color-muted)] font-medium">
-                      {subjectCount}{" "}
-                      {subjectCount === 1 ? "subject" : "subjects"}
-                    </span>
+                  <div className="flex items-center gap-2 sm:gap-3 shrink-0">
                     <button
                       type="button"
                       onClick={() => openView(grade)}
-                      className="inline-flex items-center gap-1 font-medium text-[var(--color-primary)] hover:opacity-80 transition-opacity"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-muted)] hover:text-[var(--color-primary)] px-2 py-1 rounded-lg hover:bg-[var(--row-bg)] transition-colors"
                     >
-                      <span>Subjects</span>
-                      <ChevronRight size={14} />
+                      <span className="hidden xs:inline sm:inline">
+                        {subjectCount}{" "}
+                        {subjectCount === 1 ? "subject" : "subjects"}
+                      </span>
+                      <span className="text-[var(--color-primary)] inline-flex items-center gap-0.5">
+                        <span>Subjects</span>
+                        <ChevronRight size={13} />
+                      </span>
                     </button>
+
+                    {isAdmin ? (
+                      <div className="flex items-center gap-0.5 border-l border-[var(--color-card-border)] pl-2">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            navigate(
+                              buildPath(PATHS.gradeEdit, { id: grade._id }),
+                            )
+                          }
+                          aria-label="Edit level"
+                          className="p-1.5 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors"
+                        >
+                          <Edit2 size={13} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openDelete(grade)}
+                          aria-label="Delete level"
+                          className="p-1.5 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-danger)] hover:bg-[var(--color-danger-bg)] transition-colors"
+                        >
+                          <Trash2 size={13} />
+                        </button>
+                      </div>
+                    ) : (
+                      <Lock
+                        size={13}
+                        className="text-[var(--color-muted)] shrink-0"
+                      />
+                    )}
                   </div>
                 </div>
               );

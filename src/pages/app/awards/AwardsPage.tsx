@@ -1,3 +1,4 @@
+// src/pages/AwardsList.tsx
 import Select from "../../../components/ui/Select";
 import { getCookie } from "../../../utils/cookies";
 import React, { useState, useEffect, useCallback } from "react";
@@ -14,7 +15,8 @@ import {
   ClassData as ReduxClassData,
 } from "../../../store/features/classes/legacyAdminClasses.slice";
 import Loader from "../../../components/common/Loader";
-import bgAwards from "../../../assets/images/admin/awards/bgAwards.png";
+import { PageHeader, Panel, EmptyState, Avatar } from "../../../components/ui";
+import { Award as AwardIcon, Plus, Pencil, Trash2, X } from "lucide-react";
 
 interface EnrolledStudent {
   _id: string;
@@ -27,6 +29,7 @@ interface Award {
   description?: string;
   courseId?: string;
   studentId?: string;
+  createdAt?: string;
   course?: {
     title: string;
   };
@@ -34,6 +37,7 @@ interface Award {
     name?: any;
   };
 }
+
 const months = [
   "January",
   "February",
@@ -48,6 +52,17 @@ const months = [
   "November",
   "December",
 ];
+
+const formatAwardDate = (raw?: string) => {
+  if (!raw) return null;
+  const parsed = new Date(raw);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return parsed.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+};
 
 const AwardsList: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -130,7 +145,7 @@ const AwardsList: React.FC = () => {
   const handleCreateFormChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
+    >,
   ) => {
     const { name, value } = e.target;
     if (name === "description" && value.length > 1000) {
@@ -147,7 +162,7 @@ const AwardsList: React.FC = () => {
           title: selectedCourse.title || "",
         });
         const classesForCourse = teacherClasses.filter(
-          (cls) => cls.courseId?._id === value
+          (cls) => cls.courseId?._id === value,
         );
         const uniqueStudents = new Map<string, EnrolledStudent>();
         classesForCourse.forEach((cls) => {
@@ -159,7 +174,7 @@ const AwardsList: React.FC = () => {
                   name: student.name,
                 });
               }
-            }
+            },
           );
         });
         setStudentsForSelectedCourse(Array.from(uniqueStudents.values()));
@@ -167,7 +182,7 @@ const AwardsList: React.FC = () => {
       }
     } else if (name === "studentId") {
       const selectedStudent = studentsForSelectedCourse.find(
-        (s) => s._id === value
+        (s) => s._id === value,
       );
       if (selectedStudent) {
         setStudentData({
@@ -180,7 +195,7 @@ const AwardsList: React.FC = () => {
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-    isEdit = false
+    isEdit = false,
   ) => {
     const { name, value } = e.target;
     const truncated =
@@ -282,281 +297,323 @@ const AwardsList: React.FC = () => {
 
   const uniqueCourses = Array.from(
     new Map(
-      teacherClasses.map((cls) => [cls.courseId?._id, cls.courseId])
-    ).values()
+      teacherClasses.map((cls) => [cls.courseId?._id, cls.courseId]),
+    ).values(),
   ).filter(Boolean);
 
   return (
-    <div className="page">
-      <div className="space-y-6">
-        {/* Header */}
-        <header className="page-header">
-          <div>
-            <h1 className="page-title">Awards</h1>
-            <p className="page-subtitle max-w-2xl">
-              Recognise outstanding performance, improvement and contribution.
-            </p>
-          </div>
-          {isTeacher && (
-            <button onClick={() => setIsCreateModalOpen(true)} className="btn-primary">
-              Create award
+    <div className="page space-y-4 sm:space-y-6">
+      <PageHeader
+        eyebrow="Recognition"
+        title="Awards"
+        highlight="Awards"
+        subtitle="Recognise outstanding performance, improvement, and contribution across classes."
+        actions={
+          isTeacher ? (
+            <button
+              type="button"
+              onClick={() => setIsCreateModalOpen(true)}
+              className="btn btn-primary inline-flex items-center gap-2"
+            >
+              <Plus size={16} />
+              <span>Issue award</span>
             </button>
-          )}
-        </header>
+          ) : undefined
+        }
+      />
 
-        {/* Error */}
-        {error && (
-          <div className="mb-6 p-4 bg-[var(--color-danger-bg)] border border-[var(--color-card-border)] text-[var(--color-danger)] rounded-lg text-sm">
-            {error}
-          </div>
-        )}
+      {error && (
+        <div className="px-4 py-3 rounded-xl bg-[var(--color-danger-bg)] border border-[var(--color-card-border)] text-[var(--color-danger)] text-sm flex items-center justify-between gap-3">
+          <span>{error}</span>
+          <button
+            type="button"
+            onClick={() => setError(null)}
+            aria-label="Dismiss error"
+            className="p-1 rounded-lg hover:bg-black/10 transition-colors shrink-0"
+          >
+            <X size={15} />
+          </button>
+        </div>
+      )}
 
-        {/* Awards Grid */}
+      <Panel
+        title={loading ? "Issued awards" : `Issued awards (${awards.length})`}
+      >
         {loading ? (
-          <Loader />
-        ) : awards.length === 0 ? (
-          <div className="card text-center py-12">
-            <p className="text-[var(--color-muted)]">No awards yet.</p>
+          <div className="py-10">
+            <Loader />
           </div>
+        ) : awards.length === 0 ? (
+          <EmptyState
+            title="No awards yet"
+            text="Recognition and student awards will appear here once issued."
+          />
         ) : (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {awards.map((award) => (
-              <div
-                key={award._id}
-                className="bg-[var(--color-card)] card overflow-hidden"
-              >
-                {editingId === award._id ? (
-                  <div className="p-5 space-y-3">
-                    <input
-                      type="text"
-                      name="title"
-                      value={editAward.title || ""}
-                      onChange={(e) => handleChange(e, true)}
-                      className="w-full px-3 py-2 border border-[var(--color-card-border)] rounded-xl focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent"
-                      placeholder="Award Title"
-                    />
-                    <textarea
-                      name="description"
-                      value={editAward.description || ""}
-                      onChange={(e) => handleChange(e, true)}
-                      maxLength={1000}
-                      className="w-full px-3 py-2 border border-[var(--color-card-border)] rounded-xl h-24 resize-none focus:ring-2 focus:ring-[var(--color-primary)]"
-                      placeholder="Description"
-                    />
-                    <button
-                      onClick={handleUpdate}
-                      className="w-full py-2 bg-[var(--color-brand)] text-[var(--color-brand-fg)] rounded-full font-medium hover:brightness-95 transition-colors"
-                    >
-                      Save Changes
-                    </button>
-                  </div>
-                ) : (
-                  <div className="flex">
-                    <div className="w-16 h-full">
-                      <img
-                        src={bgAwards}
-                        alt="Award"
-                        className="w-full h-full object-cover rounded-l-2xl"
+          <div className="flex flex-col divide-y divide-[var(--color-card-border)] rounded-2xl border border-[var(--color-card-border)] bg-[var(--color-card)] overflow-hidden">
+            {awards.map((award) => {
+              const studentName =
+                typeof award?.student?.name === "string"
+                  ? award.student.name
+                  : "Student";
+              const dateLabel = formatAwardDate(award.createdAt);
+
+              return (
+                <div
+                  key={award._id}
+                  className="p-4 sm:p-5 transition-colors hover:bg-[var(--row-bg)]/45"
+                >
+                  {editingId === award._id ? (
+                    <div className="space-y-3 max-w-2xl">
+                      <input
+                        type="text"
+                        name="title"
+                        value={editAward.title || ""}
+                        onChange={(e) => handleChange(e, true)}
+                        className="form-input w-full text-sm"
+                        placeholder="Award Title"
                       />
-                    </div>
-                    <div className="flex-1 p-5">
-                      <h3 className="font-semibold text-[var(--color-primary)] mb-1">
-                        {award.title}
-                      </h3>
-                      <p className="text-sm text-[var(--color-primary)] mb-2 line-clamp-2">
-                        {award.description}
-                      </p>
-                      <p className="text-xs text-[var(--color-muted)]">
-                        {award?.course?.title} • {award?.student?.name}
-                      </p>
-                      <div className="flex gap-2 mt-3">
-                        {(isTeacher || isAdmin) && (
-                          <button
-                            onClick={() => startEditing(award)}
-                            className="flex-1 py-1.5 bg-[var(--color-success-bg)] text-[var(--color-success)] text-xs font-medium rounded-full hover:brightness-95 transition-colors"
-                          >
-                            Edit
-                          </button>
-                        )}
-                        {isAdmin && (
-                          <button
-                            onClick={() => confirmDelete(award._id)}
-                            className="flex-1 py-1.5 bg-[var(--color-danger-bg)] text-[var(--color-danger)] text-xs font-medium rounded-full hover:brightness-95 transition-colors"
-                          >
-                            Delete
-                          </button>
-                        )}
+                      <textarea
+                        name="description"
+                        value={editAward.description || ""}
+                        onChange={(e) => handleChange(e, true)}
+                        maxLength={1000}
+                        className="form-input w-full h-24 resize-none text-sm"
+                        placeholder="Description"
+                      />
+                      <div className="flex items-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingId(null);
+                            setEditAward({});
+                          }}
+                          className="btn btn-secondary !min-h-0 !py-2 px-4 text-xs"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleUpdate}
+                          className="btn btn-primary !min-h-0 !py-2 px-4 text-xs"
+                        >
+                          Save changes
+                        </button>
                       </div>
                     </div>
-                  </div>
-                )}
-              </div>
-            ))}
+                  ) : (
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                      <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+                        <Avatar name={studentName} size={38} />
+
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <h3 className="text-sm sm:text-base font-semibold text-[var(--color-primary)]">
+                              {award.title}
+                            </h3>
+                            <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-[var(--color-brand)]/15 text-[var(--color-brand)]">
+                              <AwardIcon size={11} />
+                              <span>{studentName}</span>
+                            </span>
+                          </div>
+
+                          {award.description && (
+                            <p className="text-xs sm:text-sm text-[var(--color-muted)] line-clamp-2 leading-relaxed">
+                              {award.description}
+                            </p>
+                          )}
+
+                          <p className="text-xs text-[var(--color-muted)]">
+                            {award?.course?.title || "General Course"}
+                            {dateLabel ? ` · ${dateLabel}` : ""}
+                          </p>
+                        </div>
+                      </div>
+
+                      {(isTeacher || isAdmin) && (
+                        <div className="flex items-center gap-2 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-[var(--color-card-border)]">
+                          <button
+                            type="button"
+                            onClick={() => startEditing(award)}
+                            className="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl bg-[var(--row-bg)] hover:bg-[var(--color-surface)] text-[var(--color-primary)] text-xs font-medium border border-[var(--color-card-border)] transition-colors"
+                          >
+                            <Pencil size={13} />
+                            <span>Edit</span>
+                          </button>
+                          {isAdmin && (
+                            <button
+                              type="button"
+                              onClick={() => confirmDelete(award._id)}
+                              className="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl bg-[var(--color-danger-bg)] hover:brightness-95 text-[var(--color-danger)] text-xs font-medium transition-colors"
+                            >
+                              <Trash2 size={13} />
+                              <span>Delete</span>
+                            </button>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
+      </Panel>
 
-        {/* Create Modal */}
-        {isCreateModalOpen && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-            <div className="bg-[var(--color-card)] rounded-xl shadow-[var(--shadow-elevated)] w-full max-w-md max-h-screen overflow-y-auto">
-              <div className="p-6">
-                <h3 className="text-xl font-semibold text-[var(--color-primary)] mb-4">
-                  Create New Award
-                </h3>
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-medium text-[var(--color-primary)] mb-1">
-                      Title
-                    </label>
-                    <input
-                      type="text"
-                      name="title"
-                      value={newAward.title || ""}
-                      onChange={handleCreateFormChange}
-                      placeholder="e.g. Best Student"
-                      className="w-full px-3 py-2 border border-[var(--color-card-border)] rounded-xl focus:ring-2 focus:ring-[var(--color-primary)]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-[var(--color-primary)] mb-1">
-                      Description ({newAward.description?.length || 0}/1000)
-                    </label>
-                    <textarea
-                      name="description"
-                      value={newAward.description || ""}
-                      onChange={handleCreateFormChange}
-                      maxLength={1000}
-                      placeholder="Award Description"
-                      className="w-full px-3 py-2 border border-[var(--color-card-border)] rounded-xl h-24 resize-none focus:ring-2 focus:ring-[var(--color-primary)]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-[var(--color-primary)] mb-1">
-                      Course
-                    </label>
-                    <Select
-                      name="courseId"
-                      value={courseData?._id || ""}
-                      onChange={handleCreateFormChange}
-                      className="w-full px-3 py-2 border border-[var(--color-card-border)] rounded-xl focus:ring-2 focus:ring-[var(--color-primary)]"
-                    >
-                      <option value="">Select Course</option>
-                      {uniqueCourses.map((course) => (
-                        <option key={course._id} value={course._id}>
-                          {course.title}
-                        </option>
-                      ))}
-                    </Select>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-[var(--color-primary)] mb-1">
-                      Student
-                    </label>
-                    <Select
-                      name="studentId"
-                      value={studentData?._id || ""}
-                      onChange={handleCreateFormChange}
-                      disabled={
-                        !courseData || studentsForSelectedCourse.length === 0
-                      }
-                      className="w-full px-3 py-2 border border-[var(--color-card-border)] rounded-xl focus:ring-2 focus:ring-[var(--color-primary)] disabled:bg-[var(--color-surface-alt)]"
-                    >
-                      <option value="">Select Student</option>
-                      {studentsForSelectedCourse.map((student) => (
-                        <option key={student._id} value={student._id}>
-                          {student.name}
-                        </option>
-                      ))}
-                    </Select>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-[var(--color-primary)] mb-1">
-                      Month
-                    </label>
-                    <Select
-                      value={month}
-                      onChange={(e) => setMonth(e.target.value)}
-                      className="w-full px-3 py-2 border border-[var(--color-card-border)] rounded-xl focus:ring-2 focus:ring-[var(--color-primary)]"
-                    >
-                      <option value="">Select Month</option>
-                      {months.map((m) => (
-                        <option key={m} value={m}>
-                          {m}
-                        </option>
-                      ))}
-                    </Select>
-                  </div>
-                </div>
-
-                <div className="flex gap-3 mt-6">
-                  <button
-                    onClick={() => setIsCreateModalOpen(false)}
-                    className="flex-1 py-2.5 border border-green-700 text-[var(--color-success)] rounded-lg font-medium hover:bg-[var(--color-success-bg)] transition-colors"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    onClick={handleCreate}
-                    className="flex-1 py-2.5 bg-[var(--color-brand)] text-[var(--color-brand-fg)] rounded-full font-medium hover:brightness-95 transition-colors"
-                  >
-                    Create
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Delete Modal */}
-        {isDeleteModalOpen && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-            <div className="bg-[var(--color-card)] rounded-xl shadow-[var(--shadow-elevated)] p-6 max-w-sm w-full text-center">
-              <div className="w-16 h-16 mx-auto mb-4 bg-[var(--color-danger-bg)] rounded-full flex items-center justify-center">
-                <svg
-                  className="w-8 h-8 text-[var(--color-danger)]"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-                  />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold text-[var(--color-primary)] mb-2">
-                Delete Award?
+      {/* Create Modal */}
+      {isCreateModalOpen && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+          <div className="bg-[var(--color-card)] border border-[var(--color-card-border)] rounded-2xl shadow-[var(--shadow-elevated)] w-full max-w-md max-h-[90vh] overflow-y-auto p-5 sm:p-6">
+            <div className="flex items-center justify-between gap-3 mb-4">
+              <h3 className="text-lg font-semibold text-[var(--color-primary)]">
+                Create New Award
               </h3>
-              <p className="text-[var(--color-primary)] mb-6">
-                This action cannot be undone.
-              </p>
-              <div className="flex gap-3">
-                <button
-                  onClick={() => {
-                    setIsDeleteModalOpen(false);
-                    setAwardToDelete(null);
-                  }}
-                  className="flex-1 py-2.5 border border-[var(--color-card-border)] text-[var(--color-primary)] rounded-lg font-medium hover:bg-[var(--color-surface)]"
+              <button
+                type="button"
+                onClick={() => setIsCreateModalOpen(false)}
+                aria-label="Close modal"
+                className="p-1.5 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="space-y-4">
+              <div>
+                <label className="form-label block mb-1">Title</label>
+                <input
+                  type="text"
+                  name="title"
+                  value={newAward.title || ""}
+                  onChange={handleCreateFormChange}
+                  placeholder="e.g. Best Student"
+                  className="form-input w-full text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="form-label block mb-1">
+                  Description ({newAward.description?.length || 0}/1000)
+                </label>
+                <textarea
+                  name="description"
+                  value={newAward.description || ""}
+                  onChange={handleCreateFormChange}
+                  maxLength={1000}
+                  placeholder="Award Description"
+                  className="form-input w-full h-24 resize-none text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="form-label block mb-1">Course</label>
+                <Select
+                  name="courseId"
+                  value={courseData?._id || ""}
+                  onChange={handleCreateFormChange}
+                  className="form-input w-full text-sm"
                 >
-                  Cancel
-                </button>
-                <button
-                  onClick={handleDelete}
-                  className="flex-1 py-2.5 bg-red-600 text-white rounded-full font-medium hover:brightness-95"
+                  <option value="">Select Course</option>
+                  {uniqueCourses.map((course) => (
+                    <option key={course._id} value={course._id}>
+                      {course.title}
+                    </option>
+                  ))}
+                </Select>
+              </div>
+
+              <div>
+                <label className="form-label block mb-1">Student</label>
+                <Select
+                  name="studentId"
+                  value={studentData?._id || ""}
+                  onChange={handleCreateFormChange}
+                  disabled={
+                    !courseData || studentsForSelectedCourse.length === 0
+                  }
+                  className="form-input w-full text-sm disabled:opacity-60"
                 >
-                  Delete
-                </button>
+                  <option value="">Select Student</option>
+                  {studentsForSelectedCourse.map((student) => (
+                    <option key={student._id} value={student._id}>
+                      {student.name}
+                    </option>
+                  ))}
+                </Select>
+              </div>
+
+              <div>
+                <label className="form-label block mb-1">Month</label>
+                <Select
+                  value={month}
+                  onChange={(e) => setMonth(e.target.value)}
+                  className="form-input w-full text-sm"
+                >
+                  <option value="">Select Month</option>
+                  {months.map((m) => (
+                    <option key={m} value={m}>
+                      {m}
+                    </option>
+                  ))}
+                </Select>
               </div>
             </div>
+
+            <div className="flex gap-3 mt-6">
+              <button
+                type="button"
+                onClick={() => setIsCreateModalOpen(false)}
+                className="btn btn-secondary flex-1"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleCreate}
+                className="btn btn-primary flex-1"
+              >
+                Create
+              </button>
+            </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
+
+      {/* Delete Modal */}
+      {isDeleteModalOpen && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+          <div className="bg-[var(--color-card)] border border-[var(--color-card-border)] rounded-2xl shadow-[var(--shadow-elevated)] p-6 max-w-sm w-full text-center">
+            <div className="w-12 h-12 mx-auto mb-3 bg-[var(--color-danger-bg)] rounded-full flex items-center justify-center text-[var(--color-danger)]">
+              <Trash2 size={20} />
+            </div>
+            <h3 className="text-lg font-semibold text-[var(--color-primary)] mb-1">
+              Delete Award?
+            </h3>
+            <p className="text-xs sm:text-sm text-[var(--color-muted)] mb-6">
+              This action cannot be undone.
+            </p>
+            <div className="flex gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsDeleteModalOpen(false);
+                  setAwardToDelete(null);
+                }}
+                className="btn btn-secondary flex-1"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleDelete}
+                className="btn btn-danger flex-1"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

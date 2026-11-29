@@ -10,12 +10,18 @@ import {
   BookOpen,
   AlertCircle,
   RotateCcw,
+  Info,
+  X,
+  List,
+  LayoutGrid,
+  AlignJustify,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "../../../store/index";
 import { fetchClassesByUser } from "../../../store/features/classes/classes.slice";
 import { useNavigate } from "react-router-dom";
+import { getUserType } from "../../../utils/userType";
 import {
   PageHeader,
   Panel,
@@ -60,6 +66,9 @@ interface ScheduleItem {
 
 type ClassStatus = "upcoming" | "ongoing" | "finished";
 type FilterStatus = ClassStatus | "all";
+type AppearanceMode = "list" | "grid" | "compact";
+
+const APPEARANCE_STORAGE_KEY = "classes_registry_appearance";
 
 interface ClassModel {
   _id: string;
@@ -84,7 +93,7 @@ interface ClassModel {
   updatedAt?: string;
 }
 
-/** One concrete session instance shown as a card */
+/** One concrete session instance shown in the registry */
 interface SessionInstance {
   key: string;
   classId: string;
@@ -99,6 +108,76 @@ interface SessionInstance {
   endTime: string;
   dateKey: string;
 }
+
+type RegistryRoleInfo = {
+  roleLabel: string;
+  subtitle: string;
+  description: string;
+};
+
+const REGISTRY_ROLE_INFO: Record<
+  "student" | "parent" | "teacher" | "admin",
+  RegistryRoleInfo
+> = {
+  student: {
+    roleLabel: "Student",
+    subtitle:
+      "Join live classes, check upcoming times, and see your recurring sessions.",
+    description:
+      "This page lists your enrolled class sessions across subjects. Switch between List, Grid, or Compact view, filter by status, and join live or upcoming classes.",
+  },
+  parent: {
+    roleLabel: "Parent",
+    subtitle:
+      "Check live lessons, upcoming class times, and recurring schedules for your child.",
+    description:
+      "This page shows scheduled class sessions for your child's subjects, including live status, upcoming start times, assigned teachers, and recurring schedule rules.",
+  },
+  teacher: {
+    roleLabel: "Teacher",
+    subtitle:
+      "Enter live classrooms, track upcoming sessions, and review class schedules.",
+    description:
+      "This page groups your scheduled class sessions into Live now, Upcoming sessions, and Completed today & recent—with List, Grid, and Compact layouts.",
+  },
+  admin: {
+    roleLabel: "Admin",
+    subtitle:
+      "Monitor live classes, upcoming sessions, and recurring schedules across subjects.",
+    description:
+      "This registry shows expanded class occurrences across subjects—with List, Grid, and Compact appearance modes, search, and status filters.",
+  },
+};
+
+const getRegistryRoleInfo = (rawType?: string | null): RegistryRoleInfo => {
+  const normalized = (rawType || "").trim().toLowerCase();
+  if (normalized === "student") return REGISTRY_ROLE_INFO.student;
+  if (normalized === "parent") return REGISTRY_ROLE_INFO.parent;
+  if (normalized === "teacher") return REGISTRY_ROLE_INFO.teacher;
+  if (
+    normalized === "admin" ||
+    normalized === "superadmin" ||
+    normalized.includes("admin")
+  ) {
+    return REGISTRY_ROLE_INFO.admin;
+  }
+  return {
+    roleLabel: "Registry",
+    subtitle:
+      "Join live lessons, check upcoming times, and review recurring schedules.",
+    description:
+      "This page shows scheduled class sessions across your subjects, with List, Grid, and Compact views plus search and status filters.",
+  };
+};
+
+const getSavedAppearance = (): AppearanceMode => {
+  if (typeof window === "undefined") return "list";
+  const saved = window.localStorage.getItem(APPEARANCE_STORAGE_KEY);
+  if (saved === "list" || saved === "grid" || saved === "compact") {
+    return saved;
+  }
+  return "compact";
+};
 
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -503,15 +582,38 @@ const FILTER_TABS: { key: FilterStatus; label: string }[] = [
   { key: "finished", label: "Finished" },
 ];
 
+const APPEARANCE_OPTIONS: {
+  mode: AppearanceMode;
+  label: string;
+  Icon: typeof List;
+}[] = [
+  { mode: "list", label: "List", Icon: List },
+  { mode: "grid", label: "Grid", Icon: LayoutGrid },
+  { mode: "compact", label: "Compact", Icon: AlignJustify },
+];
+
 export default function ClassesMain() {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
+
+  const userType = getUserType();
+  const roleInfo = getRegistryRoleInfo(userType);
 
   const [classes, setClasses] = useState<ClassModel[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<FilterStatus>("all");
+  const [appearance, setAppearance] =
+    useState<AppearanceMode>(getSavedAppearance);
+  const [showPageInfo, setShowPageInfo] = useState(false);
+
+  const handleAppearanceChange = (next: AppearanceMode) => {
+    setAppearance(next);
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem(APPEARANCE_STORAGE_KEY, next);
+    }
+  };
 
   const loadClasses = () => {
     setLoading(true);
@@ -622,7 +724,42 @@ export default function ClassesMain() {
       .filter((group) => group.items.length > 0);
   }, [filteredSessions]);
 
-  const renderSessionCard = (session: SessionInstance) => {
+  const renderSessionAction = (session: SessionInstance, fullWidth = false) => {
+    const { status } = session;
+    const subjectName = session.subjectId?.name || "General";
+
+    return (
+      <button
+        type="button"
+        onClick={() =>
+          navigate(
+            `/app/live/${session.classId}/${encodeURIComponent(
+              session.title,
+            )}/${encodeURIComponent(subjectName)}`,
+          )
+        }
+        disabled={status === "finished"}
+        className={`btn !min-h-0 !py-2 !px-3.5 text-xs ${
+          fullWidth ? "w-full" : "w-full sm:w-auto"
+        } justify-center inline-flex items-center gap-1.5 ${
+          status === "finished"
+            ? "btn-secondary opacity-60 cursor-not-allowed"
+            : "btn-primary"
+        }`}
+      >
+        <PlusCircle size={14} />
+        <span>
+          {status === "ongoing"
+            ? "Join live class"
+            : status === "finished"
+              ? "Session ended"
+              : "Enter classroom"}
+        </span>
+      </button>
+    );
+  };
+
+  const renderSessionItem = (session: SessionInstance) => {
     const { status } = session;
     const subjectName = session.subjectId?.name || "General";
     const subjectCode = session.subjectId?.code;
@@ -630,104 +767,266 @@ export default function ClassesMain() {
       ? `${session.teacherId.firstName} ${session.teacherId.lastName}`.trim()
       : null;
 
-    return (
-      <div
-        key={session.key}
-        className={`rounded-2xl border p-4 sm:p-5 flex flex-col justify-between bg-[var(--color-card)] transition-colors ${
-          status === "ongoing"
-            ? "border-[var(--color-primary)]"
-            : "border-[var(--color-card-border)]"
-        }`}
-      >
-        <div className="space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wide px-2.5 py-0.5 rounded-full bg-[var(--row-bg)] text-[var(--color-muted)] font-medium">
-              <BookOpen size={12} />
+    if (appearance === "compact") {
+      return (
+        <div
+          key={session.key}
+          className={`rounded-xl border px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 bg-[var(--color-card)] hover:bg-[var(--row-bg)]/60 transition-colors ${
+            status === "ongoing"
+              ? "border-[var(--color-primary)] ring-1 ring-[var(--color-primary)]/40"
+              : "border-[var(--color-card-border)]"
+          }`}
+        >
+          <div className="min-w-0 flex-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="inline-flex items-center gap-1 text-[11px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-[var(--row-bg)] text-[var(--color-muted)] font-medium">
+              <BookOpen size={11} />
               <span className="truncate">{subjectCode || subjectName}</span>
             </span>
             <StatusPill status={status} />
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-base text-[var(--color-primary)] leading-snug">
+            <span className="font-semibold text-xs sm:text-sm text-[var(--color-primary)] truncate">
               {session.title}
-            </h3>
-            <p className="text-xs text-[var(--color-muted)] mt-0.5">
-              {subjectName}
-              {subjectCode && subjectCode !== subjectName
-                ? ` · ${subjectCode}`
-                : ""}
-            </p>
+            </span>
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-muted)]">
+              {session.isRecurring ? (
+                <Repeat size={12} className="shrink-0" />
+              ) : (
+                <Calendar size={12} className="shrink-0" />
+              )}
+              <span>{session.whenLabel}</span>
+            </span>
+            {teacherName && (
+              <span className="text-xs text-[var(--color-muted)] truncate">
+                · {teacherName}
+              </span>
+            )}
           </div>
 
-          <div className="pt-3 border-t border-[var(--color-card-border)] space-y-2 text-xs sm:text-sm">
-            <div className="flex items-start gap-2 font-medium text-[var(--color-primary)]">
+          <div className="shrink-0">{renderSessionAction(session)}</div>
+        </div>
+      );
+    }
+
+    if (appearance === "grid") {
+      return (
+        <div
+          key={session.key}
+          className={`rounded-2xl border p-4 sm:p-5 flex flex-col justify-between bg-[var(--color-card)] hover:bg-[var(--row-bg)]/40 transition-colors ${
+            status === "ongoing"
+              ? "border-[var(--color-primary)] ring-1 ring-[var(--color-primary)]/40"
+              : "border-[var(--color-card-border)]"
+          }`}
+        >
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wide px-2.5 py-0.5 rounded-full bg-[var(--row-bg)] text-[var(--color-muted)] font-medium">
+                <BookOpen size={12} />
+                <span className="truncate">{subjectCode || subjectName}</span>
+              </span>
+              <StatusPill status={status} />
+            </div>
+
+            <div>
+              <h3 className="font-semibold text-base text-[var(--color-primary)] leading-snug">
+                {session.title}
+              </h3>
+              <p className="text-xs text-[var(--color-muted)] mt-0.5">
+                {subjectName}
+                {subjectCode && subjectCode !== subjectName
+                  ? ` · ${subjectCode}`
+                  : ""}
+              </p>
+            </div>
+
+            <div className="pt-3 border-t border-[var(--color-card-border)] space-y-2 text-xs sm:text-sm">
+              <div className="flex items-start gap-2 font-medium text-[var(--color-primary)]">
+                {session.isRecurring ? (
+                  <Repeat
+                    size={15}
+                    className="text-[var(--color-muted)] shrink-0 mt-0.5"
+                  />
+                ) : (
+                  <Calendar
+                    size={15}
+                    className="text-[var(--color-muted)] shrink-0 mt-0.5"
+                  />
+                )}
+                <span>{session.whenLabel}</span>
+              </div>
+
+              {session.scheduleHint && (
+                <div className="flex items-start gap-2 text-xs text-[var(--color-muted)]">
+                  <Clock size={13} className="shrink-0 mt-0.5" />
+                  <span>{session.scheduleHint}</span>
+                </div>
+              )}
+
+              {teacherName && (
+                <div className="flex items-center gap-2 pt-0.5">
+                  <Avatar name={teacherName} size={22} />
+                  <span className="text-xs font-medium text-[var(--color-muted)] truncate">
+                    {teacherName}
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="mt-4">{renderSessionAction(session, true)}</div>
+        </div>
+      );
+    }
+
+    // Default: "list"
+    return (
+      <div
+        key={session.key}
+        className={`rounded-2xl border px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 bg-[var(--color-card)] hover:bg-[var(--row-bg)]/60 transition-colors ${
+          status === "ongoing"
+            ? "border-[var(--color-primary)] ring-1 ring-[var(--color-primary)]/40"
+            : "border-[var(--color-card-border)]"
+        }`}
+      >
+        <div className="min-w-0 flex-1 space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wide px-2.5 py-0.5 rounded-full bg-[var(--row-bg)] text-[var(--color-muted)] font-medium">
+              <BookOpen size={11} />
+              <span className="truncate">{subjectCode || subjectName}</span>
+            </span>
+            <StatusPill status={status} />
+            {subjectCode && subjectCode !== subjectName && (
+              <span className="text-xs text-[var(--color-muted)] truncate">
+                {subjectName}
+              </span>
+            )}
+          </div>
+
+          <h3 className="font-semibold text-sm sm:text-base text-[var(--color-primary)] truncate">
+            {session.title}
+          </h3>
+
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--color-muted)]">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[var(--color-primary)]">
               {session.isRecurring ? (
                 <Repeat
-                  size={15}
-                  className="text-[var(--color-muted)] shrink-0 mt-0.5"
+                  size={13}
+                  className="text-[var(--color-muted)] shrink-0"
                 />
               ) : (
                 <Calendar
-                  size={15}
-                  className="text-[var(--color-muted)] shrink-0 mt-0.5"
+                  size={13}
+                  className="text-[var(--color-muted)] shrink-0"
                 />
               )}
               <span>{session.whenLabel}</span>
-            </div>
+            </span>
 
             {session.scheduleHint && (
-              <div className="flex items-start gap-2 text-xs text-[var(--color-muted)]">
-                <Clock size={13} className="shrink-0 mt-0.5" />
-                <span>{session.scheduleHint}</span>
-              </div>
+              <span className="inline-flex items-center gap-1.5 min-w-0">
+                <Clock size={12} className="shrink-0" />
+                <span className="truncate">{session.scheduleHint}</span>
+              </span>
             )}
 
             {teacherName && (
-              <div className="flex items-center gap-2 pt-0.5">
-                <Avatar name={teacherName} size={22} />
-                <span className="text-xs font-medium text-[var(--color-muted)] truncate">
-                  {teacherName}
-                </span>
-              </div>
+              <span className="inline-flex items-center gap-1.5">
+                <Avatar name={teacherName} size={20} />
+                <span className="font-medium truncate">{teacherName}</span>
+              </span>
             )}
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() =>
-            navigate(
-              `/app/live/${session.classId}/${encodeURIComponent(
-                session.title,
-              )}/${encodeURIComponent(subjectName)}`,
-            )
-          }
-          disabled={status === "finished"}
-          className={`btn mt-4 w-full justify-center ${
-            status === "finished"
-              ? "btn-secondary opacity-60 cursor-not-allowed"
-              : "btn-primary"
-          }`}
-        >
-          <PlusCircle size={15} />
-          {status === "ongoing"
-            ? "Join live class"
-            : status === "finished"
-              ? "Session ended"
-              : "Enter classroom"}
-        </button>
+        <div className="flex items-center justify-end shrink-0">
+          {renderSessionAction(session)}
+        </div>
       </div>
     );
   };
 
+  const containerClass =
+    appearance === "grid"
+      ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+      : appearance === "compact"
+        ? "space-y-1.5"
+        : "space-y-2.5";
+
   return (
     <div className="page space-y-4 sm:space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-xs font-medium text-[var(--color-muted)]">
+          Timetable · {roleInfo.roleLabel} view
+        </span>
+
+        <div className="flex items-center gap-2">
+          <div
+            role="group"
+            aria-label="Choose layout appearance"
+            className="inline-flex items-center rounded-xl border border-[var(--color-card-border)] bg-[var(--row-bg)] p-0.5"
+          >
+            {APPEARANCE_OPTIONS.map(({ mode, label, Icon }) => {
+              const active = appearance === mode;
+              return (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => handleAppearanceChange(mode)}
+                  aria-pressed={active}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
+                    active
+                      ? "bg-[var(--color-primary)] text-[var(--color-brand-fg)]"
+                      : "text-[var(--color-muted)] hover:text-[var(--color-primary)]"
+                  }`}
+                >
+                  <Icon size={13} />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowPageInfo((prev) => !prev)}
+            aria-expanded={showPageInfo}
+            aria-label="Toggle page information"
+            className="btn btn-secondary !min-h-0 !py-1.5 !px-3 text-xs inline-flex items-center gap-1.5"
+          >
+            <Info size={14} />
+            <span>Info</span>
+          </button>
+        </div>
+      </div>
+
+      {showPageInfo && (
+        <div className="p-3.5 sm:px-4 bg-[var(--row-bg)] border border-[var(--color-card-border)] rounded-2xl flex items-start sm:items-center justify-between gap-3">
+          <div className="flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-[var(--color-muted)]">
+            <Info
+              size={16}
+              className="text-[var(--color-primary)] shrink-0 mt-0.5 sm:mt-0"
+            />
+            <span>
+              <strong className="font-medium text-[var(--color-primary)]">
+                About this page ({roleInfo.roleLabel}):
+              </strong>{" "}
+              {roleInfo.description}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowPageInfo(false)}
+            aria-label="Close page information"
+            className="p-1 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-card)] transition-colors shrink-0"
+          >
+            <X size={14} />
+          </button>
+        </div>
+      )}
+
       <PageHeader
         eyebrow="Timetable"
         title="Class registry"
         highlight="registry"
-        subtitle="Join live lessons, check upcoming times, and review recurring schedules."
+        subtitle={roleInfo.subtitle}
       />
 
       {!loading && error && sessions.length === 0 && (
@@ -819,7 +1118,7 @@ export default function ClassesMain() {
             {groupedSections.map((group, idx) => (
               <section
                 key={group.status}
-                className={`space-y-4 ${
+                className={`space-y-3 ${
                   idx === 0
                     ? "pb-6"
                     : idx === groupedSections.length - 1
@@ -829,7 +1128,7 @@ export default function ClassesMain() {
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <div>
-                    <h2 className="text-base font-semibold text-[var(--color-primary)]">
+                    <h2 className="text-sm sm:text-base font-semibold text-[var(--color-primary)]">
                       {group.heading}
                     </h2>
                     <p className="text-xs text-[var(--color-muted)]">
@@ -842,15 +1141,15 @@ export default function ClassesMain() {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {group.items.map(renderSessionCard)}
+                <div className={containerClass}>
+                  {group.items.map(renderSessionItem)}
                 </div>
               </section>
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredSessions.map(renderSessionCard)}
+          <div className={containerClass}>
+            {filteredSessions.map(renderSessionItem)}
           </div>
         )}
       </Panel>
