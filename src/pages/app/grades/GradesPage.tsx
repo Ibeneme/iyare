@@ -1,4 +1,5 @@
 // src/pages/GradesManagement.tsx
+import { ListSkeleton } from "../../../components/ui/Skeleton";
 import { useNavigate } from "react-router-dom";
 import { PATHS, buildPath } from "../../../routes/paths";
 import React, { useEffect, useState, useMemo } from "react";
@@ -346,10 +347,7 @@ const GradesManagement: React.FC = () => {
         }
       >
         {loading ? (
-          <div className="flex flex-col items-center justify-center py-10 gap-2.5 text-[var(--color-muted)]">
-            <Loader2 className="w-6 h-6 animate-spin text-[var(--color-text)]" />
-            <p className="text-xs font-medium">Loading levels…</p>
-          </div>
+          <ListSkeleton rows={5} />
         ) : filteredGrades.length === 0 ? (
           <EmptyState
             title="No levels found"

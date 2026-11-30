@@ -1,7 +1,7 @@
 // src/pages/ClassesMain.tsx
+import { ListSkeleton } from "../../../components/ui/Skeleton";
 import { useEffect, useState, useMemo } from "react";
 import {
-  Loader2,
   Calendar,
   Clock,
   PlusCircle,
@@ -1127,10 +1127,7 @@ export default function ClassesMain() {
         }
       >
         {loading ? (
-          <div className="flex flex-col items-center justify-center py-14 gap-3 text-[var(--color-muted)]">
-            <Loader2 className="w-7 h-7 animate-spin text-emerald-700 dark:text-emerald-400" />
-            <p className="text-xs font-medium">Loading schedule…</p>
-          </div>
+          <ListSkeleton rows={6} />
         ) : filteredSessions.length === 0 ? (
           <EmptyState
             title="No matching classes"

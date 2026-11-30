@@ -1,7 +1,8 @@
+import { CardSkeleton } from "../../../components/ui/Skeleton";
 import Select from "../../../components/ui/Select";
 import DateInput from "../../../components/ui/DateInput";
 import { useEffect, useState } from "react";
-import { Plus, Trash2, CalendarClock, Flag, Loader2, KanbanSquare } from "lucide-react";
+import { Plus, Trash2, CalendarClock, Flag, KanbanSquare } from "lucide-react";
 import toast from "react-hot-toast";
 import { useAppDispatch, useAppSelector } from "../../../store";
 import { fetchMyBoard, createOwnTask, updateTask, deleteTask, moveLocal } from "../../../store/features/tasks/tasks.slice";
@@ -78,7 +79,11 @@ export default function TasksPage() {
       </Panel>
 
       {status === "loading" && !total ? (
-        <div className="flex justify-center py-10"><Loader2 className="animate-spin" /></div>
+        <div className="grid gap-4 lg:grid-cols-3 sk-stagger" role="status" aria-label="Loading">
+          {[0, 1, 2].map((i) => (
+            <CardSkeleton key={i} lines={4} footer />
+          ))}
+        </div>
       ) : (
         <div className="grid gap-4 lg:grid-cols-3">
           {COLS.map((c) => (

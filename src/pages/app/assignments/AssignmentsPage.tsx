@@ -1,6 +1,6 @@
+import { ListSkeleton } from "../../../components/ui/Skeleton";
 import { useEffect, useState, useMemo } from "react";
 import {
-  Loader2,
   Search,
   FileText,
   Notebook,
@@ -272,10 +272,7 @@ export default function AssignmentsManager() {
         }
       >
         {loading ? (
-          <div className="flex flex-col items-center justify-center py-14 gap-3 text-[var(--color-muted)]">
-            <Loader2 className="w-7 h-7 animate-spin text-[var(--color-text)]" />
-            <p className="text-xs font-medium">Loading study materials…</p>
-          </div>
+          <ListSkeleton rows={5} />
         ) : filteredSubjects.length === 0 ? (
           <EmptyState
             title="No materials match"

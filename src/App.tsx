@@ -38,9 +38,10 @@ import PaymentStatusPage from "./pages/app/subscriptions/PaymentStatusPage";
 import PaymentsPage from "./pages/app/payments/PaymentsPage";
 import PlansPage from "./Landing/Pricing/PlansPage";
 import { lazy, Suspense } from "react";
+import { SandboxSkeleton } from "./components/ui/Skeleton";
 // The sandbox carries its own editor and runners, so it loads only when opened.
 const SandboxPage = lazy(() => import("./pages/sandbox/SandboxPage"));
-const sandboxFallback = <div className="min-h-screen grid place-items-center text-sm text-[var(--color-muted)]">Loading sandbox…</div>;
+const sandboxFallback = <SandboxSkeleton />;
 import PricingAdminPage from "./pages/app/admin/PricingPage";
 import PricingPage from "./Landing/Pricing/PricingPage";
 import PrivacyPolicyPage from "./Landing/Legal/PrivacyPolicyPage";

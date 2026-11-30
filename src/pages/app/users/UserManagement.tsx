@@ -1,3 +1,4 @@
+import { PageSkeleton } from "../../../components/ui/Skeleton";
 import Select from "../../../components/ui/Select";
 import { getCookie } from "../../../utils/cookies";
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -703,10 +704,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
   return (
     <div className="page">
       {isLoading && !isModalOpen ? (
-        <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3">
-          <Loader2 className="w-8 h-8 animate-spin text-[var(--color-muted)]" />
-          <p className="text-sm text-[var(--color-muted)]">Loading…</p>
-        </div>
+        <PageSkeleton variant="table" className="!p-0" />
       ) : (
         <>
           {/* Header */}

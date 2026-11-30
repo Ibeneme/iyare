@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Lock, RefreshCw, X, Zap } from "lucide-react";
 import Tooltip from "../ui/Tooltip";
 import RankPill from "./RankPill";
+import { RankSkeleton } from "../ui/Skeleton";
 import { BADGE_VISUALS, FALLBACK_BADGE, STAT_LABELS, TIER_ICONS, tierTone } from "./rankVisuals";
 import { fetchMyRank, fetchRankFor, type RankData, type RankRole } from "../../lib/identity";
 import { PATHS } from "../../routes/paths";
@@ -63,19 +64,7 @@ const RankShowcaseCard: React.FC<Props> = ({ subject, compact = false, className
     );
   }
 
-  if (!rank) {
-    return (
-      <section className={`rank-card rank-tier-0 ${className}`} aria-busy="true" aria-label="Loading Ranks & Badges">
-        <div className="rank-skeleton h-6 w-44" />
-        <div className="rank-skeleton h-3 w-full mt-5" />
-        <div className="flex gap-3 mt-5">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <div key={i} className="rank-skeleton h-20 flex-1" />
-          ))}
-        </div>
-      </section>
-    );
-  }
+  if (!rank) return <RankSkeleton />;
 
   const unlocked = rank.badges.filter((b) => b.unlocked).length;
   const pct = Math.round(rank.progress * 100);
