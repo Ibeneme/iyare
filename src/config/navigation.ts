@@ -53,13 +53,13 @@ export const NAV_ITEMS: NavItem[] = [
   { title: "Bank transfer", icon: Landmark,      path: PATHS.bankTransfer,  roles: ["parent"] },
   { title: "Payment approvals", icon: BadgeCheck, path: PATHS.paymentApprovals, roles: ["admin"] },
   { title: "Reports",       icon: FileBarChart,  path: PATHS.reports,       roles: ["admin"] },
+  { title: "Analytics",     icon: BarChart3,     path: PATHS.analyticsAdmin, roles: ["admin"] },
   {
     title: "Platform", icon: ShieldCheck, roles: ["admin"],
     children: [
       { title: "Task tracker",  icon: KanbanSquare, path: PATHS.taskTracker,         roles: ["admin"] },
       { title: "Pricing",       icon: Tag,          path: PATHS.pricingAdmin,        roles: ["admin"] },
       { title: "Bank accounts", icon: Landmark,     path: PATHS.bankAccountsAdmin,   roles: ["admin"] },
-      { title: "Analytics",     icon: BarChart3,    path: PATHS.analyticsAdmin,      roles: ["admin"] },
       { title: "Access & trial",icon: ShieldCheck,  path: PATHS.accessAdmin,         roles: ["admin"] },
       { title: "Announcements", icon: Megaphone,    path: PATHS.announcementsAdmin,  roles: ["admin"] },
       { title: "Super Admin",   icon: Crown,        path: PATHS.superAdmin,          roles: ["admin"], superOnly: true },

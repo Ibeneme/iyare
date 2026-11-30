@@ -1,9 +1,9 @@
 // src/pages/NotificationsManager.tsx
+import { ListSkeleton } from "../../../components/ui/Skeleton";
 import { getCookie } from "../../../utils/cookies";
 import Select from "../../../components/ui/Select";
 import { useEffect, useState, useCallback, useMemo } from "react";
 import {
-  Loader2,
   X,
   Check,
   CheckCheck,
@@ -350,10 +350,7 @@ export default function NotificationsManager() {
         }
       >
         {loading && notifications.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-10 gap-2.5 text-[var(--color-muted)]">
-            <Loader2 className="w-6 h-6 animate-spin text-[var(--color-text)]" />
-            <p className="text-xs font-medium">Loading notifications…</p>
-          </div>
+          <ListSkeleton rows={6} />
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
             {/* Left List */}

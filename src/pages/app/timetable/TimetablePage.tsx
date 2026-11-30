@@ -1,4 +1,5 @@
 // src/pages/ClassCalendar.tsx
+import { PageSkeleton } from "../../../components/ui/Skeleton";
 import { useState, useMemo, useEffect } from "react";
 import {
   Calendar as CalendarIcon,
@@ -7,7 +8,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock3,
-  Loader2,
   Video,
   GraduationCap,
   Info,
@@ -899,12 +899,9 @@ export default function ClassCalendar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-[var(--color-card)]/90 backdrop-blur-sm flex flex-col items-center justify-center z-[100] px-4 text-center"
+            className="fixed inset-0 z-[100] overflow-auto bg-[var(--color-surface)] px-3 sm:px-6 lg:px-8 py-4"
           >
-            <Loader2 className="w-10 h-10 animate-spin text-[var(--color-text)] mb-3" />
-            <p className="text-xs font-medium tracking-wider uppercase text-[var(--color-text)]">
-              Syncing Calendar…
-            </p>
+            <PageSkeleton variant="cards" className="!p-0" />
           </motion.div>
         )}
       </AnimatePresence>

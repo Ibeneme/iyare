@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { pulseBusy, useBusy, markClick } from "../../lib/loading";
+import { PageSkeleton } from "../ui/Skeleton";
 
 const INTERACTIVE = "a[href], button, [role=button], [role=tab], summary";
 const SKIP = "[data-no-loader], .select-popup, .picker-popup, input, textarea, select, .select-trigger";
@@ -25,9 +26,8 @@ const BusyOverlay: React.FC = () => {
 
   if (!busy) return null;
   return (
-    <div className="busy-overlay" role="status" aria-live="polite" aria-label="Loading">
-      <div className="busy-spinner" />
-      <span className="sr-only">Loading</span>
+    <div className="sk-overlay" aria-live="polite">
+      <PageSkeleton variant="dashboard" />
     </div>
   );
 };

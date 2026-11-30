@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { Check, Flame, Lock, RefreshCw, Zap } from "lucide-react";
+import { RankSkeleton, SkeletonBlock } from "../../../components/ui/Skeleton";
 import RankPill from "../../../components/ranks/RankPill";
 import { BADGE_VISUALS, FALLBACK_BADGE, TIER_ICONS, tierTone } from "../../../components/ranks/rankVisuals";
 import { fetchMyRank, type RankData } from "../../../lib/identity";
@@ -53,10 +54,17 @@ const RanksPage: React.FC = () => {
 
   if (rank === undefined)
     return (
-      <div className="page" aria-busy="true">
+      <div className="page">
         {header}
-        <div className="rank-skeleton h-44 w-full" />
-        <div className="rank-skeleton h-40 w-full mt-4" />
+        <RankSkeleton full />
+        <div className="sk-card mt-6">
+          <SkeletonBlock h={20} w={160} className="mb-4" />
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <SkeletonBlock key={i} h={58} className="!rounded-2xl" />
+            ))}
+          </div>
+        </div>
       </div>
     );
 

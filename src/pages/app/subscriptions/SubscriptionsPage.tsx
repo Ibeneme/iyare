@@ -1,3 +1,4 @@
+import { PageSkeleton } from "../../../components/ui/Skeleton";
 import { getCookie, } from "../../../utils/cookies";
 // src/pages/SubscriptionPage.tsx
 import React, { useEffect, useState } from "react";
@@ -148,12 +149,7 @@ const SubscriptionPage: React.FC = () => {
 
   if (loading || !priceData || basePrice === null) {
     return (
-      <div className="page min-h-[60vh] flex items-center justify-center">
-        <div className="card-elevated rounded-full px-5 py-3 flex items-center gap-3 text-primary">
-          <Loader2 className="w-5 h-5 animate-spin" />
-          <span className="text-sm font-medium">Loading plans…</span>
-        </div>
-      </div>
+      <PageSkeleton variant="cards" />
     );
   }
 

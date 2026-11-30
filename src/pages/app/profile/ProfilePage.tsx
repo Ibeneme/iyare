@@ -1,7 +1,7 @@
+import { PageSkeleton } from "../../../components/ui/Skeleton";
 import { getCookie } from "../../../utils/cookies";
 import { useEffect, useState } from "react";
 import {
-  Loader2,
   Mail,
   AlertCircle,
   RefreshCw,
@@ -183,12 +183,8 @@ export default function UserProfile() {
     <div className="page">
       <AnimatePresence>
         {loading && (
-          <motion.div
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-surface backdrop-blur-md flex flex-col items-center justify-center gap-3 z-[60]"
-          >
-            <Loader2 className="w-10 h-10 animate-spin text-primary" />
-            <p className="text-sm text-muted">Loading profiles…</p>
+          <motion.div exit={{ opacity: 0 }} className="sk-overlay !z-[60]">
+            <PageSkeleton variant="profile" />
           </motion.div>
         )}
       </AnimatePresence>

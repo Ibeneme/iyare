@@ -3,6 +3,7 @@ import toast from "react-hot-toast";
 import { AlertTriangle, BarChart3, CheckCircle2, Mail, MailWarning, RefreshCw, UserX, Users } from "lucide-react";
 import axiosInstance from "../../../lib/axiosInstance";
 import { PageHeader, Panel, EmptyState, StatCard } from "../../../components/ui";
+import { ListSkeleton } from "../../../components/ui/Skeleton";
 
 type Range = "today" | "7d" | "30d" | "all";
 type PageRole = "all" | "student" | "parent" | "teacher" | "admin";
@@ -190,7 +191,7 @@ export default function AnalyticsPage() {
           <div className="grid gap-6 lg:grid-cols-2">
             <Panel title="Top visited pages" subtitle="Ids in the address are grouped, e.g. /app/classes/:id" actions={<Tabs items={PAGE_TABS} value={pageTab} onChange={setPageTab} label="Role" />}>
               {!data ? (
-                <p className="text-sm text-[var(--color-muted)]">Loading…</p>
+                <ListSkeleton rows={5} />
               ) : data.pages[pageTab].length === 0 ? (
                 <EmptyState icon={BarChart3} title="No page views yet" text="Views appear here as people use the app." />
               ) : (
@@ -200,7 +201,7 @@ export default function AnalyticsPage() {
 
             <Panel title="Most used features" subtitle="Live classes, Code Sandbox, Ranks, Timetable, Quick PIN, Support bot, downloads and more">
               {!data ? (
-                <p className="text-sm text-[var(--color-muted)]">Loading…</p>
+                <ListSkeleton rows={5} />
               ) : data.features.length === 0 ? (
                 <EmptyState icon={CheckCircle2} title="No feature use yet" />
               ) : (
@@ -211,7 +212,7 @@ export default function AnalyticsPage() {
 
           <Panel className="mt-6" title="Most active users" subtitle="Ranked by sign-ins in this period, with last activity" actions={<Tabs items={[...USER_TABS]} value={userTab} onChange={setUserTab} label="User type" />}>
             {!data ? (
-              <p className="text-sm text-[var(--color-muted)]">Loading…</p>
+              <ListSkeleton rows={5} />
             ) : data.topUsers[userTab].length === 0 ? (
               <EmptyState icon={Users} title="No sign-ins recorded yet" />
             ) : (
@@ -259,7 +260,7 @@ export default function AnalyticsPage() {
             }
           >
             {!alerts ? (
-              <p className="text-sm text-[var(--color-muted)]">Loading…</p>
+              <ListSkeleton rows={5} />
             ) : alerts.length === 0 ? (
               <EmptyState icon={CheckCircle2} title="No attendance problems" text="Every scheduled class in this period was started by its teacher." />
             ) : (

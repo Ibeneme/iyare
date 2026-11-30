@@ -1,3 +1,4 @@
+import { PageSkeleton } from "../../../components/ui/Skeleton";
 import { logout } from "../../../utils/auth";
 import React, { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
@@ -21,7 +22,7 @@ import SettingAppearance from "./sections/AppearanceSettings";
 import { AppDispatch } from "../../../store/index";
 import { useNavigate } from "react-router-dom";
 import ModalDropdown from "../../../components/common/Modal";
-import { Loader2, } from "lucide-react";
+import { } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
 interface Props {
@@ -167,12 +168,7 @@ const SettingsComponent: React.FC<Props> = ({ adminId, adminRole }) => {
 
   if (loading)
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[var(--color-muted)]" />
-        <p className="text-sm text-[var(--color-muted)]">
-          Loading your settings…
-        </p>
-      </div>
+      <PageSkeleton variant="list" />
     );
 
   return (

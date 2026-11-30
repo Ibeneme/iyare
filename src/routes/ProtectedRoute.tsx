@@ -1,3 +1,4 @@
+import { AppShellSkeleton } from "../components/ui/Skeleton";
 import { signInPathFor } from "../config/roles";
 import { useEffect, useRef, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
@@ -7,7 +8,6 @@ import { AppDispatch } from "../store/index";
 import { getCookie, clearAuthCookies } from "../utils/cookies";
 import { isTokenExpired } from "../utils/auth";
 import { hasSessionHint, refreshAccessToken } from "../lib/authSession";
-import { Loader2 } from "lucide-react";
 
 /**
  * Lets signed-in users through. A live access token is trusted locally (no network wait).
@@ -71,10 +71,7 @@ const ProtectedRoute = () => {
 
   if (isVerifying) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-surface text-muted gap-3">
-        <Loader2 className="w-8 h-8 animate-spin text-brand" />
-        <p className="text-sm font-medium">Restoring your session…</p>
-      </div>
+      <AppShellSkeleton />
     );
   }
 

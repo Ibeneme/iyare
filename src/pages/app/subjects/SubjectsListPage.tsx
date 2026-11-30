@@ -1,3 +1,4 @@
+import { TableSkeleton } from "../../../components/ui/Skeleton";
 import Select from "../../../components/ui/Select";
 import { getCookie } from "../../../utils/cookies";
 import React, {
@@ -849,10 +850,7 @@ export default function SubjectsManager() {
         }
       >
         {isInitialLoading ? (
-          <div className="flex flex-col items-center justify-center py-14 gap-3 text-[var(--color-muted)]">
-            <Loader2 className="w-7 h-7 animate-spin text-[var(--color-text)]" />
-            <p className="text-xs font-medium">Loading subjects…</p>
-          </div>
+          <TableSkeleton rows={7} cols={4} />
         ) : filteredSubjects.length === 0 ? (
           <EmptyState title="No subjects found" text={getEmptyMessage()} />
         ) : (

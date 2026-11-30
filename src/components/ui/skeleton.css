@@ -1,0 +1,35 @@
+/* Shimmer skeletons. Colours come from the theme variables, so they fit Light, Dim and Dark and
+   any custom text colour. The shimmer is a gradient sliding on a pseudo-element (transform only,
+   GPU-friendly); with reduced motion it stays as a calm static block. */
+.sk {
+  --sk-base: color-mix(in srgb, var(--color-text) 8%, var(--color-card));
+  --sk-shine: color-mix(in srgb, var(--color-text) 15%, var(--color-card));
+  position: relative;
+  overflow: hidden;
+  display: block;
+  background: var(--sk-base);
+  border-radius: 0.75rem;
+  isolation: isolate;
+}
+.sk::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent 0%, var(--sk-shine) 50%, transparent 100%);
+  animation: sk-shimmer 1.5s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes sk-shimmer { to { transform: translateX(100%); } }
+.sk--circle { border-radius: 999px; }
+.sk--pill { border-radius: 999px; }
+.sk-card { background: var(--color-card); border-radius: 1.75rem; padding: 1.25rem; }
+.sk-stagger > :nth-child(2) .sk::after, .sk-stagger > :nth-child(2).sk::after { animation-delay: 0.1s; }
+.sk-stagger > :nth-child(3) .sk::after, .sk-stagger > :nth-child(3).sk::after { animation-delay: 0.2s; }
+.sk-stagger > :nth-child(4) .sk::after, .sk-stagger > :nth-child(4).sk::after { animation-delay: 0.3s; }
+@media (prefers-reduced-motion: reduce) {
+  .sk::after { animation: none; opacity: 0; }
+}
+/* Full-area page-transition loader that replaces the old spinner (see BusyOverlay) */
+.sk-overlay { position: fixed; top: 0; right: 0; bottom: 0; left: 17.5rem; z-index: 30; overflow: hidden; background: var(--app-canvas, var(--color-surface)); padding: 2rem 2rem 2rem 1.5rem; }
+@media (max-width: 1023px) { .sk-overlay { left: 0; top: 3.5rem; padding: 1rem; } }
