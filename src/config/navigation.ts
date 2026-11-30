@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import {
   BookOpen, CalendarDays, Bell, CreditCard, ClipboardList, GraduationCap, Users, UserCog,
   UserRound, FileBarChart,Settings, Award, School, Baby, Star,
-  KanbanSquare, Receipt, Tag, Megaphone, ShieldCheck, Crown, Users2, Landmark, BadgeCheck,
+  KanbanSquare, Receipt, Tag, Megaphone, ShieldCheck, Crown, Users2, Landmark, BadgeCheck, LifeBuoy,
 } from "lucide-react";
 import { PATHS } from "../routes/paths";
 import type { Role } from "./roles";
@@ -63,7 +63,7 @@ export const NAV_ITEMS: NavItem[] = [
 
 /** Footer links (shown under the main list). */
 export const FOOTER_ITEMS: NavItem[] = [
- // { title: "Get help", icon: LifeBuoy, path: PATHS.guide,    roles: ["student", "parent"] },
+ { title: "Help & support", icon: LifeBuoy, path: PATHS.help, roles: ["student", "parent"] },
   { title: "Settings", icon: Settings, path: PATHS.settings, roles: ALL },
 ];
 

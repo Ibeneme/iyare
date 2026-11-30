@@ -8,6 +8,8 @@ import axios from "axios";
 import { BASE_URL } from "../../../lib/baseUrl";
 import { useNavigate, useParams } from "react-router-dom";
 import { Loader2, Check, AlertCircle } from "lucide-react";
+import { PATHS } from "../../../routes/paths";
+import { CONTACT } from "../../../config/site";
 
 interface Discount {
   _id: string;
@@ -236,7 +238,7 @@ const SubscriptionPage: React.FC = () => {
                     if (studentId) {
                       handlePayNow(discountedPrice);
                     } else {
-                      navigate("/auth-sign-up");
+                      navigate(PATHS.register);
                     }
                   }}
                   disabled={paymentProcessing && !!studentId}
@@ -276,7 +278,7 @@ const SubscriptionPage: React.FC = () => {
         </p>
         <p className="mt-2">
           Need help?{" "}
-          <a href="/contact" className="text-primary font-medium underline">
+          <a href={`mailto:${CONTACT.email}`} className="text-primary font-medium underline">
             Contact Support
           </a>
         </p>

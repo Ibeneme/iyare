@@ -728,6 +728,13 @@ export default function ClassesMain() {
     const { status } = session;
     const subjectName = session.subjectId?.name || "General";
 
+    const buttonToneClass =
+      status === "finished"
+        ? "bg-[var(--row-bg)] text-[var(--color-muted)] border border-[var(--color-card-border)] opacity-60 cursor-not-allowed"
+        : status === "ongoing"
+          ? "bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500/20 dark:hover:bg-emerald-500/30 text-white dark:text-emerald-200 border border-emerald-700/30 dark:border-emerald-400/40 shadow-xs"
+          : "bg-[var(--color-card)] hover:bg-[var(--row-bg)] text-[var(--color-primary)] border border-[var(--color-card-border)] shadow-2xs";
+
     return (
       <button
         type="button"
@@ -739,13 +746,9 @@ export default function ClassesMain() {
           )
         }
         disabled={status === "finished"}
-        className={`btn !min-h-0 !py-2 !px-3.5 text-xs ${
+        className={`btn !min-h-0 !py-2 !px-3.5 text-xs font-medium rounded-xl transition-colors ${
           fullWidth ? "w-full" : "w-full sm:w-auto"
-        } justify-center inline-flex items-center gap-1.5 ${
-          status === "finished"
-            ? "btn-secondary opacity-60 cursor-not-allowed"
-            : "btn-primary"
-        }`}
+        } justify-center inline-flex items-center gap-1.5 ${buttonToneClass}`}
       >
         <PlusCircle size={14} />
         <span>
@@ -757,6 +760,16 @@ export default function ClassesMain() {
         </span>
       </button>
     );
+  };
+
+  const getRowSurfaceClass = (status: ClassStatus) => {
+    if (status === "ongoing") {
+      return "border-emerald-600/35 dark:border-emerald-500/40 bg-emerald-50/80 dark:bg-emerald-950/35 hover:bg-emerald-100/70 dark:hover:bg-emerald-950/50 ring-1 ring-emerald-600/15 dark:ring-emerald-400/20";
+    }
+    if (status === "finished") {
+      return "border-[var(--color-card-border)] bg-[var(--row-bg)]/45 dark:bg-white/[0.015] hover:bg-[var(--row-bg)]/70 dark:hover:bg-white/[0.03] opacity-85";
+    }
+    return "border-[var(--color-card-border)] bg-[var(--color-card)] dark:bg-white/[0.03] hover:bg-[var(--row-bg)]/55 dark:hover:bg-white/[0.055]";
   };
 
   const renderSessionItem = (session: SessionInstance) => {
@@ -771,34 +784,40 @@ export default function ClassesMain() {
       return (
         <div
           key={session.key}
-          className={`rounded-xl border px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 bg-[var(--color-card)] hover:bg-[var(--row-bg)]/60 transition-colors ${
-            status === "ongoing"
-              ? "border-[var(--color-primary)] ring-1 ring-[var(--color-primary)]/40"
-              : "border-[var(--color-card-border)]"
-          }`}
+          className={`rounded-xl border px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 transition-colors ${getRowSurfaceClass(status)}`}
         >
-          <div className="min-w-0 flex-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="inline-flex items-center gap-1 text-[11px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-[var(--row-bg)] text-[var(--color-muted)] font-medium">
-              <BookOpen size={11} />
-              <span className="truncate">{subjectCode || subjectName}</span>
-            </span>
-            <StatusPill status={status} />
+          <div className="min-w-0 flex-1 flex flex-col md:flex-row md:items-center gap-1.5 md:gap-3">
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="inline-flex items-center gap-1 text-[11px] uppercase tracking-wide px-2 py-0.5 rounded-md bg-[var(--row-bg)] dark:bg-white/[0.06] border border-[var(--color-card-border)] dark:border-white/10 text-[var(--color-muted)] font-medium">
+                <BookOpen
+                  size={11}
+                  className="text-emerald-700 dark:text-emerald-400/80"
+                />
+                <span className="truncate">{subjectCode || subjectName}</span>
+              </span>
+              <StatusPill status={status} />
+            </div>
+
             <span className="font-semibold text-xs sm:text-sm text-[var(--color-primary)] truncate">
               {session.title}
             </span>
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-muted)]">
+
+            <span className="inline-flex items-center gap-1.5 text-xs text-[var(--color-muted)] md:ml-auto shrink-0">
               {session.isRecurring ? (
-                <Repeat size={12} className="shrink-0" />
+                <Repeat
+                  size={12}
+                  className="shrink-0 text-emerald-700 dark:text-emerald-400/75"
+                />
               ) : (
-                <Calendar size={12} className="shrink-0" />
+                <Calendar size={12} className="shrink-0 opacity-75" />
               )}
               <span>{session.whenLabel}</span>
+              {teacherName && (
+                <span className="hidden xl:inline text-[var(--color-muted)]/80 truncate max-w-[140px]">
+                  · {teacherName}
+                </span>
+              )}
             </span>
-            {teacherName && (
-              <span className="text-xs text-[var(--color-muted)] truncate">
-                · {teacherName}
-              </span>
-            )}
           </div>
 
           <div className="shrink-0">{renderSessionAction(session)}</div>
@@ -810,16 +829,15 @@ export default function ClassesMain() {
       return (
         <div
           key={session.key}
-          className={`rounded-2xl border p-4 sm:p-5 flex flex-col justify-between bg-[var(--color-card)] hover:bg-[var(--row-bg)]/40 transition-colors ${
-            status === "ongoing"
-              ? "border-[var(--color-primary)] ring-1 ring-[var(--color-primary)]/40"
-              : "border-[var(--color-card-border)]"
-          }`}
+          className={`rounded-2xl border p-4 sm:p-5 flex flex-col justify-between transition-colors ${getRowSurfaceClass(status)}`}
         >
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wide px-2.5 py-0.5 rounded-full bg-[var(--row-bg)] text-[var(--color-muted)] font-medium">
-                <BookOpen size={12} />
+              <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wide px-2.5 py-0.5 rounded-md bg-[var(--row-bg)] dark:bg-white/[0.06] border border-[var(--color-card-border)] dark:border-white/10 text-[var(--color-muted)] font-medium">
+                <BookOpen
+                  size={12}
+                  className="text-emerald-700 dark:text-emerald-400/80"
+                />
                 <span className="truncate">{subjectCode || subjectName}</span>
               </span>
               <StatusPill status={status} />
@@ -842,7 +860,7 @@ export default function ClassesMain() {
                 {session.isRecurring ? (
                   <Repeat
                     size={15}
-                    className="text-[var(--color-muted)] shrink-0 mt-0.5"
+                    className="text-emerald-700 dark:text-emerald-400/80 shrink-0 mt-0.5"
                   />
                 ) : (
                   <Calendar
@@ -861,7 +879,7 @@ export default function ClassesMain() {
               )}
 
               {teacherName && (
-                <div className="flex items-center gap-2 pt-0.5">
+                <div className="flex items-center gap-2 pt-1">
                   <Avatar name={teacherName} size={22} />
                   <span className="text-xs font-medium text-[var(--color-muted)] truncate">
                     {teacherName}
@@ -871,7 +889,9 @@ export default function ClassesMain() {
             </div>
           </div>
 
-          <div className="mt-4">{renderSessionAction(session, true)}</div>
+          <div className="mt-4 pt-3 border-t border-[var(--color-card-border)]/60">
+            {renderSessionAction(session, true)}
+          </div>
         </div>
       );
     }
@@ -880,16 +900,15 @@ export default function ClassesMain() {
     return (
       <div
         key={session.key}
-        className={`rounded-2xl border px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 bg-[var(--color-card)] hover:bg-[var(--row-bg)]/60 transition-colors ${
-          status === "ongoing"
-            ? "border-[var(--color-primary)] ring-1 ring-[var(--color-primary)]/40"
-            : "border-[var(--color-card-border)]"
-        }`}
+        className={`rounded-2xl border px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 transition-colors ${getRowSurfaceClass(status)}`}
       >
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wide px-2.5 py-0.5 rounded-full bg-[var(--row-bg)] text-[var(--color-muted)] font-medium">
-              <BookOpen size={11} />
+            <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wide px-2.5 py-0.5 rounded-md bg-[var(--row-bg)] dark:bg-white/[0.06] border border-[var(--color-card-border)] dark:border-white/10 text-[var(--color-muted)] font-medium">
+              <BookOpen
+                size={11}
+                className="text-emerald-700 dark:text-emerald-400/80"
+              />
               <span className="truncate">{subjectCode || subjectName}</span>
             </span>
             <StatusPill status={status} />
@@ -909,7 +928,7 @@ export default function ClassesMain() {
               {session.isRecurring ? (
                 <Repeat
                   size={13}
-                  className="text-[var(--color-muted)] shrink-0"
+                  className="text-emerald-700 dark:text-emerald-400/80 shrink-0"
                 />
               ) : (
                 <Calendar
@@ -947,21 +966,22 @@ export default function ClassesMain() {
     appearance === "grid"
       ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
       : appearance === "compact"
-        ? "space-y-1.5"
-        : "space-y-2.5";
+        ? "space-y-2"
+        : "space-y-3";
 
   return (
     <div className="page space-y-4 sm:space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-medium text-[var(--color-muted)]">
-          Timetable · {roleInfo.roleLabel} view
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-muted)] px-2.5 py-1 rounded-lg bg-[var(--row-bg)] dark:bg-white/[0.03] border border-[var(--color-card-border)]">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+          <span>Timetable · {roleInfo.roleLabel} view</span>
         </span>
 
         <div className="flex items-center gap-2">
           <div
             role="group"
             aria-label="Choose layout appearance"
-            className="inline-flex items-center rounded-xl border border-[var(--color-card-border)] bg-[var(--row-bg)] p-0.5"
+            className="inline-flex items-center rounded-xl border border-[var(--color-card-border)] bg-[var(--row-bg)] dark:bg-white/[0.03] p-0.5"
           >
             {APPEARANCE_OPTIONS.map(({ mode, label, Icon }) => {
               const active = appearance === mode;
@@ -971,10 +991,10 @@ export default function ClassesMain() {
                   type="button"
                   onClick={() => handleAppearanceChange(mode)}
                   aria-pressed={active}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
                     active
-                      ? "bg-[var(--color-primary)] text-[var(--color-brand-fg)]"
-                      : "text-[var(--color-muted)] hover:text-[var(--color-primary)]"
+                      ? "bg-emerald-700 text-white dark:bg-emerald-950/90 dark:text-emerald-200 border border-emerald-800/30 dark:border-emerald-500/35 shadow-2xs"
+                      : "text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-card)]/70 dark:hover:bg-white/[0.04] border border-transparent"
                   }`}
                 >
                   <Icon size={13} />
@@ -989,7 +1009,7 @@ export default function ClassesMain() {
             onClick={() => setShowPageInfo((prev) => !prev)}
             aria-expanded={showPageInfo}
             aria-label="Toggle page information"
-            className="btn btn-secondary !min-h-0 !py-1.5 !px-3 text-xs inline-flex items-center gap-1.5"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-card-border)] bg-[var(--color-card)] hover:bg-[var(--row-bg)] dark:bg-white/[0.03] dark:hover:bg-white/[0.07] text-[var(--color-muted)] hover:text-[var(--color-primary)] py-1.5 px-3 text-xs font-medium transition-colors"
           >
             <Info size={14} />
             <span>Info</span>
@@ -998,11 +1018,11 @@ export default function ClassesMain() {
       </div>
 
       {showPageInfo && (
-        <div className="p-3.5 sm:px-4 bg-[var(--row-bg)] border border-[var(--color-card-border)] rounded-2xl flex items-start sm:items-center justify-between gap-3">
+        <div className="p-3.5 sm:px-4 bg-[var(--row-bg)] dark:bg-white/[0.03] border border-[var(--color-card-border)] rounded-2xl flex items-start sm:items-center justify-between gap-3">
           <div className="flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-[var(--color-muted)]">
             <Info
               size={16}
-              className="text-[var(--color-primary)] shrink-0 mt-0.5 sm:mt-0"
+              className="text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5 sm:mt-0"
             />
             <span>
               <strong className="font-medium text-[var(--color-primary)]">
@@ -1015,7 +1035,7 @@ export default function ClassesMain() {
             type="button"
             onClick={() => setShowPageInfo(false)}
             aria-label="Close page information"
-            className="p-1 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-card)] transition-colors shrink-0"
+            className="p-1 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-card)] dark:hover:bg-white/[0.06] transition-colors shrink-0"
           >
             <X size={14} />
           </button>
@@ -1030,9 +1050,12 @@ export default function ClassesMain() {
       />
 
       {!loading && error && sessions.length === 0 && (
-        <div className="p-4 bg-[var(--color-danger-bg)] border border-[var(--color-card-border)] rounded-2xl flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 text-sm font-medium text-[var(--color-danger)]">
-            <AlertCircle size={18} className="shrink-0" />
+        <div className="p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-500/30 rounded-2xl flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 text-sm font-medium text-rose-800 dark:text-rose-200">
+            <AlertCircle
+              size={18}
+              className="shrink-0 text-rose-600 dark:text-rose-400"
+            />
             <span>{error}</span>
           </div>
           <button
@@ -1066,7 +1089,7 @@ export default function ClassesMain() {
                 type="text"
                 placeholder="Search title, subject, teacher…"
                 aria-label="Search classes"
-                className="form-input w-full !pl-9 !min-h-0 !py-1.5 text-sm"
+                className="form-input w-full !pl-9 !min-h-0 !py-1.5 text-sm bg-[var(--color-card)] dark:bg-white/[0.03] border-[var(--color-card-border)]"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -1075,7 +1098,7 @@ export default function ClassesMain() {
             <div
               role="tablist"
               aria-label="Filter sessions by status"
-              className="flex items-center gap-1.5 overflow-x-auto"
+              className="flex items-center gap-1 rounded-xl border border-[var(--color-card-border)] bg-[var(--row-bg)] dark:bg-white/[0.03] p-0.5 overflow-x-auto"
             >
               {FILTER_TABS.map((tab) => {
                 const active = statusFilter === tab.key;
@@ -1086,12 +1109,16 @@ export default function ClassesMain() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setStatusFilter(tab.key)}
-                    className={`btn !min-h-0 !py-1.5 !px-3 text-xs whitespace-nowrap ${
-                      active ? "btn-primary" : "btn-secondary"
+                    className={`!min-h-0 !py-1.5 !px-3 text-xs font-medium rounded-lg whitespace-nowrap inline-flex items-center gap-1.5 transition-colors ${
+                      active
+                        ? "bg-emerald-700 text-white dark:bg-emerald-950/90 dark:text-emerald-200 border border-emerald-800/30 dark:border-emerald-500/35"
+                        : "text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-card)]/70 dark:hover:bg-white/[0.04] border border-transparent"
                     }`}
                   >
                     <span>{tab.label}</span>
-                    <span className="opacity-75">({counts[tab.key]})</span>
+                    <span className="text-[11px] opacity-80">
+                      ({counts[tab.key]})
+                    </span>
                   </button>
                 );
               })}
@@ -1101,7 +1128,7 @@ export default function ClassesMain() {
       >
         {loading ? (
           <div className="flex flex-col items-center justify-center py-14 gap-3 text-[var(--color-muted)]">
-            <Loader2 className="w-7 h-7 animate-spin text-[var(--color-primary)]" />
+            <Loader2 className="w-7 h-7 animate-spin text-emerald-700 dark:text-emerald-400" />
             <p className="text-xs font-medium">Loading schedule…</p>
           </div>
         ) : filteredSessions.length === 0 ? (
@@ -1127,15 +1154,20 @@ export default function ClassesMain() {
                 }`}
               >
                 <div className="flex items-baseline justify-between gap-2">
-                  <div>
-                    <h2 className="text-sm sm:text-base font-semibold text-[var(--color-primary)]">
-                      {group.heading}
-                    </h2>
-                    <p className="text-xs text-[var(--color-muted)]">
-                      {group.description}
-                    </p>
+                  <div className="flex items-center gap-2">
+                    {group.status === "ongoing" && (
+                      <span className="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse shrink-0" />
+                    )}
+                    <div>
+                      <h2 className="text-sm sm:text-base font-semibold text-[var(--color-primary)]">
+                        {group.heading}
+                      </h2>
+                      <p className="text-xs text-[var(--color-muted)]">
+                        {group.description}
+                      </p>
+                    </div>
                   </div>
-                  <span className="text-xs text-[var(--color-muted)] shrink-0">
+                  <span className="text-xs text-[var(--color-muted)] px-2.5 py-0.5 rounded-full bg-[var(--row-bg)] dark:bg-white/[0.04] border border-[var(--color-card-border)] shrink-0">
                     {group.items.length}{" "}
                     {group.items.length === 1 ? "session" : "sessions"}
                   </span>

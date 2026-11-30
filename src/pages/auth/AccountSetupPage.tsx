@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import axios from "axios";
 import { BASE_URL } from "../../lib/baseUrl";
+import { PATHS } from "../../routes/paths";
 
 const API_BASE = `${BASE_URL}/api/users`;
 const GRADES_API = `${BASE_URL}/api/grades/grades`;
@@ -392,7 +393,7 @@ const UserSetup: React.FC = () => {
                   Please add a child to continue.
                 </p>
                 <button
-                  onClick={() => navigate("/register-students")}
+                  onClick={() => navigate(PATHS.wardNew)}
                   className="btn-primary mt-6"
                 >
                   Add Child

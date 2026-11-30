@@ -24,7 +24,7 @@ export default function ReceiptList({ receipts, thumbnails = false }: { receipts
           >
             {thumbnails && img && (
               <a href={r.url} target="_blank" rel="noopener noreferrer" className="block bg-[var(--color-surface)]">
-                <img src={r.url} alt={`Receipt ${r.fileName}`} loading="lazy" className="w-full h-40 object-contain" />
+                <img src={r.url} alt={`Receipt ${r.fileName}`} width={320} height={160} loading="lazy" decoding="async" className="w-full h-40 object-contain" />
               </a>
             )}
             <div className="flex items-center gap-2 px-3 py-2 text-xs">

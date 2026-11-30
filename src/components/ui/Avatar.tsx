@@ -46,7 +46,7 @@ const Avatar: React.FC<Props> = ({ name, email, src, size = 40, className = "" }
   const seed = `${name || ""}${email || ""}`;
   return (
     <span className={`inline-block shrink-0 overflow-hidden rounded-full ${className}`} style={{ width: size, height: size }} title={name}>
-      {src && !broken ? <img src={src} alt={name ? `${name}'s photo` : ""} width={size} height={size} className="h-full w-full object-cover" onError={() => setBroken(true)} /> : <Cartoon seed={seed} size={size} />}
+      {src && !broken ? <img src={src} alt={name ? `${name}'s photo` : ""} width={size} height={size} loading="lazy" decoding="async" className="h-full w-full object-cover" onError={() => setBroken(true)} /> : <Cartoon seed={seed} size={size} />}
     </span>
   );
 };

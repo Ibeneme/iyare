@@ -14,6 +14,7 @@ import BankAccountsPage from "./pages/app/admin/BankAccountsPage";
 import BankTransferPage from "./pages/app/payments/BankTransferPage";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import CareersPage from "./Landing/Careers/CareersPage";
+import CareerRolePage from "./Landing/Careers/CareerRolePage";
 import ClassDetailsPage from "./pages/app/classes/ClassDetailsPage";
 import ClassFormPage from "./pages/app/forms/ClassFormPage";
 import ClassesPage from "./pages/app/classes/ClassesPage";
@@ -50,7 +51,10 @@ import ReportsPage from "./pages/app/reports/ReportsPage";
 import RoleRoute from "./routes/RoleRoute";
 import ScheduleClassPage from "./pages/app/subjects/ScheduleClassPage";
 import ScrollToTop from "./components/common/ScrollToTop";
-import SEO from "./components/common/SEO";
+import RouteSEO from "./components/common/RouteSEO";
+import SupportBot from "./components/help/SupportBot";
+import { SupportBotProvider } from "./contexts/SupportBotContext";
+import HelpCenterPage from "./pages/app/help/HelpCenterPage";
 import SettingsPage from "./pages/app/settings/SettingsPage";
 import SignInPage from "./pages/auth/SignInPage";
 import SubjectDetailsPage from "./pages/app/subjects/SubjectDetailsPage";
@@ -70,30 +74,10 @@ import VerifyPaymentPage from "./Landing/Pricing/VerifyPaymentPage";
 import WardFormPage from "./pages/app/wards/WardFormPage";
 import WardsPage from "./pages/app/wards/WardsPage";
 
-const ORG_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
-  name: "Yare Height Learning Hub",
-  url: "https://www.yareheight.com",
-  logo: "https://www.yareheight.com/logo.png",
-  image: "https://www.yareheight.com/logo.png",
-  description:
-    "Yare Height connects students and parents with qualified teachers for a world-class learning experience.",
-};
-
 /** Marketing page = navbar + content + footer. */
-const Public = ({
-  title,
-  path,
-  children,
-}: {
-  title: string;
-  path: string;
-  children: React.ReactNode;
-}) => (
+const Public = ({ children }: { children: React.ReactNode }) => (
   <LandingShell>
     <PublicNavbar />
-    <SEO title={title} canonical={path} />
     {children}
     <PublicFooter />
   </LandingShell>
@@ -108,14 +92,16 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
-      <SEO structuredData={ORG_SCHEMA} />
+      {/* Title, description, robots, canonical, Open Graph and Twitter tags for every route: config/seo.ts */}
+      <RouteSEO />
 
+      <SupportBotProvider>
       <Routes>
         {/* ── Public ── */}
         <Route
           path={PATHS.about}
           element={
-            <Public title="About Us" path={PATHS.about}>
+            <Public>
               <AboutPage />
             </Public>
           }
@@ -124,7 +110,6 @@ function App() {
           path={PATHS.accountSetup}
           element={
             <>
-              <SEO title="Account Setup" noIndex />
               <AccountSetupPage />
             </>
           }
@@ -132,15 +117,23 @@ function App() {
         <Route
           path={PATHS.careers}
           element={
-            <Public title="Careers" path={PATHS.careers}>
+            <Public>
               <CareersPage />
+            </Public>
+          }
+        />
+        <Route
+          path={PATHS.careerRole}
+          element={
+            <Public>
+              <CareerRolePage />
             </Public>
           }
         />
         <Route
           path={PATHS.home}
           element={
-            <Public title="Home — Online Learning for Every Student" path="/">
+            <Public>
               <HomePage />
             </Public>
           }
@@ -157,7 +150,7 @@ function App() {
         <Route
           path={PATHS.pricing}
           element={
-            <Public title="Pricing Plans" path={PATHS.pricing}>
+            <Public>
               <PricingPage />
             </Public>
           }
@@ -165,7 +158,7 @@ function App() {
         <Route
           path={PATHS.privacy}
           element={
-            <Public title="Privacy Policy" path={PATHS.privacy}>
+            <Public>
               <PrivacyPolicyPage />
             </Public>
           }
@@ -173,7 +166,7 @@ function App() {
         <Route
           path={PATHS.subjectsOverview}
           element={
-            <Public title="Subjects" path={PATHS.subjectsOverview}>
+            <Public>
               <SubjectsOverviewPage />
             </Public>
           }
@@ -181,7 +174,7 @@ function App() {
         <Route
           path={PATHS.terms}
           element={
-            <Public title="Terms & Conditions" path={PATHS.terms}>
+            <Public>
               <TermsPage />
             </Public>
           }
@@ -201,7 +194,6 @@ function App() {
             path={PATHS.adminSignIn}
             element={
               <>
-                <SEO title="Admin Sign In" noIndex />
                 <AdminSignInPage />
               </>
             }
@@ -210,7 +202,6 @@ function App() {
             path={PATHS.forgotPassword}
             element={
               <>
-                <SEO title="Forgot Password" noIndex />
                 <ForgotPasswordPage />
               </>
             }
@@ -219,7 +210,6 @@ function App() {
             path={PATHS.register}
             element={
               <>
-                <SEO title="Create Account" noIndex />
                 <RegisterPage />
               </>
             }
@@ -228,7 +218,6 @@ function App() {
             path={PATHS.signIn}
             element={
               <>
-                <SEO title="Sign In" noIndex />
                 <SignInPage />
               </>
             }
@@ -316,6 +305,14 @@ function App() {
 
           {/* Students & parents */}
           <Route element={<RoleRoute allow={["student", "parent"]} />}>
+            <Route
+              path={PATHS.help}
+              element={
+                <InApp>
+                  <HelpCenterPage />
+                </InApp>
+              }
+            />
             <Route
               path={PATHS.enrolledCourses}
               element={
@@ -603,6 +600,9 @@ function App() {
           }
         />
       </Routes>
+      {/* Floating help + support chat for signed-in parents and students. */}
+      <SupportBot />
+      </SupportBotProvider>
     </Router>
   );
 }

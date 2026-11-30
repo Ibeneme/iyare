@@ -10,6 +10,7 @@ export const PATHS = {
   plans: "/plans",
   subjectsOverview: "/subjects",
   careers: "/careers",
+  careerRole: "/careers/:jobId",
   privacy: "/privacy",
   terms: "/terms",
   verifyPayment: "/verify-payment",
@@ -45,6 +46,7 @@ export const PATHS = {
   profileEdit: "/app/profile/edit",
   addStudent: "/app/students/new",
   guide: "/app/guide",
+  help: "/app/help",
   settings: "/app/settings",
   // Server-backed pages
   tasks: "/app/tasks",
