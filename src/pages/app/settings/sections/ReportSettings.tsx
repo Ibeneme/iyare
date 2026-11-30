@@ -63,10 +63,10 @@ const SettingReport: React.FC = () => {
     <div className="max-w-4xl text-left">
       {/* Header Context */}
       <header className="mb-10 space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--color-success-bg)] text-[var(--color-primary)] rounded-lg text-[10px] font-semibold  tracking-tight border border-[var(--color-card-border)]">
+        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--color-success-bg)] text-[var(--color-text)] rounded-lg text-[10px] font-semibold  tracking-tight border border-[var(--color-card-border)]">
           <FiAlertCircle size={12} className="text-[var(--color-warning)]" /> Support Desk
         </div>
-        <h1 className="text-4xl md:text-5xl font-semibold text-[var(--color-primary)] tracking-tight leading-none">
+        <h1 className="text-4xl md:text-5xl font-semibold text-[var(--color-text)] tracking-tight leading-none">
           Send a Report
         </h1>
         <p className="text-[var(--color-muted)] font-semibold max-w-xl text-sm leading-relaxed">
@@ -84,7 +84,7 @@ const SettingReport: React.FC = () => {
 
             <div className="relative z-10 space-y-6">
               <div className="space-y-2">
-                <h4 className="text-sm font-semibold text-[var(--color-primary)]  tracking-tight">
+                <h4 className="text-sm font-semibold text-[var(--color-text)]  tracking-tight">
                   Direct Contact
                 </h4>
                 <p className="text-[11px] text-[var(--color-muted)] font-semibold leading-relaxed">
@@ -95,12 +95,12 @@ const SettingReport: React.FC = () => {
 
               <a
                 href={`mailto:${email}`}
-                className="flex items-center gap-3 p-4 bg-[var(--color-card)] border border-[var(--color-card-border)] rounded-2xl group transition-all hover:border-[var(--color-primary)]"
+                className="flex items-center gap-3 p-4 bg-[var(--color-card)] border border-[var(--color-card-border)] rounded-2xl group transition-all hover:border-[var(--color-text)]"
               >
-                <div className="p-2 bg-[var(--color-success-bg)] text-[var(--color-primary)] rounded-lg group-hover:bg-[var(--color-brand)] group-hover:text-[var(--color-brand-fg)] transition-colors">
+                <div className="p-2 bg-[var(--color-success-bg)] text-[var(--color-text)] rounded-lg group-hover:bg-[var(--color-brand)] group-hover:text-[var(--color-brand-fg)] transition-colors">
                   <FiMail size={16} />
                 </div>
-                <span className="text-xs font-semibold text-[var(--color-primary)] tracking-tight truncate">
+                <span className="text-xs font-semibold text-[var(--color-text)] tracking-tight truncate">
                   {email}
                 </span>
               </a>
@@ -130,7 +130,7 @@ const SettingReport: React.FC = () => {
                   placeholder="e.g., Dashboard synchronization delay"
                   value={reportTitle}
                   onChange={(e) => setReportTitle(e.target.value)}
-                  className="w-full pl-12 pr-5 py-4 bg-[var(--color-card)] border border-[var(--color-card-border)] rounded-2xl font-semibold text-[var(--color-primary)] outline-none focus:border-[var(--color-primary)] focus:ring-4 focus:ring-emerald-50 transition-all placeholder:text-[var(--color-muted)]"
+                  className="w-full pl-12 pr-5 py-4 bg-[var(--color-card)] border border-[var(--color-card-border)] rounded-2xl font-semibold text-[var(--color-text)] outline-none focus:border-[var(--color-text)] focus:ring-4 focus:ring-emerald-50 transition-all placeholder:text-[var(--color-muted)]"
                   required
                 />
               </div>
@@ -145,7 +145,7 @@ const SettingReport: React.FC = () => {
                 value={reportDescription}
                 onChange={(e) => setReportDescription(e.target.value)}
                 rows={6}
-                className="w-full p-5 bg-[var(--color-card)] border border-[var(--color-card-border)] rounded-3xl font-semibold text-[var(--color-primary)] outline-none focus:border-[var(--color-primary)] focus:ring-4 focus:ring-emerald-50 transition-all placeholder:text-[var(--color-muted)] resize-none"
+                className="w-full p-5 bg-[var(--color-card)] border border-[var(--color-card-border)] rounded-3xl font-semibold text-[var(--color-text)] outline-none focus:border-[var(--color-text)] focus:ring-4 focus:ring-emerald-50 transition-all placeholder:text-[var(--color-muted)] resize-none"
                 required
               />
             </div>

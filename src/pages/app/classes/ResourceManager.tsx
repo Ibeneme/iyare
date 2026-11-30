@@ -247,7 +247,7 @@ const ResourcesPage: React.FC<ResourcesPageProps> = ({ classId }) => {
           <div className="w-24 h-24 mx-auto mb-4 bg-[var(--color-surface-alt)] border border-dashed rounded-xl flex items-center justify-center">
             {getIcon(activeType)}
           </div>
-          <h2 className="text-xl font-semibold text-[var(--color-primary)] mb-2">
+          <h2 className="text-xl font-semibold text-[var(--color-text)] mb-2">
             No {activeType}s yet
           </h2>
           <p className="text-[var(--color-muted)] max-w-md mx-auto">
@@ -266,7 +266,7 @@ const ResourcesPage: React.FC<ResourcesPageProps> = ({ classId }) => {
             >
               <div className="flex justify-between items-start">
                 <div className="flex-1">
-                  <h3 className="text-lg font-semibold text-[var(--color-primary)] mb-1">
+                  <h3 className="text-lg font-semibold text-[var(--color-text)] mb-1">
                     {res.title}
                   </h3>
                   <p className="text-[var(--color-muted)] text-sm leading-relaxed">
@@ -323,7 +323,7 @@ const ResourcesPage: React.FC<ResourcesPageProps> = ({ classId }) => {
  activeType
  )} rounded-t-3xl`}
               />
-              <h2 className="text-2xl font-bold text-[var(--color-primary)] mb-3">
+              <h2 className="text-2xl font-bold text-[var(--color-text)] mb-3">
                 {showEditModal ? "Edit" : "Add New"}{" "}
                 {activeType.charAt(0).toUpperCase() + activeType.slice(1)}
               </h2>
@@ -348,7 +348,7 @@ const ResourcesPage: React.FC<ResourcesPageProps> = ({ classId }) => {
                     value={newTitle}
                     onChange={(e) => setNewTitle(e.target.value)}
                     required
-                    className="peer w-full px-4 py-3 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl text-[var(--color-primary)] placeholder-transparent focus:outline-none focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-transparent transition"
+                    className="peer w-full px-4 py-3 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl text-[var(--color-text)] placeholder-transparent focus:outline-none focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-transparent transition"
                     placeholder="Title"
                   />
                   <label className="absolute left-4 -top-2.5 bg-[var(--color-card)] px-2 text-xs font-medium text-[var(--color-success)] transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:text-[var(--color-subtle)] peer-placeholder-shown:top-3.5 peer-focus:-top-2.5 peer-focus:text-xs peer-focus:text-[var(--color-success)]">
@@ -362,7 +362,7 @@ const ResourcesPage: React.FC<ResourcesPageProps> = ({ classId }) => {
                     onChange={(e) => setNewDescription(e.target.value)}
                     rows={6}
                     required
-                    className="peer w-full px-4 py-3 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl text-[var(--color-primary)] placeholder-transparent focus:outline-none focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-transparent transition resize-none"
+                    className="peer w-full px-4 py-3 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl text-[var(--color-text)] placeholder-transparent focus:outline-none focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-transparent transition resize-none"
                     placeholder="Description"
                   />
                   <label className="absolute left-4 -top-2.5 bg-[var(--color-card)] px-2 text-xs font-medium text-[var(--color-success)] transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:text-[var(--color-subtle)] peer-placeholder-shown:top-3.5 peer-focus:-top-2.5 peer-focus:text-xs peer-focus:text-[var(--color-success)]">
@@ -411,7 +411,7 @@ const ResourcesPage: React.FC<ResourcesPageProps> = ({ classId }) => {
               <div className="w-20 h-20 mx-auto mb-5 bg-[var(--color-danger-bg)] rounded-full flex items-center justify-center">
                 <FaTrash className="w-10 h-10 text-[var(--color-danger)]" />
               </div>
-              <h2 className="text-2xl font-bold text-[var(--color-primary)] mb-3">
+              <h2 className="text-2xl font-bold text-[var(--color-text)] mb-3">
                 Delete {activeType}?
               </h2>
               <p className="text-sm text-[var(--color-muted)] mb-6">

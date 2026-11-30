@@ -8,15 +8,15 @@ import {
   GraduationCap,
   LogOut,
   Menu,
-  Moon,
   Search,
   ShieldCheck,
-  Sun,
   X,
 } from "lucide-react";
 import Avatar from "../ui/Avatar";
+import { syncMyAvatarOnce, useTeenModeClass } from "../avatar/myAvatar";
+import "./sidebar.css";
 import useAuth from "../../hooks/useAuth";
-import { useTheme } from "../../contexts/ThemeContext";
+import ThemePicker from "../common/ThemePicker";
 import {
   FOOTER_ITEMS,
   NAV_ITEMS,
@@ -40,7 +40,7 @@ const linkClass = (active: boolean) =>
   `group flex items-center gap-3 px-3.5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${focusRingClass} ${
     active
       ? "bg-[var(--color-sidebar-active-bg)] text-[var(--color-sidebar-active-text)] shadow-sm"
-      : "text-[var(--color-sidebar-text)] hover:bg-white/10 hover:text-white active:scale-[0.99]"
+      : "text-[var(--color-sidebar-text)] hover:bg-[rgb(var(--sb-rgb)/0.1)] hover:text-[rgb(var(--sb-rgb))] active:scale-[0.99]"
   }`;
 
 const HIDDEN_STUDENT_KEYWORDS = ["grade", "grades", "fee", "fees"];
@@ -157,7 +157,7 @@ const Brand: React.FC = () => (
     <span className="w-9 h-9 rounded-xl bg-[var(--color-accent)] grid place-items-center shrink-0 transition-transform duration-200 group-hover:scale-105">
       <GraduationCap size={18} className="text-[var(--color-accent-fg)]" />
     </span>
-    <span className="font-semibold tracking-tight text-white truncate">
+    <span className="font-semibold tracking-tight text-[rgb(var(--sb-rgb))] truncate">
       Yare Height
     </span>
   </Link>
@@ -214,7 +214,7 @@ const LogoutConfirmModal: React.FC<LogoutConfirmModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 8 }}
             transition={{ duration: 0.16, ease: "easeOut" }}
-            className="relative z-10 w-full max-w-sm rounded-3xl bg-[var(--color-sidebar-bg)] border border-white/15 p-5 text-white"
+            className="relative z-10 w-full max-w-sm rounded-3xl bg-[var(--color-sidebar-bg)] border border-[rgb(var(--sb-rgb)/0.15)] p-5 text-[rgb(var(--sb-rgb))]"
             style={{ boxShadow: "var(--shadow-elevated)" }}
           >
             <div className="flex items-start justify-between gap-3">
@@ -226,7 +226,7 @@ const LogoutConfirmModal: React.FC<LogoutConfirmModalProps> = ({
                 disabled={isSigningOut}
                 onClick={onCancel}
                 aria-label="Close confirmation dialog"
-                className={`w-8 h-8 grid place-items-center rounded-full text-white/70 hover:bg-white/10 hover:text-white transition-colors disabled:opacity-50 ${focusRingClass}`}
+                className={`w-8 h-8 grid place-items-center rounded-full text-[rgb(var(--sb-rgb)/0.7)] hover:bg-[rgb(var(--sb-rgb)/0.1)] hover:text-[rgb(var(--sb-rgb))] transition-colors disabled:opacity-50 ${focusRingClass}`}
               >
                 <X size={16} />
               </button>
@@ -235,13 +235,13 @@ const LogoutConfirmModal: React.FC<LogoutConfirmModalProps> = ({
             <div className="mt-3.5 space-y-1.5">
               <h2
                 id="logout-modal-title"
-                className="text-base font-semibold tracking-tight text-white"
+                className="text-base font-semibold tracking-tight text-[rgb(var(--sb-rgb))]"
               >
                 Sign out of your account?
               </h2>
               <p
                 id="logout-modal-desc"
-                className="text-sm text-white/70 leading-relaxed"
+                className="text-sm text-[rgb(var(--sb-rgb)/0.7)] leading-relaxed"
               >
                 You will need to sign in again to access your courses, classes,
                 and account settings.
@@ -254,7 +254,7 @@ const LogoutConfirmModal: React.FC<LogoutConfirmModalProps> = ({
                 type="button"
                 disabled={isSigningOut}
                 onClick={onCancel}
-                className={`px-4 py-2 rounded-full text-sm font-medium bg-white/10 text-white hover:bg-white/15 transition-colors disabled:opacity-50 ${focusRingClass}`}
+                className={`px-4 py-2 rounded-full text-sm font-medium bg-[rgb(var(--sb-rgb)/0.1)] text-[rgb(var(--sb-rgb))] hover:bg-[rgb(var(--sb-rgb)/0.15)] transition-colors disabled:opacity-50 ${focusRingClass}`}
               >
                 Cancel
               </button>
@@ -313,7 +313,7 @@ const NavList: React.FC<{ items: NavItem[]; onNavigate?: () => void }> = ({
                 to={item.path!}
                 end={hasSubPath(item.path!)}
                 onClick={onNavigate}
-                className={({ isActive }) => linkClass(isActive)}
+                className={({ isActive }) => `${linkClass(isActive)}${item.badge ? " nav-link--badged" : ""}`}
               >
                 {({ isActive }) => (
                   <>
@@ -324,6 +324,7 @@ const NavList: React.FC<{ items: NavItem[]; onNavigate?: () => void }> = ({
                       }`}
                     />
                     <span className="truncate">{item.title}</span>
+                    <NavBadge item={item} />
                   </>
                 )}
               </NavLink>
@@ -365,7 +366,7 @@ const NavList: React.FC<{ items: NavItem[]; onNavigate?: () => void }> = ({
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.2, ease: "easeInOut" }}
-                  className="overflow-hidden ml-5 pl-3 border-l border-white/15 space-y-0.5"
+                  className="overflow-hidden ml-5 pl-3 border-l border-[rgb(var(--sb-rgb)/0.15)] space-y-0.5"
                 >
                   {item.children.map((c) => (
                     <li key={c.title}>
@@ -376,8 +377,8 @@ const NavList: React.FC<{ items: NavItem[]; onNavigate?: () => void }> = ({
                         className={({ isActive }) =>
                           `flex items-center justify-between px-3 py-2 rounded-xl text-sm transition-all duration-150 ${focusRingClass} ${
                             isActive
-                              ? "bg-white/10 text-[var(--color-accent)] font-semibold"
-                              : "text-[var(--color-sidebar-text)] hover:bg-white/5 hover:text-white hover:translate-x-0.5"
+                              ? "bg-[rgb(var(--sb-rgb)/0.1)] text-[var(--color-accent)] font-semibold"
+                              : "text-[var(--color-sidebar-text)] hover:bg-[rgb(var(--sb-rgb)/0.05)] hover:text-[rgb(var(--sb-rgb))] hover:translate-x-0.5"
                           }`
                         }
                       >
@@ -395,6 +396,20 @@ const NavList: React.FC<{ items: NavItem[]; onNavigate?: () => void }> = ({
   );
 };
 
+/** "BETA"-style pill after a menu label, with a hover/focus tooltip and a screen-reader note. */
+const NavBadge: React.FC<{ item: NavItem }> = ({ item }) =>
+  item.badge ? (
+    <span className="nav-beta ml-auto shrink-0">
+      <span aria-hidden="true">{item.badge}</span>
+      <span className="sr-only">({item.badgeHint || item.badge})</span>
+      {item.badgeHint && (
+        <span className="nav-beta__tip" role="tooltip" aria-hidden="true">
+          {item.badgeHint}
+        </span>
+      )}
+    </span>
+  ) : null;
+
 /** Everything inside the panel; used by the desktop sidebar and the mobile drawer. */
 const PanelContent: React.FC<{
   onNavigate?: () => void;
@@ -402,7 +417,6 @@ const PanelContent: React.FC<{
   onRequestLogout: () => void;
 }> = ({ onNavigate, onClose, onRequestLogout }) => {
   const { role, displayName, email, isSuperAdmin, user } = useAuth();
-  const { isDark, toggleTheme } = useTheme();
   const [query, setQuery] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
 
@@ -469,7 +483,7 @@ const PanelContent: React.FC<{
             to={PATHS.notifications}
             onClick={onNavigate}
             aria-label="Notifications"
-            className={`w-9 h-9 grid place-items-center rounded-full text-[var(--color-sidebar-text)] hover:bg-white/10 hover:text-white transition-colors ${focusRingClass}`}
+            className={`w-9 h-9 grid place-items-center rounded-full text-[var(--color-sidebar-text)] hover:bg-[rgb(var(--sb-rgb)/0.1)] hover:text-[rgb(var(--sb-rgb))] transition-colors ${focusRingClass}`}
           >
             <Bell size={18} />
           </Link>
@@ -478,7 +492,7 @@ const PanelContent: React.FC<{
               type="button"
               onClick={onClose}
               aria-label="Close menu"
-              className={`w-9 h-9 grid place-items-center rounded-full text-[var(--color-sidebar-text)] hover:bg-white/10 hover:text-white transition-colors ${focusRingClass}`}
+              className={`w-9 h-9 grid place-items-center rounded-full text-[var(--color-sidebar-text)] hover:bg-[rgb(var(--sb-rgb)/0.1)] hover:text-[rgb(var(--sb-rgb))] transition-colors ${focusRingClass}`}
             >
               <X size={18} />
             </button>
@@ -490,7 +504,7 @@ const PanelContent: React.FC<{
       <div className="relative shrink-0">
         <Search
           size={15}
-          className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/50 pointer-events-none"
+          className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[rgb(var(--sb-rgb)/0.5)] pointer-events-none"
         />
         <input
           ref={searchRef}
@@ -498,9 +512,9 @@ const PanelContent: React.FC<{
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search menu..."
           aria-label="Search menu"
-          className="w-full h-10 pl-9 pr-9 rounded-full bg-white/10 text-sm text-white placeholder:text-white/50 outline-none border border-white/10 transition-all duration-200 hover:bg-white/[0.13] focus:bg-white/[0.14] focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/40"
+          className="w-full h-10 pl-9 pr-9 rounded-full bg-[rgb(var(--sb-rgb)/0.1)] text-sm text-[rgb(var(--sb-rgb))] placeholder:text-[rgb(var(--sb-rgb)/0.5)] outline-none border border-[rgb(var(--sb-rgb)/0.1)] transition-all duration-200 hover:bg-[rgb(var(--sb-rgb)/0.13)] focus:bg-[rgb(var(--sb-rgb)/0.14)] focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/40"
         />
-        <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-white/70 bg-white/10 border border-white/10 rounded-md px-1.5 py-0.5">
+        <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-[rgb(var(--sb-rgb)/0.7)] bg-[rgb(var(--sb-rgb)/0.1)] border border-[rgb(var(--sb-rgb)/0.1)] rounded-md px-1.5 py-0.5">
           /
         </kbd>
       </div>
@@ -513,12 +527,12 @@ const PanelContent: React.FC<{
         {filtered.length ? (
           <NavList items={filtered} onNavigate={onNavigate} />
         ) : (
-          <p className="text-xs text-white/60 px-3.5 py-6 text-center">
+          <p className="text-xs text-[rgb(var(--sb-rgb)/0.6)] px-3.5 py-6 text-center">
             No matching menu items
           </p>
         )}
 
-        <div className="pt-2 border-t border-white/10">
+        <div className="pt-2 border-t border-[rgb(var(--sb-rgb)/0.1)]">
           <ul className="space-y-1">
             {footer.map((i) => (
               <li key={i.title}>
@@ -526,7 +540,7 @@ const PanelContent: React.FC<{
                   to={i.path!}
                   end={hasSubPath(i.path!)}
                   onClick={onNavigate}
-                  className={({ isActive }) => linkClass(isActive)}
+                  className={({ isActive }) => `${linkClass(isActive)}${i.badge ? " nav-link--badged" : ""}`}
                 >
                   {({ isActive }) => (
                     <>
@@ -537,32 +551,15 @@ const PanelContent: React.FC<{
                         }`}
                       />
                       <span className="truncate">{i.title}</span>
+                      <NavBadge item={i} />
                     </>
                   )}
                 </NavLink>
               </li>
             ))}
-            <li>
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className={`w-full ${linkClass(false)}`}
-              >
-                {isDark ? (
-                  <Sun
-                    size={18}
-                    className="shrink-0 transition-transform duration-200 group-hover:rotate-45"
-                  />
-                ) : (
-                  <Moon
-                    size={18}
-                    className="shrink-0 transition-transform duration-200 group-hover:-rotate-12"
-                  />
-                )}
-                <span className="truncate">
-                  {isDark ? "Light mode" : "Dark mode"}
-                </span>
-              </button>
+            <li className="px-1 py-1">
+              <p className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[rgb(var(--sb-rgb)/0.55)]">Theme</p>
+              <ThemePicker onSidebar />
             </li>
             <li>
               <button
@@ -582,13 +579,14 @@ const PanelContent: React.FC<{
       </nav>
 
       {/* Pinned account footer card */}
-      <div className="pt-2 border-t border-white/10 shrink-0">
+      <div className="pt-2 border-t border-[rgb(var(--sb-rgb)/0.1)] shrink-0">
         <div
           tabIndex={0}
           aria-label={`${displayName} — ${accountRoleLabel} account`}
-          className={`flex items-center gap-3 rounded-2xl bg-white/[0.08] hover:bg-white/[0.12] p-2.5 transition-colors ${focusRingClass}`}
+          className={`flex items-center gap-3 rounded-2xl bg-[rgb(var(--sb-rgb)/0.08)] hover:bg-[rgb(var(--sb-rgb)/0.12)] p-2.5 transition-colors ${focusRingClass}`}
         >
           <Avatar
+            self
             name={displayName}
             email={email}
             src={user?.avatarUrl || user?.profilePicture}
@@ -596,7 +594,7 @@ const PanelContent: React.FC<{
           />
           <div className="min-w-0 flex-1 space-y-0.5">
             <div className="flex items-center gap-1.5 min-w-0">
-              <p className="text-sm font-semibold text-white truncate">
+              <p className="text-sm font-semibold text-[rgb(var(--sb-rgb))] truncate">
                 {displayName}
               </p>
             </div>
@@ -608,11 +606,11 @@ const PanelContent: React.FC<{
                 {accountRoleLabel}
               </span>
               {email && (
-                <span className="text-xs text-white/60 truncate">{email}</span>
+                <span className="text-xs text-[rgb(var(--sb-rgb)/0.6)] truncate">{email}</span>
               )}
             </div>
           </div>
-          <ChevronsUpDown size={15} className="text-white/45 shrink-0" />
+          <ChevronsUpDown size={15} className="text-[rgb(var(--sb-rgb)/0.45)] shrink-0" />
         </div>
       </div>
     </div>
@@ -620,13 +618,17 @@ const PanelContent: React.FC<{
 };
 
 const Sidebar: React.FC = () => {
-  const { logout } = useAuth();
+  const { logout, displayName: headerName, user: headerUser } = useAuth();
   const [open, setOpen] = useState(false);
   const [confirmLogoutOpen, setConfirmLogoutOpen] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
   const { pathname } = useLocation();
 
   useEffect(() => setOpen(false), [pathname]);
+  // Pick up an avatar / Teen Mode change made on another device (once per tab).
+  useEffect(() => void syncMyAvatarOnce(), []);
+  // Playful UI touches while a student has Teen Mode on.
+  useTeenModeClass();
 
   const handleConfirmLogout = async () => {
     try {
@@ -643,23 +645,28 @@ const Sidebar: React.FC = () => {
       {/* Desktop: floating panel */}
       <aside
         aria-label="Sidebar"
-        className="hidden lg:block fixed left-4 top-4 bottom-4 w-[16rem] rounded-[1.75rem] p-4 z-40 bg-[var(--color-sidebar-bg)] border border-white/10"
+        className="hidden lg:block fixed left-4 top-4 bottom-4 w-[16rem] rounded-[1.75rem] p-4 z-40 bg-[var(--color-sidebar-bg)] border border-[rgb(var(--sb-rgb)/0.1)]"
         style={{ boxShadow: "var(--shadow-elevated)" }}
       >
         <PanelContent onRequestLogout={() => setConfirmLogoutOpen(true)} />
       </aside>
 
       {/* Mobile / tablet: top bar + drawer */}
-      <header className="lg:hidden fixed top-0 inset-x-0 h-14 z-40 flex items-center justify-between px-4 bg-[var(--color-sidebar-bg)] border-b border-white/10">
+      <header className="lg:hidden fixed top-0 inset-x-0 h-14 z-40 flex items-center justify-between px-4 bg-[var(--color-sidebar-bg)] border-b border-[rgb(var(--sb-rgb)/0.1)]">
         <Brand />
+        <div className="flex items-center gap-2">
+        <Link to="/app/account" aria-label="Your account" className={`rounded-full ${focusRingClass}`}>
+          <Avatar self name={headerName} email={headerUser?.email} src={headerUser?.avatarUrl || headerUser?.profilePicture} size={34} />
+        </Link>
         <button
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open menu"
-          className={`w-10 h-10 grid place-items-center rounded-full bg-white/10 text-white hover:bg-white/15 transition-colors ${focusRingClass}`}
+          className={`w-10 h-10 grid place-items-center rounded-full bg-[rgb(var(--sb-rgb)/0.1)] text-[rgb(var(--sb-rgb))] hover:bg-[rgb(var(--sb-rgb)/0.15)] transition-colors ${focusRingClass}`}
         >
           <Menu size={18} />
         </button>
+        </div>
       </header>
 
       <AnimatePresence>
@@ -677,7 +684,7 @@ const Sidebar: React.FC = () => {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", damping: 30, stiffness: 320 }}
-              className="lg:hidden fixed left-3 top-3 bottom-3 w-[min(20rem,calc(100vw-1.5rem))] rounded-[1.75rem] p-4 z-50 bg-[var(--color-sidebar-bg)] border border-white/10"
+              className="lg:hidden fixed left-3 top-3 bottom-3 w-[min(20rem,calc(100vw-1.5rem))] rounded-[1.75rem] p-4 z-50 bg-[var(--color-sidebar-bg)] border border-[rgb(var(--sb-rgb)/0.1)]"
               style={{ boxShadow: "var(--shadow-elevated)" }}
             >
               <PanelContent

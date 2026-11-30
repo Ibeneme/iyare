@@ -34,9 +34,15 @@
   --lp-on-green: #ffffff;
   --lp-on-yellow: #2d3719;
 
-  --color-brand: var(--lp-green-deep);
-  --color-brand-hover: var(--lp-green);
-  --color-brand-fg: #ffffff;
+  /* Accent (user-adjustable in Settings → Appearance; see lib/theme.ts). --color-text is the main text colour. */
+  --color-primary: var(--lp-green-deep);
+  --color-primary-contrast: #ffffff;
+  --color-primary-hover: color-mix(in srgb, var(--color-primary) 82%, #000);
+  --color-primary-soft: color-mix(in srgb, var(--color-primary) 14%, var(--color-card));
+  --color-brand: var(--color-primary);
+  --color-brand-hover: var(--color-primary-hover);
+  --color-brand-fg: var(--color-primary-contrast);
+  --sb-rgb: 29 36 20;
   --color-accent: var(--lp-yellow);
   --color-accent-hover: #e0b610;
   --color-accent-fg: var(--lp-on-yellow);
@@ -46,17 +52,17 @@
   --color-card: var(--lp-surface);
   --color-card-border: var(--lp-line);
 
-  --color-primary: var(--lp-ink);
+  --color-text: var(--lp-ink);
   --color-secondary: #3a4328;
   --color-muted: var(--lp-muted);
   --color-subtle: #9aa28b;
 
   /* Sidebar is a deep-green panel, like the landing footer / notebook cards */
-  --color-sidebar-bg: var(--lp-green-deep);
-  --color-sidebar-border: transparent;
-  --color-sidebar-text: #cdd6b4;
-  --color-sidebar-active-bg: var(--lp-yellow);
-  --color-sidebar-active-text: var(--lp-on-yellow);
+  --color-sidebar-bg: #ffffff;
+  --color-sidebar-border: var(--lp-line);
+  --color-sidebar-text: #4a5340;
+  --color-sidebar-active-bg: var(--color-primary);
+  --color-sidebar-active-text: var(--color-primary-contrast);
 
   --color-success: #3d6b1c;
   --color-success-bg: var(--lp-green-soft);
@@ -94,14 +100,15 @@
   --lp-yellow-text: #f6c915;
   --lp-sand: #1f2615;
 
-  --color-brand: var(--lp-yellow);
-  --color-brand-hover: #e0b610;
-  --color-brand-fg: var(--lp-on-yellow);
+  --color-primary: var(--lp-yellow);
+  --color-primary-contrast: var(--lp-on-yellow);
+  --sb-rgb: 255 255 255;
   --color-secondary: #d3d9c0;
   --color-subtle: #6f7a5d;
 
-  --color-sidebar-bg: #0c0f07;
-  --color-sidebar-text: #aab39a;
+  --color-sidebar-bg: #023009; /* Dim keeps the deep green sidebar */
+  --color-sidebar-border: transparent;
+  --color-sidebar-text: #cdd6b4;
 
   --color-success: #bcd36f;
   --color-danger: #ff9a92;
@@ -126,11 +133,11 @@
   @keyframes slide-up { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
 }
 
-@utility text-primary { color: var(--color-primary); }
+@utility text-primary { color: var(--color-text); }
 @utility text-secondary { color: var(--color-secondary); }
 @utility text-muted { color: var(--color-muted); }
 @utility text-subtle { color: var(--color-subtle); }
-@utility text-brand { color: var(--color-primary); }
+@utility text-brand { color: var(--color-text); }
 @utility text-brand-fg { color: var(--color-brand-fg); }
 @utility text-accent-fg { color: var(--color-accent-fg); }
 @utility bg-surface { background-color: var(--color-surface); }
@@ -167,7 +174,7 @@
   body {
     font-family: "Bricolage Grotesque", system-ui, sans-serif;
     background-color: var(--color-surface);
-    color: var(--color-primary);
+    color: var(--color-text);
     line-height: 1.6;
     min-height: 100vh;
     transition: background-color 0.2s ease, color 0.2s ease;
@@ -212,7 +219,7 @@
   padding: 0.6rem 1.15rem;
   border-radius: 24px;
   background-color: var(--color-card);
-  color: var(--color-primary);
+  color: var(--color-text);
   font-size: 0.875rem;
   border: 1.5px solid var(--color-card-border);
   transition: all 0.15s ease;
@@ -249,13 +256,13 @@
   }
 
   .btn-secondary {
-    @apply btn bg-transparent border-none text-[var(--color-primary)];
+    @apply btn bg-transparent border-none text-[var(--color-text)];
 
   }
-  .btn-secondary:hover { background: var(--color-primary); color: var(--color-surface); }
+  .btn-secondary:hover { background: var(--color-text); color: var(--color-surface); }
 
   .btn-ghost {
-    @apply btn text-[var(--color-muted)] hover:bg-[var(--color-surface-alt)] hover:text-[var(--color-primary)];
+    @apply btn text-[var(--color-muted)] hover:bg-[var(--color-surface-alt)] hover:text-[var(--color-text)];
   }
 
   .btn-accent {
@@ -277,7 +284,7 @@
 
   .btn-icon {
   
-    @apply inline-flex items-center justify-center w-10 h-10 rounded-full bg-[var(--color-card)] text-[var(--color-primary)] hover:bg-[var(--color-surface-alt)] transition-colors;
+    @apply inline-flex items-center justify-center w-10 h-10 rounded-full bg-[var(--color-card)] text-[var(--color-text)] hover:bg-[var(--color-surface-alt)] transition-colors;
     box-shadow: var(--shadow-card);
   }
 
@@ -295,11 +302,11 @@
   }
 
   .btn:focus-visible {
-    box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px color-mix(in srgb, var(--color-primary) 35%, transparent);
+    box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px color-mix(in srgb, var(--color-text) 35%, transparent);
   }
 
   .form-label {
-    @apply block text-sm font-semibold text-[var(--color-primary)] mb-1.5;
+    @apply block text-sm font-semibold text-[var(--color-text)] mb-1.5;
   }
 
   .form-select {
@@ -352,7 +359,7 @@
   .data-table thead th:last-child { border-top-right-radius: 1rem; border-bottom-right-radius: 1rem; }
 
   .data-table tbody td {
-    @apply px-4 py-4 text-[var(--color-primary)];
+    @apply px-4 py-4 text-[var(--color-text)];
     border-top: 1px solid var(--color-card-border);
   }
 
@@ -366,7 +373,7 @@
   }
 
   .stat-value {
-    @apply text-2xl font-semibold tracking-tight text-[var(--color-primary)];
+    @apply text-2xl font-semibold tracking-tight text-[var(--color-text)];
   }
 
   .divider {
@@ -381,7 +388,7 @@
     display: inline-block; background: var(--lp-yellow); color: var(--lp-on-yellow);
     padding: 0.02em 0.2em 0.08em; border-radius: 0.14em; transform: rotate(-1.4deg);
   }
-  .dark .hl { background: var(--lp-yellow); color: var(--lp-on-yellow); }
+  .dark .hl { background: var(--color-primary); color: var(--color-primary-contrast); }
 
   /* Bento stat tiles */
   .stat-card { border-radius: var(--radius-xl); padding: 1.15rem 1.25rem; border: 1px solid transparent; }
@@ -423,7 +430,7 @@
   }
 
   .page-title {
-    @apply text-3xl sm:text-4xl font-semibold text-[var(--color-primary)];
+    @apply text-3xl sm:text-4xl font-semibold text-[var(--color-text)];
     letter-spacing: -0.03em;
   }
 
@@ -432,7 +439,7 @@
   }
 
   .section-title {
-    @apply text-lg font-semibold text-[var(--color-primary)];
+    @apply text-lg font-semibold text-[var(--color-text)];
   }
 
   .section-subtitle {
@@ -499,7 +506,7 @@
 }
 
 .layout-content :where(.text-gray-900, .text-slate-900, .text-black) {
-  color: var(--color-primary);
+  color: var(--color-text);
 }
 
 .layout-content :where(.text-gray-500, .text-gray-600, .text-slate-500, .text-slate-600) {
@@ -521,7 +528,7 @@
 /* Custom select + pickers */
 .select-trigger { display: flex; align-items: center; justify-content: space-between; gap: .5rem; text-align: left; cursor: pointer; width: 100%; }
 .select-popup, .picker-popup {
-  z-index: 1000; background: var(--color-card); color: var(--color-primary); border: 1.5px solid var(--color-card-border);
+  z-index: 1000; background: var(--color-card); color: var(--color-text); border: 1.5px solid var(--color-card-border);
   border-radius: 1.25rem; padding: .4rem;
 }
 .select-popup { max-height: 15rem; overflow-y: auto; list-style: none; margin: 0; }
@@ -539,7 +546,7 @@
 .picker-col { display: flex; flex-direction: column; gap: 2px; max-height: 9rem; overflow-y: auto; flex: 1; }
 .picker-cell { padding: .3rem 0; border-radius: 999px; font-size: .85rem; }
 .picker-cell:hover { background: var(--lp-green-soft); }
-.dark .picker-day.is-selected, .dark .picker-cell.is-selected { background: var(--lp-yellow); color: var(--lp-on-yellow); }
+.dark .picker-day.is-selected, .dark .picker-cell.is-selected { background: var(--color-primary); color: var(--color-primary-contrast); }
 
 /* Checkboxes and radios */
 .layout-content input[type=checkbox],.layout-content input[type=radio] {
@@ -563,7 +570,7 @@
   background: color-mix(in srgb, var(--color-surface) 78%, transparent); backdrop-filter: blur(2px); }
 @media (max-width: 1023px) { .busy-overlay { left: 0; top: 3.5rem; } }
 .busy-spinner { width: 3.25rem; height: 3.25rem; border-radius: 999px; border: 4px solid var(--lp-green-soft); border-top-color: var(--lp-green-deep); animation: busy-spin .8s linear infinite; }
-.dark .busy-spinner { border-color: rgba(255,255,255,.12); border-top-color: var(--lp-yellow); }
+.dark .busy-spinner { border-color: rgba(255,255,255,.12); border-top-color: var(--color-primary); }
 @keyframes busy-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .busy-spinner { animation-duration: 2s; } }
 
@@ -601,7 +608,7 @@
 .layout-content .panel thead th { background: transparent; font-weight: 600; font-size: .75rem; color: var(--color-muted); padding: .25rem 1rem; }
 .layout-content .page-title { font-weight: 600; }
 .layout-content .btn-primary { background: #111; color: #fff; border-color: #111; }
-.dark .layout-content .btn-primary { background: var(--lp-yellow); color: var(--lp-on-yellow); border-color: var(--lp-yellow); }
+.dark .layout-content .btn-primary { background: var(--color-primary); color: var(--color-primary-contrast); border-color: var(--color-primary); }
 
 /* Loading blocks inside pages are hidden: the app-wide overlay is the only loader (sidebar stays visible) */
 .layout-content :has(> svg.animate-spin:is([class*="w-6"], [class*="w-8"], [class*="w-9"], [class*="w-10"], [class*="w-12"], [class*="w-16"])) { display: none !important; }
@@ -622,6 +629,6 @@
 .layout-content input[type=checkbox]:not([role=switch]):checked::after { transform: scale(1); }
 .layout-content input[type=checkbox]:not([role=switch]):focus-visible { outline: 3px solid var(--lp-yellow); outline-offset: 2px; }
 .dark .layout-content input[type=checkbox]:not([role=switch]) { background: #1c2314; border-color: #44502d; }
-.dark .layout-content input[type=checkbox]:not([role=switch]):checked { background: var(--lp-yellow); border-color: var(--lp-yellow); }
+.dark .layout-content input[type=checkbox]:not([role=switch]):checked { background: var(--color-primary); border-color: var(--color-primary); }
 .dark .layout-content input[type=checkbox]:not([role=switch])::after { filter: brightness(0.25); }
 

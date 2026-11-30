@@ -733,7 +733,7 @@ export default function ClassesMain() {
         ? "bg-[var(--row-bg)] text-[var(--color-muted)] border border-[var(--color-card-border)] opacity-60 cursor-not-allowed"
         : status === "ongoing"
           ? "bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500/20 dark:hover:bg-emerald-500/30 text-white dark:text-emerald-200 border border-emerald-700/30 dark:border-emerald-400/40 shadow-xs"
-          : "bg-[var(--color-card)] hover:bg-[var(--row-bg)] text-[var(--color-primary)] border border-[var(--color-card-border)] shadow-2xs";
+          : "bg-[var(--color-card)] hover:bg-[var(--row-bg)] text-[var(--color-text)] border border-[var(--color-card-border)] shadow-2xs";
 
     return (
       <button
@@ -798,7 +798,7 @@ export default function ClassesMain() {
               <StatusPill status={status} />
             </div>
 
-            <span className="font-semibold text-xs sm:text-sm text-[var(--color-primary)] truncate">
+            <span className="font-semibold text-xs sm:text-sm text-[var(--color-text)] truncate">
               {session.title}
             </span>
 
@@ -844,7 +844,7 @@ export default function ClassesMain() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-base text-[var(--color-primary)] leading-snug">
+              <h3 className="font-semibold text-base text-[var(--color-text)] leading-snug">
                 {session.title}
               </h3>
               <p className="text-xs text-[var(--color-muted)] mt-0.5">
@@ -856,7 +856,7 @@ export default function ClassesMain() {
             </div>
 
             <div className="pt-3 border-t border-[var(--color-card-border)] space-y-2 text-xs sm:text-sm">
-              <div className="flex items-start gap-2 font-medium text-[var(--color-primary)]">
+              <div className="flex items-start gap-2 font-medium text-[var(--color-text)]">
                 {session.isRecurring ? (
                   <Repeat
                     size={15}
@@ -919,12 +919,12 @@ export default function ClassesMain() {
             )}
           </div>
 
-          <h3 className="font-semibold text-sm sm:text-base text-[var(--color-primary)] truncate">
+          <h3 className="font-semibold text-sm sm:text-base text-[var(--color-text)] truncate">
             {session.title}
           </h3>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--color-muted)]">
-            <span className="inline-flex items-center gap-1.5 font-medium text-[var(--color-primary)]">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[var(--color-text)]">
               {session.isRecurring ? (
                 <Repeat
                   size={13}
@@ -994,7 +994,7 @@ export default function ClassesMain() {
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
                     active
                       ? "bg-emerald-700 text-white dark:bg-emerald-950/90 dark:text-emerald-200 border border-emerald-800/30 dark:border-emerald-500/35 shadow-2xs"
-                      : "text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-card)]/70 dark:hover:bg-white/[0.04] border border-transparent"
+                      : "text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-card)]/70 dark:hover:bg-white/[0.04] border border-transparent"
                   }`}
                 >
                   <Icon size={13} />
@@ -1009,7 +1009,7 @@ export default function ClassesMain() {
             onClick={() => setShowPageInfo((prev) => !prev)}
             aria-expanded={showPageInfo}
             aria-label="Toggle page information"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-card-border)] bg-[var(--color-card)] hover:bg-[var(--row-bg)] dark:bg-white/[0.03] dark:hover:bg-white/[0.07] text-[var(--color-muted)] hover:text-[var(--color-primary)] py-1.5 px-3 text-xs font-medium transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-card-border)] bg-[var(--color-card)] hover:bg-[var(--row-bg)] dark:bg-white/[0.03] dark:hover:bg-white/[0.07] text-[var(--color-muted)] hover:text-[var(--color-text)] py-1.5 px-3 text-xs font-medium transition-colors"
           >
             <Info size={14} />
             <span>Info</span>
@@ -1025,7 +1025,7 @@ export default function ClassesMain() {
               className="text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5 sm:mt-0"
             />
             <span>
-              <strong className="font-medium text-[var(--color-primary)]">
+              <strong className="font-medium text-[var(--color-text)]">
                 About this page ({roleInfo.roleLabel}):
               </strong>{" "}
               {roleInfo.description}
@@ -1035,7 +1035,7 @@ export default function ClassesMain() {
             type="button"
             onClick={() => setShowPageInfo(false)}
             aria-label="Close page information"
-            className="p-1 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-card)] dark:hover:bg-white/[0.06] transition-colors shrink-0"
+            className="p-1 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-card)] dark:hover:bg-white/[0.06] transition-colors shrink-0"
           >
             <X size={14} />
           </button>
@@ -1112,7 +1112,7 @@ export default function ClassesMain() {
                     className={`!min-h-0 !py-1.5 !px-3 text-xs font-medium rounded-lg whitespace-nowrap inline-flex items-center gap-1.5 transition-colors ${
                       active
                         ? "bg-emerald-700 text-white dark:bg-emerald-950/90 dark:text-emerald-200 border border-emerald-800/30 dark:border-emerald-500/35"
-                        : "text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-card)]/70 dark:hover:bg-white/[0.04] border border-transparent"
+                        : "text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-card)]/70 dark:hover:bg-white/[0.04] border border-transparent"
                     }`}
                   >
                     <span>{tab.label}</span>
@@ -1159,7 +1159,7 @@ export default function ClassesMain() {
                       <span className="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse shrink-0" />
                     )}
                     <div>
-                      <h2 className="text-sm sm:text-base font-semibold text-[var(--color-primary)]">
+                      <h2 className="text-sm sm:text-base font-semibold text-[var(--color-text)]">
                         {group.heading}
                       </h2>
                       <p className="text-xs text-[var(--color-muted)]">

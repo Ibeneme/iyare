@@ -347,7 +347,7 @@ const GradesManagement: React.FC = () => {
       >
         {loading ? (
           <div className="flex flex-col items-center justify-center py-10 gap-2.5 text-[var(--color-muted)]">
-            <Loader2 className="w-6 h-6 animate-spin text-[var(--color-primary)]" />
+            <Loader2 className="w-6 h-6 animate-spin text-[var(--color-text)]" />
             <p className="text-xs font-medium">Loading levels…</p>
           </div>
         ) : filteredGrades.length === 0 ? (
@@ -385,7 +385,7 @@ const GradesManagement: React.FC = () => {
                             : `Mark ${grade.title}`
                         }
                         aria-pressed={isChecked}
-                        className="p-1 rounded-md text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
+                        className="p-1 rounded-md text-[var(--color-text)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
                       >
                         {isChecked ? (
                           <CheckSquare size={15} />
@@ -399,7 +399,7 @@ const GradesManagement: React.FC = () => {
                     )}
 
                     <div className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center sm:gap-4">
-                      <span className="font-semibold text-xs sm:text-sm text-[var(--color-primary)] truncate shrink-0 sm:min-w-[120px]">
+                      <span className="font-semibold text-xs sm:text-sm text-[var(--color-text)] truncate shrink-0 sm:min-w-[120px]">
                         {grade.title}
                       </span>
                       <span className="text-xs text-[var(--color-muted)] truncate">
@@ -412,13 +412,13 @@ const GradesManagement: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => openView(grade)}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-muted)] hover:text-[var(--color-primary)] px-2 py-1 rounded-lg hover:bg-[var(--row-bg)] transition-colors"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-muted)] hover:text-[var(--color-text)] px-2 py-1 rounded-lg hover:bg-[var(--row-bg)] transition-colors"
                     >
                       <span className="hidden xs:inline sm:inline">
                         {subjectCount}{" "}
                         {subjectCount === 1 ? "subject" : "subjects"}
                       </span>
-                      <span className="text-[var(--color-primary)] inline-flex items-center gap-0.5">
+                      <span className="text-[var(--color-text)] inline-flex items-center gap-0.5">
                         <span>Subjects</span>
                         <ChevronRight size={13} />
                       </span>
@@ -434,7 +434,7 @@ const GradesManagement: React.FC = () => {
                             )
                           }
                           aria-label="Edit level"
-                          className="p-1.5 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors"
+                          className="p-1.5 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--row-bg)] transition-colors"
                         >
                           <Edit2 size={13} />
                         </button>
@@ -556,7 +556,7 @@ const GradesManagement: React.FC = () => {
             <AlertTriangle size={22} />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-[var(--color-primary)]">
+            <h3 className="text-lg font-semibold text-[var(--color-text)]">
               Delete {selectedGrade?.title}?
             </h3>
             <p className="text-sm text-[var(--color-muted)] mt-1">
@@ -593,7 +593,7 @@ const GradesManagement: React.FC = () => {
             <AlertTriangle size={22} />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-[var(--color-primary)]">
+            <h3 className="text-lg font-semibold text-[var(--color-text)]">
               Delete {selectedIds.length} level
               {selectedIds.length === 1 ? "" : "s"}?
             </h3>
@@ -668,7 +668,7 @@ const GradesManagement: React.FC = () => {
                 return (
                   <div key={subject._id} className="p-4 space-y-2">
                     <div className="flex items-start justify-between gap-2">
-                      <h4 className="font-semibold text-sm text-[var(--color-primary)]">
+                      <h4 className="font-semibold text-sm text-[var(--color-text)]">
                         {subject.name}
                       </h4>
                       {subject.code && (
@@ -727,13 +727,13 @@ const Modal = ({ title, isOpen, onClose, children }: any) => {
             className="relative bg-[var(--color-card)] border border-[var(--color-card-border)] rounded-t-3xl sm:rounded-3xl shadow-[var(--shadow-elevated)] w-full max-w-lg max-h-[88vh] flex flex-col overflow-hidden"
           >
             <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-[var(--color-card-border)] flex items-center justify-between gap-4 shrink-0">
-              <h2 className="text-base sm:text-lg font-semibold text-[var(--color-primary)]">
+              <h2 className="text-base sm:text-lg font-semibold text-[var(--color-text)]">
                 {title}
               </h2>
               <button
                 type="button"
                 onClick={onClose}
-                className="p-2 rounded-xl text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
+                className="p-2 rounded-xl text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
                 aria-label="Close"
               >
                 <X size={18} />

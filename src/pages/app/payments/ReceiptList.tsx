@@ -29,7 +29,7 @@ export default function ReceiptList({ receipts, thumbnails = false }: { receipts
             )}
             <div className="flex items-center gap-2 px-3 py-2 text-xs">
               <Icon size={14} className="shrink-0 text-[var(--color-muted)]" aria-hidden="true" />
-              <span className="flex-1 min-w-0 truncate font-medium text-[var(--color-primary)]" title={r.fileName}>
+              <span className="flex-1 min-w-0 truncate font-medium text-[var(--color-text)]" title={r.fileName}>
                 {r.fileName}
               </span>
               <span className="text-[var(--color-muted)] shrink-0">{fileSize(r.size)}</span>

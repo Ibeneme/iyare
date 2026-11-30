@@ -122,7 +122,7 @@ const Reports: React.FC = () => {
       >
         {loading ? (
           <div className="flex flex-col items-center justify-center py-14 gap-3 text-[var(--color-muted)]">
-            <Loader2 className="w-7 h-7 animate-spin text-[var(--color-primary)]" />
+            <Loader2 className="w-7 h-7 animate-spin text-[var(--color-text)]" />
             <p className="text-xs font-medium">Loading reports…</p>
           </div>
         ) : filteredReports.length === 0 ? (
@@ -153,7 +153,7 @@ const Reports: React.FC = () => {
                   className="py-3.5 first:pt-1 last:pb-1 space-y-2.5 cursor-pointer group"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <p className="font-medium text-sm break-words text-[var(--color-primary)]">
+                    <p className="font-medium text-sm break-words text-[var(--color-text)]">
                       {report.title || "Untitled report"}
                     </p>
                     <span className="text-xs text-[var(--color-muted)] shrink-0">
@@ -177,7 +177,7 @@ const Reports: React.FC = () => {
                     </div>
                     <ChevronRight
                       size={16}
-                      className="text-[var(--color-muted)] group-hover:text-[var(--color-primary)] shrink-0"
+                      className="text-[var(--color-muted)] group-hover:text-[var(--color-text)] shrink-0"
                     />
                   </div>
                 </div>
@@ -223,7 +223,7 @@ const Reports: React.FC = () => {
                         {report.createdAt ? day(report.createdAt) : "—"}
                       </td>
                       <td className="py-3 pl-4 whitespace-nowrap text-right">
-                        <span className="inline-flex items-center justify-center p-1.5 rounded-lg text-[var(--color-muted)] group-hover:text-[var(--color-primary)] group-hover:bg-[var(--row-bg)] transition-colors">
+                        <span className="inline-flex items-center justify-center p-1.5 rounded-lg text-[var(--color-muted)] group-hover:text-[var(--color-text)] group-hover:bg-[var(--row-bg)] transition-colors">
                           <ChevronRight size={16} />
                         </span>
                       </td>
@@ -256,7 +256,7 @@ const Reports: React.FC = () => {
             >
               <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-[var(--color-card-border)] flex items-center justify-between gap-4 shrink-0">
                 <div className="min-w-0">
-                  <h3 className="text-base sm:text-lg font-semibold text-[var(--color-primary)] truncate">
+                  <h3 className="text-base sm:text-lg font-semibold text-[var(--color-text)] truncate">
                     {selectedReport.title || "Report details"}
                   </h3>
                   <p className="text-xs text-[var(--color-muted)] mt-0.5">
@@ -267,7 +267,7 @@ const Reports: React.FC = () => {
                   type="button"
                   onClick={() => setIsModalOpen(false)}
                   aria-label="Close report details"
-                  className="p-2 rounded-xl text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
+                  className="p-2 rounded-xl text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
                 >
                   <X size={18} />
                 </button>
@@ -287,7 +287,7 @@ const Reports: React.FC = () => {
 
                   <div className="p-3.5 rounded-2xl bg-[var(--row-bg)] border border-[var(--color-card-border)]">
                     <span className="form-label block mb-1">Submitted</span>
-                    <div className="inline-flex items-center gap-2 font-medium text-[var(--color-primary)]">
+                    <div className="inline-flex items-center gap-2 font-medium text-[var(--color-text)]">
                       <Calendar
                         size={14}
                         className="text-[var(--color-muted)] shrink-0"
@@ -303,7 +303,7 @@ const Reports: React.FC = () => {
 
                 <div>
                   <span className="form-label block mb-1.5">Description</span>
-                  <div className="p-4 rounded-2xl bg-[var(--row-bg)] border border-[var(--color-card-border)] max-h-60 overflow-y-auto text-sm leading-relaxed whitespace-pre-wrap break-words text-[var(--color-primary)]">
+                  <div className="p-4 rounded-2xl bg-[var(--row-bg)] border border-[var(--color-card-border)] max-h-60 overflow-y-auto text-sm leading-relaxed whitespace-pre-wrap break-words text-[var(--color-text)]">
                     {selectedReport.description || "No description provided."}
                   </div>
                 </div>

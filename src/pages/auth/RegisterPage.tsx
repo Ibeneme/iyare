@@ -1,3 +1,4 @@
+import UsernameField, { usernameSubmittable, type UsernameStatus } from "../../components/account/UsernameField";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -30,6 +31,7 @@ interface Parent {
   phone: string;
   password: string;
   confirmPassword: string;
+  username: string;
 }
 
 interface Child {
@@ -38,6 +40,7 @@ interface Child {
   email: string;
   phone: string;
   class?: string;
+  username?: string;
 }
 
 const API_BASE = `${BASE_URL}/api/users`;
@@ -113,7 +116,11 @@ const GetStarted: React.FC = () => {
     phone: "",
     password: "",
     confirmPassword: "",
+    username: "",
   });
+  // Live username checks (optional fields; a taken or invalid name blocks the step).
+  const [parentUsernameStatus, setParentUsernameStatus] = useState<UsernameStatus>("empty");
+  const [childUsernameStatus, setChildUsernameStatus] = useState<Record<number, UsernameStatus>>({});
 
   const [children, setChildren] = useState<Child[]>([
     { firstName: "", lastName: "", email: "", phone: "", class: "" },
@@ -169,6 +176,15 @@ const GetStarted: React.FC = () => {
   const removeChild = (idx: number) => {
     if (isVerified) return;
     setChildren((c) => c.filter((_, i) => i !== idx));
+    setChildUsernameStatus((m) => {
+      const next: Record<number, UsernameStatus> = {};
+      Object.entries(m).forEach(([k, v]) => {
+        const n = Number(k);
+        if (n < idx) next[n] = v;
+        else if (n > idx) next[n - 1] = v;
+      });
+      return next;
+    });
   };
 
   const sendOtp = async () => {
@@ -199,6 +215,7 @@ const GetStarted: React.FC = () => {
         phoneNumber: parent.phone,
         password: parent.password,
         confirmPassword: parent.confirmPassword,
+        ...(parent.username && { username: parent.username }),
       });
 
       setMessage("OTP sent to your email!");
@@ -250,7 +267,7 @@ const GetStarted: React.FC = () => {
     }
 
     try {
-      const res = await axios.post(`${API_BASE}/register-students-array`, {
+      await axios.post(`${API_BASE}/register-students-array`, {
         email: parent.email,
         otp,
         students: children.map((c) => ({
@@ -259,10 +276,10 @@ const GetStarted: React.FC = () => {
           email: c.email,
           phone: c.phone,
           gradeId: c.class,
+          ...(c.username && { username: c.username }),
         })),
       });
 
-      console.log(res, 'res')
       setIsVerified(true);
       setMessage("Registration complete – data locked");
       setStep(4);
@@ -280,7 +297,8 @@ const GetStarted: React.FC = () => {
     parent.phone &&
     isValidPhoneNumber(parent.phone) &&
     parent.password.length >= 8 &&
-    parent.password === parent.confirmPassword;
+    parent.password === parent.confirmPassword &&
+    usernameSubmittable(parentUsernameStatus);
 
   const otpValid = otp.length === 6;
   const childrenValid = children.every(
@@ -289,9 +307,8 @@ const GetStarted: React.FC = () => {
       c.lastName &&
       c.email &&
       c.phone &&
-
       isValidPhoneNumber(c.phone)
-  );
+  ) && children.every((_, i) => usernameSubmittable(childUsernameStatus[i] ?? "empty"));
 
   return (
     <AuthShell
@@ -362,6 +379,13 @@ const GetStarted: React.FC = () => {
                   value={parent.email}
                   onChange={(e) => updateParent("email", e.target.value)}
                   disabled={isVerified}
+                />
+                <UsernameField
+                  value={parent.username}
+                  onChange={(v) => updateParent("username", v)}
+                  onStatusChange={setParentUsernameStatus}
+                  disabled={isVerified}
+                  takenInForm={children.map((c) => c.username || "").filter(Boolean)}
                 />
                 {/* PHONE */}
                 <div>
@@ -585,6 +609,15 @@ const GetStarted: React.FC = () => {
                       onChange={(e) => updateChild(i, "email", e.target.value)}
                       disabled={isVerified}
                       className="mt-3"
+                    />
+                    <UsernameField
+                      className="mt-3"
+                      label="Child's username"
+                      value={child.username || ""}
+                      onChange={(v) => updateChild(i, "username", v)}
+                      onStatusChange={(st) => setChildUsernameStatus((m) => (m[i] === st ? m : { ...m, [i]: st }))}
+                      disabled={isVerified}
+                      takenInForm={[parent.username, ...children.filter((_, j) => j !== i).map((c) => c.username || "")].filter(Boolean)}
                     />
                     {/* CHILD PHONE */}
                     <div className="mt-3">

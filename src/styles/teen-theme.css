@@ -1,0 +1,164 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   TEEN MODE — a lively UI theme for the signed-in app (dashboard and inner pages).
+   Active when <html> has the `teen-mode` class (Settings → Teen Mode, any role).
+   Bold sticker-style shapes, soft vibrant gradients, punchier type and badges, and
+   springy hover micro-animations. Readability first: text colours stay the theme's own,
+   and all motion is switched off under prefers-reduced-motion.
+   Panels/cards never get transforms (they can contain fixed-position menus), only
+   shadows and borders; small items (buttons, tiles, badges) get the bounce.
+═══════════════════════════════════════════════════════════════════════════ */
+
+html.teen-mode {
+  --teen-sun: #ffcc00;
+  --teen-tangerine: #ff7300;
+  --teen-berry: #e2187e;
+  --teen-grape: #6a2bf2;
+  --teen-sky: #00a3ff;
+  --teen-leaf: #2fcb64;
+  --teen-ink: #1b1b1b;
+  --teen-tint: color-mix(in srgb, var(--color-text) 12%, transparent);
+  --teen-sticker: 0 5px 0 color-mix(in srgb, var(--color-text) 13%, transparent);
+  --teen-sticker-lg: 0 8px 0 color-mix(in srgb, var(--color-text) 16%, transparent), 0 22px 40px -24px rgba(106, 43, 242, 0.45);
+  --teen-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --teen-grad: linear-gradient(120deg, var(--teen-sun), var(--teen-tangerine) 35%, var(--teen-berry) 65%, var(--teen-grape));
+}
+
+/* ── Canvas: soft colour wash behind every page ── */
+html.teen-mode .layout-content {
+  background:
+    radial-gradient(42rem 30rem at 92% -6%, rgba(255, 204, 0, 0.22), transparent 62%),
+    radial-gradient(36rem 28rem at 8% 18%, rgba(0, 163, 255, 0.13), transparent 60%),
+    radial-gradient(40rem 30rem at 70% 105%, rgba(226, 24, 126, 0.12), transparent 62%),
+    radial-gradient(30rem 24rem at 20% 95%, rgba(47, 203, 100, 0.12), transparent 60%),
+    var(--color-surface);
+  background-attachment: fixed;
+}
+html.teen-mode.dark .layout-content {
+  background:
+    radial-gradient(42rem 30rem at 92% -6%, rgba(255, 204, 0, 0.1), transparent 62%),
+    radial-gradient(36rem 28rem at 8% 18%, rgba(0, 163, 255, 0.09), transparent 60%),
+    radial-gradient(40rem 30rem at 70% 105%, rgba(226, 24, 126, 0.1), transparent 62%),
+    var(--color-surface);
+  background-attachment: fixed;
+}
+html.teen-mode .page-body { position: relative; z-index: 1; }
+
+/* ── Typography ── */
+html.teen-mode .page-title { font-weight: 800; letter-spacing: -0.035em; }
+html.teen-mode .section-title,
+html.teen-mode .rank-card__title,
+html.teen-mode .identity-card__title { font-weight: 750; letter-spacing: -0.01em; }
+html.teen-mode .hl {
+  background: var(--teen-grad);
+  color: #fff;
+  padding: 0.02em 0.28em 0.1em;
+  border-radius: 0.28em;
+  transform: rotate(-2.5deg);
+  box-shadow: 0 0.12em 0 rgba(0, 0, 0, 0.16);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* ── Pills & badges: punchier, sticker-like ── */
+html.teen-mode .pill,
+html.teen-mode :is(.badge-blue, .badge-gray, .badge-green, .badge-red, .badge-yellow) {
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 28%, transparent), 0 2px 0 color-mix(in srgb, currentColor 18%, transparent);
+}
+html.teen-mode .page-header .pill { text-transform: uppercase; font-size: 0.68rem; letter-spacing: 0.08em; }
+
+/* ── Cards & panels: bold rounded borders, sticker shadow, gradient edge on hover ── */
+html.teen-mode .layout-content :is(.card, .panel, .stat-card--plain, .card-elevated, .identity-card, .rank-card) {
+  border-radius: 1.9rem;
+  border: 2px solid var(--teen-tint) !important;
+  box-shadow: var(--teen-sticker);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+html.teen-mode .layout-content :is(.card, .panel, .stat-card--plain, .identity-card):hover {
+  border-color: color-mix(in srgb, var(--teen-grape) 35%, transparent) !important;
+  box-shadow: var(--teen-sticker-lg);
+}
+html.teen-mode .layout-content .panel-ring { border-width: 2px; }
+
+/* Stat tiles: colourful gradients and a springy lift */
+html.teen-mode .stat-card { border-radius: 1.9rem; box-shadow: var(--teen-sticker); transition: transform 0.35s var(--teen-spring), box-shadow 0.25s ease; }
+html.teen-mode .stat-card:hover { transform: translateY(-4px) rotate(-0.6deg); box-shadow: var(--teen-sticker-lg); }
+html.teen-mode .stat-card--green { background: linear-gradient(150deg, #c9f2d6, #8fe3ad); }
+html.teen-mode .stat-card--yellow { background: linear-gradient(150deg, #fff1a8, #ffd34d); }
+html.teen-mode .stat-card--sand { background: linear-gradient(150deg, #ffe0ef, #ffc0de); }
+html.teen-mode .stat-card--deep { background: linear-gradient(150deg, #6a2bf2, #3b0fa0); }
+html.teen-mode.dark .stat-card--green { background: linear-gradient(150deg, #134a2a, #0d3520); }
+html.teen-mode.dark .stat-card--yellow { background: linear-gradient(150deg, #4d3c00, #332800); }
+html.teen-mode.dark .stat-card--sand { background: linear-gradient(150deg, #4a1532, #2f0d20); }
+html.teen-mode .stat-icon { border-radius: 0.8rem; transform: rotate(-6deg); }
+html.teen-mode .stat-value { font-weight: 800; }
+
+/* ── Buttons: chunky, sticker shadow, bouncy ── */
+html.teen-mode :is(.btn-primary, .btn-secondary, .btn-ghost, .btn-accent, .btn-danger) {
+  font-weight: 750;
+  transition: transform 0.3s var(--teen-spring), box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+html.teen-mode .btn-primary {
+  background: linear-gradient(120deg, var(--teen-sun), #ffb000);
+  color: var(--teen-ink);
+  box-shadow: 0 4px 0 #d98a00;
+}
+html.teen-mode .btn-primary:hover { background: linear-gradient(120deg, #ffd633, var(--teen-sun)); transform: translateY(-2px); box-shadow: 0 6px 0 #d98a00; }
+html.teen-mode .btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 #d98a00; }
+html.teen-mode .btn-primary:disabled { transform: none; box-shadow: 0 2px 0 #d98a00; }
+html.teen-mode .btn-secondary { box-shadow: inset 0 0 0 2px var(--teen-tint); }
+html.teen-mode .btn-secondary:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 2px transparent, 0 4px 0 color-mix(in srgb, var(--color-text) 30%, transparent); }
+html.teen-mode .btn-ghost:hover { transform: translateY(-1px); }
+
+/* ── Inputs: rounder, colourful focus ── */
+html.teen-mode .form-input,
+html.teen-mode .form-select { border-width: 2px; border-radius: 1.2rem; }
+html.teen-mode :is(.form-input, .form-select):focus {
+  border-color: var(--teen-grape);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--teen-grape) 18%, transparent);
+}
+
+/* ── Sidebar: gradient active item, playful hover ── */
+html.teen-mode aside a[aria-current="page"] {
+  background-image: var(--teen-grad) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
+}
+html.teen-mode aside nav a { transition: transform 0.3s var(--teen-spring), background-color 0.2s ease; }
+html.teen-mode aside nav a:hover { transform: translateX(3px) rotate(-0.4deg); }
+
+/* ── Upbeat callouts ── */
+html.teen-mode .feature-hint__inner {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--color-card), var(--color-card)) padding-box,
+    var(--teen-grad) border-box;
+  box-shadow: var(--teen-sticker);
+}
+html.teen-mode .feature-hint__icon { background: var(--teen-grad); color: #fff; border-radius: 999px; transform: rotate(-8deg); }
+html.teen-mode .empty-icon { background: var(--teen-grad); color: #fff; border-radius: 1.1rem; transform: rotate(-6deg); }
+
+/* ── Ranks & Badges get extra pop ── */
+html.teen-mode .rank-pill { transition: transform 0.25s var(--teen-spring); }
+html.teen-mode .rank-pill:hover { transform: rotate(-3deg) scale(1.05); }
+html.teen-mode .badge-tile { border-radius: 1.3rem; transition: transform 0.3s var(--teen-spring), box-shadow 0.2s ease; }
+html.teen-mode .badge-tile:hover { transform: translateY(-4px) rotate(-2deg); }
+
+/* ── Floating sticker decorations (components/theme/TeenDecor.tsx) ── */
+.teen-decor { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.teen-decor__item { position: absolute; will-change: transform; animation: teen-decor-float var(--dur, 14s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+.dark .teen-decor__item { opacity: 0.55; }
+@keyframes teen-decor-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg)); }
+  50% { transform: translate3d(var(--dx, 0px), var(--dy, -14px), 0) rotate(calc(var(--rot, 0deg) + var(--spin, 6deg))); }
+}
+@media (max-width: 1023px) { .teen-decor__item--desk { display: none; } }
+
+/* ── Motion off when people ask for it ── */
+@media (prefers-reduced-motion: reduce) {
+  html.teen-mode *,
+  html.teen-mode *::before,
+  html.teen-mode *::after { transition: none !important; }
+  html.teen-mode :is(.stat-card, .btn-primary, .btn-secondary, .btn-ghost, .badge-tile, .rank-pill, aside nav a):hover { transform: none !important; }
+  .teen-decor__item { animation: none !important; }
+}

@@ -181,7 +181,7 @@ export default function AssignmentsManager() {
               className="w-full py-3 flex items-center justify-between gap-3 text-left group hover:opacity-90 transition-opacity"
             >
               <div className="min-w-0 flex-1">
-                <h4 className="font-medium text-sm text-[var(--color-primary)] truncate">
+                <h4 className="font-medium text-sm text-[var(--color-text)] truncate">
                   {item.title}
                 </h4>
                 <p className="text-xs text-[var(--color-muted)] mt-0.5 flex items-center gap-1.5">
@@ -191,7 +191,7 @@ export default function AssignmentsManager() {
               </div>
               <ChevronRight
                 size={16}
-                className="text-[var(--color-muted)] group-hover:text-[var(--color-primary)] group-hover:translate-x-0.5 transition-all shrink-0"
+                className="text-[var(--color-muted)] group-hover:text-[var(--color-text)] group-hover:translate-x-0.5 transition-all shrink-0"
               />
             </button>
           ))}
@@ -273,7 +273,7 @@ export default function AssignmentsManager() {
       >
         {loading ? (
           <div className="flex flex-col items-center justify-center py-14 gap-3 text-[var(--color-muted)]">
-            <Loader2 className="w-7 h-7 animate-spin text-[var(--color-primary)]" />
+            <Loader2 className="w-7 h-7 animate-spin text-[var(--color-text)]" />
             <p className="text-xs font-medium">Loading study materials…</p>
           </div>
         ) : filteredSubjects.length === 0 ? (
@@ -303,7 +303,7 @@ export default function AssignmentsManager() {
                           {subj.code}
                         </span>
                       )}
-                      <h3 className="font-semibold text-sm sm:text-base text-[var(--color-primary)] truncate">
+                      <h3 className="font-semibold text-sm sm:text-base text-[var(--color-text)] truncate">
                         {subj.name}
                       </h3>
                     </div>
@@ -351,7 +351,7 @@ export default function AssignmentsManager() {
               <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-[var(--color-card-border)] flex items-center justify-between gap-4 shrink-0">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <h3 className="text-base sm:text-lg font-semibold text-[var(--color-primary)] truncate">
+                    <h3 className="text-base sm:text-lg font-semibold text-[var(--color-text)] truncate">
                       {selectedResource.title}
                     </h3>
                     {selectedResource.type && (
@@ -371,7 +371,7 @@ export default function AssignmentsManager() {
                   type="button"
                   onClick={() => setSelectedResource(null)}
                   aria-label="Close material details"
-                  className="p-2 rounded-xl text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
+                  className="p-2 rounded-xl text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
                 >
                   <X size={18} />
                 </button>
@@ -381,13 +381,13 @@ export default function AssignmentsManager() {
                 <div className="p-3.5 rounded-2xl bg-[var(--row-bg)] border border-[var(--color-card-border)] flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div>
                     <span className="form-label block mb-0.5">Subject</span>
-                    <span className="font-medium text-sm text-[var(--color-primary)]">
+                    <span className="font-medium text-sm text-[var(--color-text)]">
                       {selectedResource.subjectName}
                     </span>
                   </div>
                   <div>
                     <span className="form-label block mb-0.5">Posted</span>
-                    <span className="inline-flex items-center gap-1.5 font-medium text-sm text-[var(--color-primary)]">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-sm text-[var(--color-text)]">
                       <Calendar
                         size={14}
                         className="text-[var(--color-muted)] shrink-0"
@@ -405,7 +405,7 @@ export default function AssignmentsManager() {
 
                 <div>
                   <span className="form-label block mb-1.5">Details</span>
-                  <div className="p-4 rounded-2xl bg-[var(--row-bg)] border border-[var(--color-card-border)] max-h-60 overflow-y-auto text-sm leading-relaxed whitespace-pre-wrap break-words text-[var(--color-primary)]">
+                  <div className="p-4 rounded-2xl bg-[var(--row-bg)] border border-[var(--color-card-border)] max-h-60 overflow-y-auto text-sm leading-relaxed whitespace-pre-wrap break-words text-[var(--color-text)]">
                     {selectedResource.description ||
                       "No additional details provided."}
                   </div>

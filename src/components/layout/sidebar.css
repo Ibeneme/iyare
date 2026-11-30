@@ -1,0 +1,55 @@
+/* Sidebar "BETA" pill with a hover / keyboard-focus tooltip. */
+/* The tooltip is anchored to the whole menu row, so it always fits inside the sidebar. */
+.nav-link--badged { position: relative; }
+.nav-beta {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  color: var(--color-brand-fg, #1a1a0a);
+  background: var(--color-brand, #ffd000);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 0 12px rgba(255, 208, 0, 0.45);
+}
+.nav-beta__tip {
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: calc(100% + 0.45rem);
+  z-index: 60;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 1.35;
+  text-transform: none;
+  white-space: normal;
+  color: #fff;
+  background: #1d2414;
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.nav-beta__tip::after {
+  content: "";
+  position: absolute;
+  right: 1.4rem;
+  top: 100%;
+  border: 6px solid transparent;
+  border-top-color: #1d2414;
+}
+a:hover .nav-beta__tip,
+a:focus-visible .nav-beta__tip {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-beta__tip { transition: none; }
+}

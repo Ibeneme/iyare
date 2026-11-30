@@ -216,7 +216,7 @@ const ClassDetails: React.FC = () => {
               {/* Gradient Border Top */}
               <div className="hidden" />
 
-              <h2 className="text-2xl font-bold text-[var(--color-primary)] mb-2">
+              <h2 className="text-2xl font-bold text-[var(--color-text)] mb-2">
                 Update Class
               </h2>
               <p className="text-sm text-[var(--color-muted)] mb-6">
@@ -237,7 +237,7 @@ const ClassDetails: React.FC = () => {
                       value={updateFormData.title}
                       onChange={handleUpdateChange}
                       required
-                      className="peer w-full px-4 py-3 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl text-[var(--color-primary)] placeholder-transparent focus:outline-none focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-transparent transition"
+                      className="peer w-full px-4 py-3 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl text-[var(--color-text)] placeholder-transparent focus:outline-none focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-transparent transition"
                       placeholder="Class Title"
                     />
                     <label className="absolute left-4 -top-2.5 bg-[var(--color-card)] px-2 text-xs font-medium text-[var(--color-success)] transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:text-[var(--color-subtle)] peer-placeholder-shown:top-3.5 peer-focus:-top-2.5 peer-focus:text-xs peer-focus:text-[var(--color-success)]">
@@ -252,7 +252,7 @@ const ClassDetails: React.FC = () => {
                       value={updateFormData.courseId}
                       onChange={handleUpdateChange}
                       required
-                      className="peer w-full px-4 py-3 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl text-[var(--color-primary)] appearance-none focus:outline-none focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-transparent transition"
+                      className="peer w-full px-4 py-3 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl text-[var(--color-text)] appearance-none focus:outline-none focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-transparent transition"
                     >
                       <option value="">-- Select Course --</option>
                       {availableCourses.map((c) => (
@@ -273,7 +273,7 @@ const ClassDetails: React.FC = () => {
                       value={updateFormData.teacherId}
                       onChange={handleUpdateChange}
                       required
-                      className="peer w-full px-4 py-3 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl text-[var(--color-primary)] appearance-none focus:outline-none focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-transparent transition"
+                      className="peer w-full px-4 py-3 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl text-[var(--color-text)] appearance-none focus:outline-none focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-transparent transition"
                     >
                       <option value="">-- Select Teacher --</option>
                       {availableTeachers.map((t) => (
@@ -296,7 +296,7 @@ const ClassDetails: React.FC = () => {
                         value={updateFormData.date}
                         onChange={handleUpdateChange}
                         required
-                        className="peer w-full px-4 py-3 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl text-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-transparent transition"
+                        className="peer w-full px-4 py-3 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl text-[var(--color-text)] focus:outline-none focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-transparent transition"
                       />
                       <label className="absolute left-4 -top-2.5 bg-[var(--color-card)] px-2 text-xs font-medium text-[var(--color-success)] transition-all">
                         Date
@@ -309,7 +309,7 @@ const ClassDetails: React.FC = () => {
                         value={updateFormData.time}
                         onChange={handleUpdateChange}
                         required
-                        className="peer w-full px-4 py-3 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl text-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-transparent transition"
+                        className="peer w-full px-4 py-3 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl text-[var(--color-text)] focus:outline-none focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-transparent transition"
                       />
                       <label className="absolute left-4 -top-2.5 bg-[var(--color-card)] px-2 text-xs font-medium text-[var(--color-success)] transition-all">
                         Time
@@ -324,7 +324,7 @@ const ClassDetails: React.FC = () => {
                       value={updateFormData.duration}
                       onChange={handleUpdateChange}
                       required
-                      className="peer w-full px-4 py-3 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl text-[var(--color-primary)] appearance-none focus:outline-none focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-transparent transition"
+                      className="peer w-full px-4 py-3 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl text-[var(--color-text)] appearance-none focus:outline-none focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-transparent transition"
                     >
                       <option value="">-- Select Duration --</option>
                       {durationOptions.map((opt) => (
@@ -387,7 +387,7 @@ const ClassDetails: React.FC = () => {
                 </div>
               </div>
 
-              <h2 className="text-2xl font-bold text-[var(--color-primary)] mb-3">
+              <h2 className="text-2xl font-bold text-[var(--color-text)] mb-3">
                 Delete Class?
               </h2>
               <p className="text-sm text-[var(--color-muted)] mb-6">

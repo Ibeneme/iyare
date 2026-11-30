@@ -8,7 +8,7 @@ const EmptyState: React.FC<{ icon?: LucideIcon; title: string; text?: string; ac
         <Icon size={22} />
       </span>
     )}
-    <p className="font-semibold text-[var(--color-primary)]">{title}</p>
+    <p className="font-semibold text-[var(--color-text)]">{title}</p>
     {text && <p className="text-sm text-[var(--color-muted)] max-w-sm">{text}</p>}
     {action}
   </div>

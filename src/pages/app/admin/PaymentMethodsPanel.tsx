@@ -62,7 +62,7 @@ export default function PaymentMethodsPanel() {
                 className={`text-left rounded-2xl border p-4 space-y-2 transition-all disabled:opacity-70 ${
                   on
                     ? "bg-[var(--lp-green-deep)] dark:bg-emerald-950/90 text-white border-[var(--lp-green-deep)] dark:border-emerald-400/60 shadow-sm"
-                    : "bg-[var(--color-card)] text-[var(--color-primary)] border-[var(--color-card-border)] hover:border-emerald-600/50"
+                    : "bg-[var(--color-card)] text-[var(--color-text)] border-[var(--color-card-border)] hover:border-emerald-600/50"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">

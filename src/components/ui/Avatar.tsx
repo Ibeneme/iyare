@@ -1,4 +1,9 @@
 import React from "react";
+import AvatarArt from "../avatar/AvatarArt";
+import { isAvatarConfig, type AvatarConfig } from "../avatar/avatarModel";
+import { useMyAvatarState } from "../avatar/myAvatar";
+import TeenAvatarArt from "../avatar/TeenAvatarArt";
+import { teenAvatarFromSeed } from "../avatar/teenModel";
 
 const SKIN = ["#f6d5b8", "#e8b98d", "#c98f63", "#8d5a3b", "#fbe3cf"];
 const BG = ["#f6c915", "#b9c77f", "#fdf0b4", "#e4e9d1", "#d9c9a3", "#9fb25a"];
@@ -36,19 +41,55 @@ interface Props {
   email?: string;
   /** Uploaded picture URL; when missing (or broken) the cartoon fallback is drawn. */
   src?: string | null;
+  /** A chosen illustrated avatar (from the account's `avatarConfig`). */
+  config?: AvatarConfig | null;
+  /** The signed-in user's own avatar: follows their saved choice and updates live when it changes. */
+  self?: boolean;
   size?: number;
   className?: string;
 }
 
-/** Every place that shows a person uses this: photo if there is one, otherwise a cartoon face. */
-const Avatar: React.FC<Props> = ({ name, email, src, size = 40, className = "" }) => {
+/**
+ * The signed-in user's own avatar. With Teen Mode on and a cartoon chosen from the Teen Pack,
+ * the animated cartoon shows inside a colourful ring; otherwise (and whenever Teen Mode is off)
+ * their standard avatar shows as usual.
+ */
+const MyAvatar: React.FC<Omit<Props, "self" | "config">> = (p) => {
+  const st = useMyAvatarState();
+  if (st.cartoonActive) {
+    const size = p.size ?? 40;
+    const cfg = st.teenAvatar || teenAvatarFromSeed(`${p.name || ""}${p.email || ""}`);
+    return (
+      <span className={`teen-ring teen-hover shrink-0 ${p.className || ""}`} style={{ width: size, height: size }} title={p.name}>
+        <span className="block overflow-hidden rounded-full" style={{ width: size, height: size }}>
+          <TeenAvatarArt config={cfg} size={size} title={p.name ? `${p.name}'s cartoon avatar` : "Cartoon avatar"} />
+        </span>
+      </span>
+    );
+  }
+  return <AvatarView {...p} config={st.config} />;
+};
+
+/**
+ * Every place that shows a person uses this. Order: chosen illustrated avatar, then uploaded
+ * photo, then a cartoon face generated from their name.
+ */
+const AvatarView: React.FC<Omit<Props, "self">> = ({ name, email, src, config, size = 40, className = "" }) => {
   const [broken, setBroken] = React.useState(false);
   const seed = `${name || ""}${email || ""}`;
   return (
     <span className={`inline-block shrink-0 overflow-hidden rounded-full ${className}`} style={{ width: size, height: size }} title={name}>
-      {src && !broken ? <img src={src} alt={name ? `${name}'s photo` : ""} width={size} height={size} loading="lazy" decoding="async" className="h-full w-full object-cover" onError={() => setBroken(true)} /> : <Cartoon seed={seed} size={size} />}
+      {isAvatarConfig(config) ? (
+        <AvatarArt config={config} size={size} title={name ? `${name}'s avatar` : "Avatar"} />
+      ) : src && !broken ? (
+        <img src={src} alt={name ? `${name}'s photo` : ""} width={size} height={size} loading="lazy" decoding="async" className="h-full w-full object-cover" onError={() => setBroken(true)} />
+      ) : (
+        <Cartoon seed={seed} size={size} />
+      )}
     </span>
   );
 };
+
+const Avatar: React.FC<Props> = ({ self, ...p }) => (self ? <MyAvatar {...p} /> : <AvatarView {...p} />);
 
 export default Avatar;

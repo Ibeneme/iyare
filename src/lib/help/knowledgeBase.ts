@@ -37,6 +37,8 @@ const L = {
   alerts: { label: "Open Alert settings", to: PATHS.notificationPrefs },
   profile: { label: "Open My Profile", to: PATHS.profile },
   settings: { label: "Open Settings", to: PATHS.settings },
+  account: { label: "Open Account (username & PIN)", to: PATHS.account },
+  sandbox: { label: "Open Code Sandbox", to: PATHS.sandbox },
 };
 
 const BOTH = ["parent", "student"] as const;
@@ -67,15 +69,16 @@ export const HELP_ARTICLES: HelpArticleSource[] = [
     kind: "guide",
     id: "sign-in",
     title: "Sign in to your account",
-    summary: "Choose Parent or Student on the sign-in page, then enter your email (or student ID) and password.",
+    summary: "Choose Parent or Student, enter your email, username or ID, then your password (or your Quick PIN if you've turned it on).",
     roles: [...BOTH],
     category: "getting-started",
-    keywords: ["login", "log in", "signin", "sign in", "access account", "student id", "email"],
+    keywords: ["login", "log in", "signin", "sign in", "access account", "student id", "school id", "user id", "username", "email", "pin"],
     steps: [
       "Open the Sign in page.",
       "Pick the right tab: Parent or Student.",
-      "Parents enter the email they registered with. Students enter their Student email / ID.",
-      "Enter your password and press Sign in.",
+      "Enter your email, your @username, or your ID (students: your School ID, like YH-7K3Q9P; parents: your User ID).",
+      "Password is selected by default: type your password and press Sign in.",
+      "Turned on a Quick PIN? Choose Quick PIN instead and enter your 4 digits.",
     ],
     byRole: {
       student: {
@@ -706,7 +709,8 @@ export const HELP_ARTICLES: HelpArticleSource[] = [
     keywords: ["cant login", "cannot sign in", "login failed", "wrong password", "invalid credentials", "account not found", "incorrect password", "locked out"],
     checks: [
       "Check you're on the right tab: Parent for parents, Student for students.",
-      "Check the email (or student ID) for typos, and make sure Caps Lock is off when typing your password.",
+      "Check your email, username or ID for typos, and make sure Caps Lock is off when typing your password.",
+      "Using Quick PIN? After 5 wrong PINs it pauses for a while. Switch to Password and sign in with that instead.",
       "Use Forgot password? to set a new password with a code sent to your email.",
       "Try another browser, or clear this site's cookies and try again.",
     ],
@@ -714,13 +718,14 @@ export const HELP_ARTICLES: HelpArticleSource[] = [
       student: {
         checks: [
           "Make sure you're on the Student tab of the sign-in page.",
-          "Check your Student email / ID for typos, and make sure Caps Lock is off when typing your password.",
+          "Check your email, username or School ID for typos, and make sure Caps Lock is off when typing your password.",
+          "Using Quick PIN? After 5 wrong PINs it pauses for a while. Switch to Password and sign in with that instead.",
           "Ask your parent or guardian for the email and password they set when they added you.",
           "Use Forgot password? to set a new password with a code sent to your email.",
         ],
       },
     },
-    related: ["reset-password", "sign-in"],
+    related: ["reset-password", "sign-in", "quick-pin"],
   },
   {
     kind: "troubleshoot",
@@ -780,5 +785,149 @@ export const HELP_ARTICLES: HelpArticleSource[] = [
     },
     links: [L.classes, L.timetable],
     related: ["timetable", "parent-edit-child"],
+  },
+
+  // ─────────────────────────── Usernames, Quick PIN, Ranks ───────────────────────────
+  {
+    kind: "guide",
+    id: "username",
+    title: "Set or change your username",
+    summary: "Pick a unique @username in Settings → Profile (or on your Account page). You can sign in with it instead of your email.",
+    roles: [...BOTH],
+    category: "account",
+    keywords: ["username", "user name", "handle", "@", "change username", "set username", "taken", "unique name", "nickname"],
+    steps: [
+      "Open Settings and choose Profile (or open your Account page).",
+      "In the Username card, press Set username (or Change).",
+      "Type a name. We check it as you type: a green tick means it's free, red means it's taken or not allowed.",
+      "Press Save username. From now on you can sign in with @yourname instead of your email.",
+    ],
+    tips: [
+      "3–20 characters: letters, numbers, dots and underscores, starting with a letter.",
+      "Usernames are unique across everyone on Yare Height. If yours is taken, try adding a number or a dot.",
+      "Your School ID (students) or User ID (parents) is shown next to it. You can sign in with that too.",
+    ],
+    links: [L.account, L.settings],
+    related: ["quick-pin", "sign-in"],
+  },
+  {
+    kind: "guide",
+    id: "quick-pin",
+    title: "Sign in with a Quick PIN",
+    summary: "Optional: set a 4-digit PIN, then sign in with your email, username or ID plus that PIN. Your password always still works.",
+    roles: [...BOTH],
+    category: "account",
+    keywords: ["pin", "quick pin", "4 digit", "four digit", "passcode", "code login", "passwordless", "without password", "sign in with pin", "change pin", "reset pin", "forgot pin", "turn off pin"],
+    steps: [
+      "Sign in with your password as usual, then open your Account page (or Settings → Profile).",
+      "In the Quick PIN sign-in card, press Set up PIN.",
+      "Choose 4 digits and enter them again to confirm, then press Turn on Quick PIN.",
+      "Next time, on the sign-in page choose Quick PIN, type your email, username or ID, and enter your 4 digits.",
+      "To change it, press Change PIN and confirm with your current PIN or your password. Turn off removes it.",
+    ],
+    tips: [
+      "Easy PINs like 1234, 0000 or 1212 aren't allowed.",
+      "After 5 wrong PINs, Quick PIN pauses for a while. Sign in with your password meanwhile.",
+      "Forgot your PIN? Sign in with your password, then use Change PIN with your password to set a new one.",
+      "Teachers and admins can use Quick PIN on the Staff portal too.",
+    ],
+    byRole: {
+      student: {
+        tips: [
+          "Don't share your PIN, even with friends. Your parent or guardian can help if you forget it.",
+          "Easy PINs like 1234, 0000 or 1212 aren't allowed.",
+          "After 5 wrong PINs, Quick PIN pauses for a while. Sign in with your password meanwhile.",
+          "Forgot your PIN? Sign in with your password, then use Change PIN with your password to set a new one.",
+        ],
+      },
+    },
+    links: [L.account],
+    related: ["username", "sign-in", "cant-sign-in"],
+  },
+  {
+    kind: "guide",
+    id: "code-sandbox",
+    title: "Code Sandbox: learn and practise coding (Beta)",
+    summary: "A hands-on coding tutorial and practice space. Try HTML/CSS/JS, Python, Rust and React Native from ready-made examples and see the result straight away.",
+    roles: [...BOTH],
+    category: "learning",
+    keywords: ["code", "coding", "sandbox", "code sandbox", "programming", "practice coding", "learn to code", "html", "css", "javascript", "python", "rust", "react native", "app", "beta", "tutorial", "playground"],
+    steps: [
+      "Open Code Sandbox from the menu (it has a BETA badge).",
+      "Pick a language at the top: Web (HTML/CSS/JS), React Native, Python or Rust. Each one opens with a starter example to learn from.",
+      "Read the example, change something, then press Run (or Ctrl/⌘ + Enter). Web pages and phone apps update as you type.",
+      "Made a mess? Press Reset example to get the starter code back.",
+      "Press Share to copy a link to your code, for example to show your teacher. Anyone with the link can open it.",
+    ],
+    tips: [
+      "Use the Mobile and Tablet buttons to see how a web page looks on smaller screens, and iOS / Android to switch phone styles.",
+      "Python needs a one-time download (about 10 MB) the first time you run it, so give it a moment.",
+      "It's in Beta: it's still being improved and some things may change. Never type passwords or personal details into your code.",
+    ],
+    byRole: {
+      parent: {
+        tips: [
+          "Your child can use the Code Sandbox to practise what they learn in coding classes, and share their work with a link.",
+          "It's in Beta: it's still being improved and some things may change.",
+        ],
+      },
+    },
+    links: [L.sandbox],
+    related: ["subjects", "teen-mode"],
+  },
+  {
+    kind: "guide",
+    id: "teen-mode",
+    title: "Teen Mode: a playful dashboard design",
+    summary: "Teen Mode changes the design of your dashboard and pages to a bright, playful style. You can switch it off or on any time.",
+    roles: [...BOTH],
+    category: "account",
+    keywords: ["teen mode", "teen", "isteen", "cartoon", "cartoon avatar", "teen pack", "animated avatar", "fun avatar", "turn off teen mode", "switch off cartoon", "avatar moving", "theme", "design", "look", "classic", "colours", "dark", "playful"],
+    steps: [
+      "Open your Account page (or Settings → Profile).",
+      "Find the Teen Mode card and use the switch to turn it on or off. The whole design changes straight away.",
+      "On: bright gradients, bold rounded cards, fun floating shapes, punchier badges and bouncy buttons.",
+      "Off: the classic, clean design. Switch back whenever you like.",
+      "Optional: with Teen Mode on, the Your avatar card lets you pick an animated cartoon from the Teen Pack. Press Use standard avatar to go back to your normal one.",
+    ],
+    tips: [
+      "Teen Mode only changes how things look. Your classes, timetable and work stay exactly the same.",
+      "It's on by default for students and off by default for parents, teachers and admins, who can switch it on in Account.",
+      "If moving pictures bother you, turn on Reduce motion on your device and the animations stop.",
+    ],
+    links: [L.account],
+    related: ["ranks-and-badges", "username", "profile"],
+  },
+  {
+    kind: "faq",
+    id: "ranks-and-badges",
+    title: "How do Ranks & Badges work?",
+    summary: "You earn XP and badges from real activity on Yare Height. Climb 8 to 10 ranks and unlock badges. See everything on the Ranks & Badges page.",
+    roles: [...BOTH],
+    category: "account",
+    keywords: ["rank", "ranks", "badge", "badges", "xp", "level", "points", "streak", "achievement", "trophy", "grandmaster", "first bell", "early bird"],
+    answer: [
+      "Open Ranks & Badges in the sidebar (or press View all on the dashboard card) to see your rank, XP, streak, the full ladder, every badge and exactly how XP works. You can hide the card on the dashboard with its × and bring it back with Show Ranks. The bar shows how much XP you need for the next rank. Hover or tap a badge to see what it's for, or how to unlock it if it's still locked (frosted).",
+      "Everything is counted automatically from what you actually do, so there's nothing to claim. It can take up to a minute for new activity to show.",
+    ],
+    byRole: {
+      student: {
+        answer: [
+          "10 ranks: Fresh Spark → Rising Star → Class Trailblazer → Study Sprinter → Honor Scholar → Dean's List → Academic Ace → Subject Prodigy → Valedictorian → Yare Grandmaster.",
+          "You earn XP for joining live classes (extra if you join before they start), each day you're active, each subject you take part in, and every badge you unlock.",
+          "Badges: First Bell (join your first live class), Early Bird (join 5 classes before the start time), 7-Day Streak (active 7 days in a row), Multi-Subject Explorer (classes in 3+ subjects) and Perfect Term (95%+ attendance this term, from at least 10 classes). Plus 14-Day Unstoppable, 30-Day Legend, Night Owl (evening classes), Active Participant (hand raises and chat), Top of the Class and Sandbox Coder.",
+          "Your rank card is on your dashboard and profile. Hover or tap a frosted badge to see how to unlock it.",
+        ],
+      },
+      parent: {
+        answer: [
+          "9 ranks: Caring Supporter → Engaged Parent → Steady Anchor → Family Advocate → Pillar Guardian → Honor Mentor → Champion Patron → Community Beacon → Legacy Steward.",
+          "You earn XP for each child you add, each payment, each day you check your children's classes, timetable or progress, and every badge you unlock.",
+          "Badges: First Step (add your first child), Consistency Champion (2+ payments and no missed renewals in 12 months), Active Watcher (check in on your child every week for 4 weeks) and Multi-Ward Hero (2+ children). Plus Early Bird Payer (renew before your plan ends), Term Supporter (a term-length plan) and 100% Ward Attendance.",
+          "Your children have their own student ranks, and teachers have theirs (8 ranks, Class Guide up to Yare Luminary).",
+        ],
+      },
+    },
+    related: ["awards", "student-awards", "profile"],
   },
 ];

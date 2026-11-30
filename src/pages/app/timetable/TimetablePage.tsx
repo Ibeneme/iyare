@@ -554,7 +554,7 @@ export default function ClassCalendar() {
               className={`text-xs font-semibold h-6 w-6 grid place-items-center rounded-lg transition-colors shrink-0 ${
                 isToday
                   ? "bg-[var(--color-brand)] text-[var(--color-brand-fg)]"
-                  : "text-[var(--color-primary)] group-hover:bg-[var(--row-bg)]"
+                  : "text-[var(--color-text)] group-hover:bg-[var(--row-bg)]"
               }`}
             >
               {i}
@@ -574,7 +574,7 @@ export default function ClassCalendar() {
               return (
                 <div
                   key={`${occ.classId}-${occ.startTime}`}
-                  className="bg-[var(--row-bg)] hover:bg-[var(--color-brand)] text-[var(--color-primary)] hover:text-[var(--color-brand-fg)] border border-[var(--color-card-border)]/80 px-1.5 sm:px-2 py-1 rounded-lg text-[10px] sm:text-[11px] leading-tight truncate flex items-center justify-between gap-1 transition-colors"
+                  className="bg-[var(--row-bg)] hover:bg-[var(--color-brand)] text-[var(--color-text)] hover:text-[var(--color-brand-fg)] border border-[var(--color-card-border)]/80 px-1.5 sm:px-2 py-1 rounded-lg text-[10px] sm:text-[11px] leading-tight truncate flex items-center justify-between gap-1 transition-colors"
                   title={[
                     occ.title,
                     subjectName,
@@ -668,7 +668,7 @@ export default function ClassCalendar() {
                     className={`mt-1 mx-auto w-7 h-7 rounded-lg grid place-items-center text-sm font-semibold ${
                       isToday
                         ? "bg-[var(--color-brand)] text-[var(--color-brand-fg)]"
-                        : "text-[var(--color-primary)]"
+                        : "text-[var(--color-text)]"
                     }`}
                   >
                     {day.getDate()}
@@ -710,7 +710,7 @@ export default function ClassCalendar() {
                         return (
                           <div
                             key={`${occ.classId}-${occ.startTime}`}
-                            className="p-2.5 rounded-xl bg-[var(--row-bg)] border border-[var(--color-card-border)] text-xs space-y-1 hover:border-[var(--color-primary)]/40 transition-colors"
+                            className="p-2.5 rounded-xl bg-[var(--row-bg)] border border-[var(--color-card-border)] text-xs space-y-1 hover:border-[var(--color-text)]/40 transition-colors"
                           >
                             <div className="flex items-center justify-between gap-1 text-[10px] text-[var(--color-muted)] tabular-nums">
                               <span>
@@ -718,7 +718,7 @@ export default function ClassCalendar() {
                               </span>
                               {durationMins > 0 && <span>{durationMins}m</span>}
                             </div>
-                            <div className="font-semibold text-[var(--color-primary)] truncate">
+                            <div className="font-semibold text-[var(--color-text)] truncate">
                               {occ.title}
                             </div>
                             {occ.subjectId?.name && (
@@ -747,7 +747,7 @@ export default function ClassCalendar() {
       <div className="bg-[var(--color-card)] rounded-2xl border border-[var(--color-card-border)] p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[var(--color-card-border)]">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h3 className="text-base sm:text-xl font-semibold text-[var(--color-primary)] flex items-center gap-2">
+            <h3 className="text-base sm:text-xl font-semibold text-[var(--color-text)] flex items-center gap-2">
               <CalendarIcon className="w-5 h-5 shrink-0" />
               <span>
                 {selectedDay.toLocaleDateString("en-US", {
@@ -792,10 +792,10 @@ export default function ClassCalendar() {
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.03 }}
-                  className="px-3.5 py-3 sm:px-4 sm:py-3.5 bg-[var(--color-surface)] rounded-xl border border-[var(--color-card-border)] flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4 hover:border-[var(--color-primary)]/30 transition-colors"
+                  className="px-3.5 py-3 sm:px-4 sm:py-3.5 bg-[var(--color-surface)] rounded-xl border border-[var(--color-card-border)] flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4 hover:border-[var(--color-text)]/30 transition-colors"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
-                    <div className="bg-[var(--row-bg)] border border-[var(--color-card-border)] text-[var(--color-primary)] px-3 py-2 rounded-xl text-left sm:text-center sm:min-w-[108px] shrink-0 tabular-nums flex sm:flex-col items-baseline sm:items-center justify-between gap-2">
+                    <div className="bg-[var(--row-bg)] border border-[var(--color-card-border)] text-[var(--color-text)] px-3 py-2 rounded-xl text-left sm:text-center sm:min-w-[108px] shrink-0 tabular-nums flex sm:flex-col items-baseline sm:items-center justify-between gap-2">
                       <div className="font-semibold text-sm">
                         {occ.startTime}
                       </div>
@@ -817,7 +817,7 @@ export default function ClassCalendar() {
                           </span>
                         )}
                       </div>
-                      <h4 className="font-semibold text-sm sm:text-base text-[var(--color-primary)] truncate">
+                      <h4 className="font-semibold text-sm sm:text-base text-[var(--color-text)] truncate">
                         {capitalizeFirst(occ.title)}
                       </h4>
                       <div className="flex items-center gap-x-3 gap-y-1 flex-wrap text-xs text-[var(--color-muted)]">
@@ -901,8 +901,8 @@ export default function ClassCalendar() {
             exit={{ opacity: 0 }}
             className="fixed inset-0 bg-[var(--color-card)]/90 backdrop-blur-sm flex flex-col items-center justify-center z-[100] px-4 text-center"
           >
-            <Loader2 className="w-10 h-10 animate-spin text-[var(--color-primary)] mb-3" />
-            <p className="text-xs font-medium tracking-wider uppercase text-[var(--color-primary)]">
+            <Loader2 className="w-10 h-10 animate-spin text-[var(--color-text)] mb-3" />
+            <p className="text-xs font-medium tracking-wider uppercase text-[var(--color-text)]">
               Syncing Calendar…
             </p>
           </motion.div>
@@ -927,7 +927,7 @@ export default function ClassCalendar() {
                       className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-medium capitalize transition-colors ${
                         viewMode === view
                           ? "bg-[var(--color-brand)] text-[var(--color-brand-fg)]"
-                          : "text-[var(--color-muted)] hover:text-[var(--color-primary)]"
+                          : "text-[var(--color-muted)] hover:text-[var(--color-text)]"
                       }`}
                     >
                       {view}
@@ -940,7 +940,7 @@ export default function ClassCalendar() {
                   onClick={() => setShowPageInfo((prev) => !prev)}
                   aria-expanded={showPageInfo}
                   aria-label="Toggle page information"
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[var(--color-card)] border border-[var(--color-card-border)] text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[var(--color-card)] border border-[var(--color-card-border)] text-[var(--color-text)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
                 >
                   <Info className="w-3.5 h-3.5" />
                   <span>Info</span>
@@ -952,9 +952,9 @@ export default function ClassCalendar() {
           {showPageInfo && (
             <div className="px-3.5 py-3 sm:px-4 rounded-2xl bg-[var(--color-card)] border border-[var(--color-card-border)] flex items-start justify-between gap-3">
               <div className="flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-[var(--color-muted)]">
-                <Info className="w-4 h-4 text-[var(--color-primary)] shrink-0 mt-0.5 sm:mt-0" />
+                <Info className="w-4 h-4 text-[var(--color-text)] shrink-0 mt-0.5 sm:mt-0" />
                 <span>
-                  <strong className="font-medium text-[var(--color-primary)]">
+                  <strong className="font-medium text-[var(--color-text)]">
                     About this view ({roleInfo.roleLabel}):
                   </strong>{" "}
                   {roleInfo.description}
@@ -964,7 +964,7 @@ export default function ClassCalendar() {
                 type="button"
                 onClick={() => setShowPageInfo(false)}
                 aria-label="Close page information"
-                className="p-1 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
+                className="p-1 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -978,18 +978,18 @@ export default function ClassCalendar() {
                 type="button"
                 onClick={() => navigatePeriod(-1)}
                 aria-label="Previous period"
-                className="h-8 w-8 grid place-items-center rounded-lg hover:bg-[var(--row-bg)] text-[var(--color-primary)] transition-colors shrink-0"
+                className="h-8 w-8 grid place-items-center rounded-lg hover:bg-[var(--row-bg)] text-[var(--color-text)] transition-colors shrink-0"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <h2 className="text-xs sm:text-base font-semibold text-[var(--color-primary)] min-w-0 sm:min-w-[180px] text-center px-1 truncate">
+              <h2 className="text-xs sm:text-base font-semibold text-[var(--color-text)] min-w-0 sm:min-w-[180px] text-center px-1 truncate">
                 {headerText}
               </h2>
               <button
                 type="button"
                 onClick={() => navigatePeriod(1)}
                 aria-label="Next period"
-                className="h-8 w-8 grid place-items-center rounded-lg hover:bg-[var(--row-bg)] text-[var(--color-primary)] transition-colors shrink-0"
+                className="h-8 w-8 grid place-items-center rounded-lg hover:bg-[var(--row-bg)] text-[var(--color-text)] transition-colors shrink-0"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -1000,14 +1000,14 @@ export default function ClassCalendar() {
                   setCurrentDate(now);
                   setSelectedDay(now);
                 }}
-                className="text-xs font-medium px-2.5 sm:px-3 py-1.5 rounded-lg bg-[var(--row-bg)] hover:bg-[var(--color-surface)] text-[var(--color-primary)] border border-[var(--color-card-border)] transition-colors shrink-0"
+                className="text-xs font-medium px-2.5 sm:px-3 py-1.5 rounded-lg bg-[var(--row-bg)] hover:bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-card-border)] transition-colors shrink-0"
               >
                 Today
               </button>
             </div>
 
             <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs overflow-x-auto pb-0.5 lg:pb-0">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--row-bg)] border border-[var(--color-card-border)] text-[var(--color-primary)] font-medium whitespace-nowrap shrink-0">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--row-bg)] border border-[var(--color-card-border)] text-[var(--color-text)] font-medium whitespace-nowrap shrink-0">
                 <CalendarIcon className="w-3.5 h-3.5 text-[var(--color-muted)]" />
                 <span>{summaryCounts.total} in view</span>
               </span>

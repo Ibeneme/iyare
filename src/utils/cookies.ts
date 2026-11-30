@@ -54,15 +54,21 @@ export function clearAuthCookies(): void {
   ].forEach(deleteCookie);
 }
 
+/**
+ * Stores what the UI needs after sign-in. The access token is short-lived (the API renews it from
+ * the HttpOnly refresh cookie); the profile hints last as long as the 1-year session so the app
+ * knows to try a silent refresh instead of showing the sign-in page.
+ */
 export function setAuthCookies(payload: {
   token: string;
   user: any;
   userType: string;
 }): void {
-  setCookie("token", payload.token);
-  setCookie("user", JSON.stringify(payload.user));
-  setCookie("userType", payload.userType);
-  setCookie("userId", (payload.user as any)?._id || "");
-  setCookie("userEmail", (payload.user as any)?.email || "");
-  setCookie("loginTimeReadable", new Date().toISOString());
+  const SESSION_DAYS = 365;
+  setCookie("token", payload.token, 1);
+  setCookie("user", JSON.stringify(payload.user), SESSION_DAYS);
+  setCookie("userType", payload.userType, SESSION_DAYS);
+  setCookie("userId", (payload.user as any)?._id || "", SESSION_DAYS);
+  setCookie("userEmail", (payload.user as any)?.email || "", SESSION_DAYS);
+  setCookie("loginTimeReadable", new Date().toISOString(), SESSION_DAYS);
 }

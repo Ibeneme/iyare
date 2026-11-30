@@ -23,7 +23,7 @@
   font-weight: 500;
   max-width: 28rem;
   background: var(--color-card);
-  color: var(--color-primary);
+  color: var(--color-text);
   box-shadow: var(--shadow-elevated);
   animation: slideDown 0.3s ease;
   word-break: break-word;

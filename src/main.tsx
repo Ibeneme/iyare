@@ -1,6 +1,12 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
+import "./styles/theme.css";
+// Apply the saved theme, accent and text colours before React renders (no flash).
+import { applyThemeState, readThemeState } from "./lib/theme";
+applyThemeState(readThemeState());
+// Installs the token refresh handling on both the shared API client and the global axios.
+import "./lib/axiosInstance";
 import App from "./App.tsx";
 import { Provider } from "react-redux";
 import store from "./store/index.ts";

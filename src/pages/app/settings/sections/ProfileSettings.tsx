@@ -18,6 +18,7 @@ import { useDispatch } from "react-redux";
 import { AppDispatch } from "../../../../store/index";
 import { Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import IdentitySettingsSection from "../../../../components/account/IdentitySettingsSection";
 
 interface Props {
   adminRole: string;
@@ -113,8 +114,8 @@ const SettingProfile: React.FC<Props> = ({
   if (loading && !userData) {
     return (
       <div className="flex flex-col items-center justify-center h-96 gap-4">
-        <Loader2 className="w-10 h-10 animate-spin text-[var(--color-primary)]" />
-        <p className="text-[10px] font-semibold  tracking-[0.3em] text-[var(--color-primary)]">
+        <Loader2 className="w-10 h-10 animate-spin text-[var(--color-text)]" />
+        <p className="text-[10px] font-semibold  tracking-[0.3em] text-[var(--color-text)]">
           Syncing Profile
         </p>
       </div>
@@ -136,10 +137,10 @@ const SettingProfile: React.FC<Props> = ({
     <div className="max-w-4xl text-left">
       {/* Header Section */}
       <div className="mb-10 space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--color-success-bg)] text-[var(--color-primary)] rounded-lg text-[10px] font-semibold  tracking-tight border border-[var(--color-card-border)]">
+        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--color-success-bg)] text-[var(--color-text)] rounded-lg text-[10px] font-semibold  tracking-tight border border-[var(--color-card-border)]">
           <FiUser size={12} /> Personal Identity
         </div>
-        <h1 className="text-4xl font-semibold text-[var(--color-primary)] tracking-tight">
+        <h1 className="text-4xl font-semibold text-[var(--color-text)] tracking-tight">
           Your Profile
         </h1>
         <p className="text-[var(--color-muted)] font-semibold text-sm">
@@ -167,7 +168,7 @@ const SettingProfile: React.FC<Props> = ({
               <span className="text-[10px] font-semibold text-[var(--color-warning)]  tracking-tight block mb-1">
                 Full Legal Name
               </span>
-              <h2 className="text-3xl font-semibold text-[var(--color-primary)] tracking-tight">
+              <h2 className="text-3xl font-semibold text-[var(--color-text)] tracking-tight">
                 {userData.firstName} {userData.lastName}
               </h2>
             </div>
@@ -177,7 +178,7 @@ const SettingProfile: React.FC<Props> = ({
                 <p className="text-[9px] font-semibold text-[var(--color-muted)]  tracking-tight mb-1 flex items-center gap-2">
                   <FiMail /> Registered Email
                 </p>
-                <p className="font-semibold text-[var(--color-primary)] text-sm truncate">
+                <p className="font-semibold text-[var(--color-text)] text-sm truncate">
                   {userData.email}
                 </p>
               </div>
@@ -185,7 +186,7 @@ const SettingProfile: React.FC<Props> = ({
                 <p className="text-[9px] font-semibold text-[var(--color-muted)]  tracking-tight mb-1 flex items-center gap-2">
                   <FiShield /> Access Level
                 </p>
-                <p className="font-semibold text-[var(--color-primary)] text-sm  tracking-tight">
+                <p className="font-semibold text-[var(--color-text)] text-sm  tracking-tight">
                   {userData.role || adminRole}
                 </p>
               </div>
@@ -210,6 +211,9 @@ const SettingProfile: React.FC<Props> = ({
         </div>
       </div>
 
+      {/* Username, school/user ID and Quick PIN (all roles) */}
+      <IdentitySettingsSection className="mt-8" />
+
       {/* Edit Modal */}
       <AnimatePresence>
         {showEditModal && (
@@ -229,7 +233,7 @@ const SettingProfile: React.FC<Props> = ({
             >
               <div className="flex justify-between items-start mb-8">
                 <div>
-                  <h2 className="text-3xl font-semibold text-[var(--color-primary)] tracking-tight">
+                  <h2 className="text-3xl font-semibold text-[var(--color-text)] tracking-tight">
                     Modify Data
                   </h2>
                   <p className="text-xs font-semibold text-[var(--color-muted)]  tracking-tight mt-1">
@@ -254,7 +258,7 @@ const SettingProfile: React.FC<Props> = ({
                       type="text"
                       value={editedFirstName}
                       onChange={(e) => setEditedFirstName(e.target.value)}
-                      className="w-full px-5 py-4 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl font-semibold text-[var(--color-primary)] outline-none focus:border-[var(--color-primary)] transition-all"
+                      className="w-full px-5 py-4 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl font-semibold text-[var(--color-text)] outline-none focus:border-[var(--color-text)] transition-all"
                       required
                     />
                   </div>
@@ -266,7 +270,7 @@ const SettingProfile: React.FC<Props> = ({
                       type="text"
                       value={editedLastName}
                       onChange={(e) => setEditedLastName(e.target.value)}
-                      className="w-full px-5 py-4 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl font-semibold text-[var(--color-primary)] outline-none focus:border-[var(--color-primary)] transition-all"
+                      className="w-full px-5 py-4 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl font-semibold text-[var(--color-text)] outline-none focus:border-[var(--color-text)] transition-all"
                       required
                     />
                   </div>
@@ -313,7 +317,7 @@ const SettingProfile: React.FC<Props> = ({
               <div className="w-20 h-20 mx-auto mb-6 bg-[var(--color-danger-bg)] rounded-3xl flex items-center justify-center">
                 <FiTrash2 className="w-10 h-10 text-[var(--color-danger)]" />
               </div>
-              <h2 className="text-2xl font-semibold text-[var(--color-primary)] tracking-tight mb-2">
+              <h2 className="text-2xl font-semibold text-[var(--color-text)] tracking-tight mb-2">
                 Permanent Deletion
               </h2>
               <p className="text-[var(--color-muted)] font-semibold text-sm mb-8 leading-relaxed">

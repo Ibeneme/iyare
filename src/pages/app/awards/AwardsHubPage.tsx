@@ -51,7 +51,7 @@ export default function AwardsHubPage() {
                   <div className="min-w-0"><p className="font-semibold truncate">{personName(stu) || "Student"}</p><p className="text-xs text-[var(--color-muted)]">{day(a.createdAt)}</p></div>
                   <span className="ml-auto stat-icon !bg-[var(--lp-yellow)] !text-[var(--lp-on-yellow)]"><Award size={16} /></span>
                 </div>
-                <div><h3 className="text-lg font-semibold text-[var(--color-primary)] leading-snug">{a.title}</h3>{a.description && <p className="text-sm text-[var(--color-muted)] mt-1">{a.description}</p>}</div>
+                <div><h3 className="text-lg font-semibold text-[var(--color-text)] leading-snug">{a.title}</h3>{a.description && <p className="text-sm text-[var(--color-muted)] mt-1">{a.description}</p>}</div>
                 {a.perk.kind !== "none" && (
                   <div className="rounded-2xl bg-[var(--lp-yellow-soft)] text-[var(--lp-on-yellow)] px-3.5 py-2.5 text-sm flex items-center gap-2"><PerkIcon k={a.perk.kind} /><span className="font-medium">{perkLine(a)}</span>
                     <span className="ml-auto">{used ? <StatusPill status="ended" label="Used" /> : gone ? <StatusPill status="ended" label="Expired" /> : a.perk.expiresAt ? <span className="text-xs">by {day(a.perk.expiresAt)}</span> : null}</span></div>

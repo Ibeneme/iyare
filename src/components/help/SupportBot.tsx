@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { BookOpen, LifeBuoy, MessageCircle, RotateCcw, Send, ThumbsDown, ThumbsUp, X } from "lucide-react";
+import { BookOpen, Headset, MessageCircle, RotateCcw, Send, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import { useSupportBot, type ChatMessage } from "../../contexts/SupportBotContext";
 import { QUICK_PROMPTS, type BotReply } from "../../lib/help/bot";
 import { PATHS } from "../../routes/paths";
@@ -19,7 +19,7 @@ function BotBubble({ msg, onNavigate }: { msg: ChatMessage; onNavigate: () => vo
   const { showArticle, answerFlow, answerFeedback, whatsappHref, ask } = useSupportBot();
   const r = msg.reply as BotReply;
   return (
-    <div className="max-w-[92%] rounded-2xl rounded-tl-md border border-[var(--color-card-border)] bg-[var(--color-card)] px-4 py-3 text-sm text-[var(--color-primary)] space-y-2.5">
+    <div className="max-w-[92%] rounded-2xl rounded-tl-md border border-[var(--color-card-border)] bg-[var(--color-card)] px-4 py-3 text-sm text-[var(--color-text)] space-y-2.5">
       {r.text.map((p, i) => (
         <p key={i} className="leading-relaxed">{p}</p>
       ))}
@@ -154,7 +154,7 @@ export default function SupportBot() {
           className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold shadow-lg text-white bg-[var(--lp-green-deep,#023009)] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--lp-yellow,#FFD000)]"
           aria-label="Open help and support"
         >
-          <LifeBuoy size={18} aria-hidden="true" />
+          <Headset size={18} aria-hidden="true" />
           <span className="hidden sm:inline">Help</span>
         </button>
       )}
@@ -168,7 +168,7 @@ export default function SupportBot() {
         >
           <header className="flex items-center gap-3 px-4 py-3.5 text-white bg-[var(--lp-green-deep,#023009)]">
             <span className="grid place-items-center w-9 h-9 rounded-full bg-[var(--lp-yellow,#FFD000)] text-[#023009]">
-              <LifeBuoy size={18} aria-hidden="true" />
+              <Headset size={18} aria-hidden="true" />
             </span>
             <div className="flex-1 min-w-0">
               <h2 id="support-bot-title" className="text-sm font-semibold leading-tight">Yare Help</h2>
@@ -190,7 +190,7 @@ export default function SupportBot() {
           <div ref={listRef} className="flex-1 overflow-y-auto px-3.5 py-4 space-y-3" aria-live="polite">
             {messages.length === 0 && (
               <div className="space-y-3">
-                <div className="max-w-[92%] rounded-2xl rounded-tl-md border border-[var(--color-card-border)] bg-[var(--color-card)] px-4 py-3 text-sm text-[var(--color-primary)]">
+                <div className="max-w-[92%] rounded-2xl rounded-tl-md border border-[var(--color-card-border)] bg-[var(--color-card)] px-4 py-3 text-sm text-[var(--color-text)]">
                   <p className="leading-relaxed">
                     Hi! I'm the Yare Height help assistant. Ask me anything about{" "}
                     {role === "parent" ? "adding children, classes or payments" : "joining classes, your timetable or homework"}, or tap a question below.
@@ -198,7 +198,7 @@ export default function SupportBot() {
                 </div>
                 <div className="flex flex-wrap gap-1.5" aria-label="Suggested questions">
                   {QUICK_PROMPTS[role].map((q) => (
-                    <button key={q} type="button" onClick={() => ask(q)} className="rounded-full border border-[var(--color-card-border)] bg-[var(--color-card)] px-3 py-1.5 text-xs text-[var(--color-primary)] hover:bg-[var(--row-bg)]">
+                    <button key={q} type="button" onClick={() => ask(q)} className="rounded-full border border-[var(--color-card-border)] bg-[var(--color-card)] px-3 py-1.5 text-xs text-[var(--color-text)] hover:bg-[var(--row-bg)]">
                       {q}
                     </button>
                   ))}
@@ -233,7 +233,7 @@ export default function SupportBot() {
                 <Send size={16} />
               </button>
             </form>
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 text-xs text-[var(--color-muted)] hover:text-[var(--color-primary)] py-1">
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 text-xs text-[var(--color-muted)] hover:text-[var(--color-text)] py-1">
               <MessageCircle size={13} aria-hidden="true" /> Not sorted? Talk to a person on WhatsApp
             </a>
           </div>

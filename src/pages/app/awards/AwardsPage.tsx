@@ -407,7 +407,7 @@ const AwardsList: React.FC = () => {
 
                         <div className="min-w-0 flex-1 space-y-1">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <h3 className="text-sm sm:text-base font-semibold text-[var(--color-primary)]">
+                            <h3 className="text-sm sm:text-base font-semibold text-[var(--color-text)]">
                               {award.title}
                             </h3>
                             <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-[var(--color-brand)]/15 text-[var(--color-brand)]">
@@ -434,7 +434,7 @@ const AwardsList: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => startEditing(award)}
-                            className="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl bg-[var(--row-bg)] hover:bg-[var(--color-surface)] text-[var(--color-primary)] text-xs font-medium border border-[var(--color-card-border)] transition-colors"
+                            className="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl bg-[var(--row-bg)] hover:bg-[var(--color-surface)] text-[var(--color-text)] text-xs font-medium border border-[var(--color-card-border)] transition-colors"
                           >
                             <Pencil size={13} />
                             <span>Edit</span>
@@ -465,14 +465,14 @@ const AwardsList: React.FC = () => {
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
           <div className="bg-[var(--color-card)] border border-[var(--color-card-border)] rounded-2xl shadow-[var(--shadow-elevated)] w-full max-w-md max-h-[90vh] overflow-y-auto p-5 sm:p-6">
             <div className="flex items-center justify-between gap-3 mb-4">
-              <h3 className="text-lg font-semibold text-[var(--color-primary)]">
+              <h3 className="text-lg font-semibold text-[var(--color-text)]">
                 Create New Award
               </h3>
               <button
                 type="button"
                 onClick={() => setIsCreateModalOpen(false)}
                 aria-label="Close modal"
-                className="p-1.5 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors"
+                className="p-1.5 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--row-bg)] transition-colors"
               >
                 <X size={16} />
               </button>
@@ -586,7 +586,7 @@ const AwardsList: React.FC = () => {
             <div className="w-12 h-12 mx-auto mb-3 bg-[var(--color-danger-bg)] rounded-full flex items-center justify-center text-[var(--color-danger)]">
               <Trash2 size={20} />
             </div>
-            <h3 className="text-lg font-semibold text-[var(--color-primary)] mb-1">
+            <h3 className="text-lg font-semibold text-[var(--color-text)] mb-1">
               Delete Award?
             </h3>
             <p className="text-xs sm:text-sm text-[var(--color-muted)] mb-6">

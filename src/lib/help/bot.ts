@@ -73,6 +73,9 @@ export const QUICK_PROMPTS: Record<HelpRole, string[]> = {
     "What plans do you offer?",
     "When does my child's trial end?",
     "I paid but it isn't showing",
+    "How do I sign in with a PIN?",
+    "How do I change my username?",
+    "How do Ranks & Badges work?",
   ],
   student: [
     "How do I join my live class?",
@@ -81,6 +84,12 @@ export const QUICK_PROMPTS: Record<HelpRole, string[]> = {
     "Where is my homework?",
     "I can't sign in",
     "What does View only mean?",
+    "How do I sign in with a PIN?",
+    "How do I set my username?",
+    "How do I earn badges?",
+    "How do I turn Teen Mode on or off?",
+    "Where can I see all my ranks and badges?",
+    "How do I practise coding?",
   ],
 };
 

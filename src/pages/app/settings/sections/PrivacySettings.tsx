@@ -25,10 +25,10 @@ const SettingPrivacyPolicy: React.FC = () => {
     <div className="max-w-4xl text-left">
       {/* Header Section */}
       <header className="mb-12 space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--color-success-bg)] text-[var(--color-primary)] rounded-lg text-[10px] font-semibold  tracking-tight border border-[var(--color-card-border)]">
+        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--color-success-bg)] text-[var(--color-text)] rounded-lg text-[10px] font-semibold  tracking-tight border border-[var(--color-card-border)]">
           <ShieldCheck size={12} /> Compliance & Trust
         </div>
-        <h1 className="text-4xl md:text-5xl font-semibold text-[var(--color-primary)] tracking-tight">
+        <h1 className="text-4xl md:text-5xl font-semibold text-[var(--color-text)] tracking-tight">
           Privacy & Safety Policy
         </h1>
         <div className="flex items-center gap-4 text-[10px] font-semibold  tracking-tight text-[var(--color-muted)]">
@@ -40,7 +40,7 @@ const SettingPrivacyPolicy: React.FC = () => {
 
       {/* Intro Paragraph */}
       <div className="mb-12">
-        <p className="text-lg md:text-xl text-[var(--color-primary)] font-medium leading-relaxed border-l-4 border-yellow-400 pl-6">
+        <p className="text-lg md:text-xl text-[var(--color-text)] font-medium leading-relaxed border-l-4 border-yellow-400 pl-6">
           At Yare Learning Hub, your privacy and safety are paramount. We are
           deeply committed to protecting your personal information and ensuring
           that your experience on our platform is secure and trustworthy.
@@ -61,7 +61,7 @@ const SettingPrivacyPolicy: React.FC = () => {
               <div className="p-2.5 bg-[var(--color-success-bg)] rounded-xl group-hover:bg-[var(--color-brand)] group-hover:text-[var(--color-brand-fg)] transition-colors duration-300">
                 {section.icon}
               </div>
-              <h3 className="text-xl font-semibold text-[var(--color-primary)] tracking-tight ">
+              <h3 className="text-xl font-semibold text-[var(--color-text)] tracking-tight ">
                 {section.title}
               </h3>
             </div>
@@ -79,7 +79,7 @@ const SettingPrivacyPolicy: React.FC = () => {
             <FileText className="text-[var(--color-warning)] w-6 h-6" />
           </div>
           <div>
-            <h4 className="text-lg font-semibold text-[var(--color-primary)] tracking-tight mb-2">
+            <h4 className="text-lg font-semibold text-[var(--color-text)] tracking-tight mb-2">
               Your Data Rights
             </h4>
             <p className="text-sm text-[var(--color-muted)] font-semibold leading-relaxed mb-6">
@@ -88,7 +88,7 @@ const SettingPrivacyPolicy: React.FC = () => {
               control over your information and will respond to requests in a
               timely manner.
             </p>
-            <button className="text-[10px] font-semibold  tracking-[0.2em] text-[var(--color-primary)] hover:text-[var(--color-success)] transition-colors flex items-center gap-2">
+            <button className="text-[10px] font-semibold  tracking-[0.2em] text-[var(--color-text)] hover:text-[var(--color-success)] transition-colors flex items-center gap-2">
               Contact Compliance Officer <span>→</span>
             </button>
           </div>

@@ -389,7 +389,7 @@ const GuideModal: React.FC = () => {
                     className="h-1.5 rounded-full transition-all duration-500"
                     style={{
                       width: i === currentStep ? "28px" : "8px",
-                      backgroundColor: i === currentStep ? "var(--color-primary)" : "var(--color-card-border)",
+                      backgroundColor: i === currentStep ? "var(--color-text)" : "var(--color-card-border)",
                     }}
                   />
                 ))}

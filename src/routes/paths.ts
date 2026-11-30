@@ -9,6 +9,9 @@ export const PATHS = {
   pricing: "/pricing",
   plans: "/plans",
   subjectsOverview: "/subjects",
+  /** Beta developer sandbox (public, so share links work for anyone). */
+  sandbox: "/sandbox",
+  sandboxSnippet: "/sandbox/:id",
   careers: "/careers",
   careerRole: "/careers/:jobId",
   privacy: "/privacy",
@@ -24,6 +27,7 @@ export const PATHS = {
 
   // ── Signed-in app (/app/*) ──
   subjects: "/app/subjects",
+  ranks: "/app/ranks",
   subjectDetails: "/app/subjects/:id",
   enrolledCourses: "/app/enrolled",
   classes: "/app/classes",
@@ -67,6 +71,7 @@ export const PATHS = {
   pricingAdmin: "/app/admin/pricing",
   announcementsAdmin: "/app/admin/announcements",
   accessAdmin: "/app/admin/access",
+  analyticsAdmin: "/app/admin/analytics",
   superAdmin: "/app/admin/super",
   // Manual bank transfers
   bankTransfer: "/app/bank-transfer",
@@ -83,6 +88,7 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   "/verify-payments": PATHS.verifyPayment,
   "/user-setup": PATHS.accountSetup,
   "/subject-manager": PATHS.subjects,
+  "/ranks": PATHS.ranks,
   "/classes-manager": PATHS.classes,
   "/lesson-manager": "/app/fees",
   "/grade-manager": PATHS.grades,

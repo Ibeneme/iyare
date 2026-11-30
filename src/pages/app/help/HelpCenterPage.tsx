@@ -7,7 +7,7 @@ import {
   ChevronRight,
   CreditCard,
   GraduationCap,
-  LifeBuoy,
+  Headset,
   Rocket,
   Search,
   Settings,
@@ -56,7 +56,7 @@ function ArticleRow({ a, onOpen }: { a: HelpArticle; onOpen: (id: string) => voi
         </span>
         <span className="flex-1 min-w-0">
           <span className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-[var(--color-primary)]">{a.title}</span>
+            <span className="font-semibold text-[var(--color-text)]">{a.title}</span>
             <span className="text-[10px] uppercase tracking-wide rounded-md px-1.5 py-0.5 border border-[var(--color-card-border)] text-[var(--color-muted)]">
               {KIND_LABEL[a.kind]}
             </span>
@@ -77,7 +77,7 @@ function ArticleView({ a, role, onBack, onOpen }: { a: HelpArticle; role: HelpRo
 
   return (
     <article className="panel space-y-5" aria-labelledby="help-article-title">
-      <button type="button" onClick={onBack} className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-primary)]">
+      <button type="button" onClick={onBack} className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-text)]">
         <ArrowLeft size={16} /> All help topics
       </button>
 
@@ -85,7 +85,7 @@ function ArticleView({ a, role, onBack, onOpen }: { a: HelpArticle; role: HelpRo
         <p className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wide text-[var(--color-muted)]">
           <Icon size={13} aria-hidden="true" /> {KIND_LABEL[a.kind]}
         </p>
-        <h2 id="help-article-title" className="text-2xl font-semibold text-[var(--color-primary)] tracking-tight">{a.title}</h2>
+        <h2 id="help-article-title" className="text-2xl font-semibold text-[var(--color-text)] tracking-tight">{a.title}</h2>
         <p className="text-[var(--color-muted)] leading-relaxed">{a.summary}</p>
       </header>
 
@@ -94,13 +94,13 @@ function ArticleView({ a, role, onBack, onOpen }: { a: HelpArticle; role: HelpRo
           {a.steps.map((s, i) => (
             <li key={i} className="flex gap-3">
               <span className="grid place-items-center w-7 h-7 shrink-0 rounded-full text-xs font-semibold text-white bg-[var(--lp-green-deep,#023009)]">{i + 1}</span>
-              <span className="pt-0.5 leading-relaxed text-[var(--color-primary)]">{s}</span>
+              <span className="pt-0.5 leading-relaxed text-[var(--color-text)]">{s}</span>
             </li>
           ))}
         </ol>
       )}
       {a.kind === "faq" && (
-        <div className="space-y-3 leading-relaxed text-[var(--color-primary)]">
+        <div className="space-y-3 leading-relaxed text-[var(--color-text)]">
           {a.answer.map((p, i) => <p key={i}>{p}</p>)}
         </div>
       )}
@@ -111,18 +111,18 @@ function ArticleView({ a, role, onBack, onOpen }: { a: HelpArticle; role: HelpRo
             {a.checks.map((s, i) => (
               <li key={i} className="flex gap-3">
                 <span className="grid place-items-center w-7 h-7 shrink-0 rounded-full text-xs font-semibold text-[#023009] bg-[var(--lp-yellow,#FFD000)]">{i + 1}</span>
-                <span className="pt-0.5 leading-relaxed text-[var(--color-primary)]">{s}</span>
+                <span className="pt-0.5 leading-relaxed text-[var(--color-text)]">{s}</span>
               </li>
             ))}
           </ol>
           <button type="button" onClick={() => showArticle(a.id)} className="btn btn-primary">
-            <LifeBuoy size={16} /> Walk me through it
+            <Headset size={16} /> Walk me through it
           </button>
         </div>
       )}
 
       {a.kind === "guide" && a.tips && a.tips.length > 0 && (
-        <div className="rounded-2xl bg-[var(--lp-yellow-soft,rgba(255,208,0,.15))] px-4 py-3 space-y-1.5 text-sm text-[var(--color-primary)]">
+        <div className="rounded-2xl bg-[var(--lp-yellow-soft,rgba(255,208,0,.15))] px-4 py-3 space-y-1.5 text-sm text-[var(--color-text)]">
           {a.tips.map((t, i) => <p key={i}>💡 {t}</p>)}
         </div>
       )}
@@ -146,7 +146,7 @@ function ArticleView({ a, role, onBack, onOpen }: { a: HelpArticle; role: HelpRo
           <p className="text-sm text-[var(--color-muted)]">Thanks for letting us know!</p>
         ) : (
           <div className="rounded-2xl border border-[var(--color-card-border)] bg-[var(--color-surface)] p-4 space-y-3">
-            <p className="text-sm text-[var(--color-primary)]">Sorry this didn't solve it. Ask our assistant, or chat with a person on WhatsApp.</p>
+            <p className="text-sm text-[var(--color-text)]">Sorry this didn't solve it. Ask our assistant, or chat with a person on WhatsApp.</p>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => showArticle(a.id)} className="btn btn-secondary">Ask the assistant</button>
               <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn text-white bg-[#1f9d55] hover:bg-[#178246]">Chat on WhatsApp</a>
@@ -155,11 +155,11 @@ function ArticleView({ a, role, onBack, onOpen }: { a: HelpArticle; role: HelpRo
         )}
         {related.length > 0 && (
           <div>
-            <p className="text-sm font-semibold text-[var(--color-primary)] mb-2">Related</p>
+            <p className="text-sm font-semibold text-[var(--color-text)] mb-2">Related</p>
             <ul className="space-y-1">
               {related.map((r) => (
                 <li key={r.id}>
-                  <button type="button" onClick={() => onOpen(r.id)} className="text-sm text-[var(--color-primary)] hover:underline inline-flex items-center gap-1.5">
+                  <button type="button" onClick={() => onOpen(r.id)} className="text-sm text-[var(--color-text)] hover:underline inline-flex items-center gap-1.5">
                     <BookOpen size={13} aria-hidden="true" /> {r.title}
                   </button>
                 </li>
@@ -212,7 +212,7 @@ export default function HelpCenterPage() {
   if (!role) {
     return (
       <div className="page">
-        <EmptyState icon={LifeBuoy} title="Help for parents and students" text="The Help Center is for parent and student accounts." />
+        <EmptyState icon={Headset} title="Help for parents and students" text="The Help Center is for parent and student accounts." />
       </div>
     );
   }
@@ -226,7 +226,7 @@ export default function HelpCenterPage() {
         subtitle={role === "parent" ? "Guides and answers for parents: children, classes and payments." : "Guides and answers for students: classes, timetable and homework."}
         actions={
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={open} className="btn btn-primary"><LifeBuoy size={16} /> Ask the assistant</button>
+            <button type="button" onClick={open} className="btn btn-primary"><Headset size={16} /> Ask the assistant</button>
             <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">WhatsApp us</a>
           </div>
         }
@@ -254,7 +254,7 @@ export default function HelpCenterPage() {
                 type="button"
                 onClick={() => setParam({ category: null })}
                 aria-pressed={!category}
-                className={`rounded-full px-3.5 py-1.5 text-sm font-medium border transition-colors ${!category ? "bg-[var(--lp-green-deep,#023009)] text-white border-transparent" : "border-[var(--color-card-border)] text-[var(--color-primary)] hover:bg-[var(--row-bg)]"}`}
+                className={`rounded-full px-3.5 py-1.5 text-sm font-medium border transition-colors ${!category ? "bg-[var(--lp-green-deep,#023009)] text-white border-transparent" : "border-[var(--color-card-border)] text-[var(--color-text)] hover:bg-[var(--row-bg)]"}`}
               >
                 All
               </button>
@@ -264,7 +264,7 @@ export default function HelpCenterPage() {
                   type="button"
                   onClick={() => setParam({ category: category === c.id ? null : c.id })}
                   aria-pressed={category === c.id}
-                  className={`rounded-full px-3.5 py-1.5 text-sm font-medium border transition-colors ${category === c.id ? "bg-[var(--lp-green-deep,#023009)] text-white border-transparent" : "border-[var(--color-card-border)] text-[var(--color-primary)] hover:bg-[var(--row-bg)]"}`}
+                  className={`rounded-full px-3.5 py-1.5 text-sm font-medium border transition-colors ${category === c.id ? "bg-[var(--lp-green-deep,#023009)] text-white border-transparent" : "border-[var(--color-card-border)] text-[var(--color-text)] hover:bg-[var(--row-bg)]"}`}
                 >
                   {c.label} <span className="opacity-60">{c.count}</span>
                 </button>
@@ -293,11 +293,11 @@ export default function HelpCenterPage() {
           ) : (
             <>
               <section className="panel space-y-3">
-                <h2 className="text-lg font-semibold text-[var(--color-primary)]">Popular for {role === "parent" ? "parents" : "students"}</h2>
+                <h2 className="text-lg font-semibold text-[var(--color-text)]">Popular for {role === "parent" ? "parents" : "students"}</h2>
                 <ul className="grid gap-2 md:grid-cols-2">{popular.map((a) => <ArticleRow key={a.id} a={a} onOpen={openArticle} />)}</ul>
               </section>
               <section className="space-y-3" aria-labelledby="help-topics">
-                <h2 id="help-topics" className="text-lg font-semibold text-[var(--color-primary)] px-1">Browse by topic</h2>
+                <h2 id="help-topics" className="text-lg font-semibold text-[var(--color-text)] px-1">Browse by topic</h2>
                 <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                   {categories.map((c) => {
                     const Icon = CATEGORY_ICONS[c.id];
@@ -305,7 +305,7 @@ export default function HelpCenterPage() {
                       <li key={c.id}>
                         <button type="button" onClick={() => setParam({ category: c.id })} className="panel w-full h-full text-left space-y-2 hover:bg-[var(--row-bg)] transition-colors">
                           <span className="grid place-items-center w-10 h-10 rounded-2xl bg-[var(--lp-yellow,#FFD000)] text-[#023009]"><Icon size={18} aria-hidden="true" /></span>
-                          <span className="block font-semibold text-[var(--color-primary)]">{c.label}</span>
+                          <span className="block font-semibold text-[var(--color-text)]">{c.label}</span>
                           <span className="block text-sm text-[var(--color-muted)]">{c.description}</span>
                           <span className="block text-xs text-[var(--color-muted)]">{c.count} article{c.count === 1 ? "" : "s"}</span>
                         </button>
@@ -318,9 +318,9 @@ export default function HelpCenterPage() {
           )}
 
           <section className="panel flex flex-col sm:flex-row sm:items-center gap-4">
-            <span className="grid place-items-center w-12 h-12 shrink-0 rounded-2xl text-white bg-[#1f9d55]"><LifeBuoy size={22} aria-hidden="true" /></span>
+            <span className="grid place-items-center w-12 h-12 shrink-0 rounded-2xl text-white bg-[#1f9d55]"><Headset size={22} aria-hidden="true" /></span>
             <div className="flex-1">
-              <h2 className="font-semibold text-[var(--color-primary)]">Still need help?</h2>
+              <h2 className="font-semibold text-[var(--color-text)]">Still need help?</h2>
               <p className="text-sm text-[var(--color-muted)]">Chat with a person on WhatsApp. We'll include your account type so we can help faster.</p>
             </div>
             <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn text-white bg-[#1f9d55] hover:bg-[#178246]">Chat with us on WhatsApp</a>

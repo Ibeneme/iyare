@@ -1,3 +1,4 @@
+import { hasSessionHint, revokeServerSession } from "../../lib/authSession";
 import React, { useEffect, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
@@ -10,7 +11,11 @@ import {
   Users,
   Loader2,
   AlertCircle,
+  KeyRound,
 } from "lucide-react";
+import PinInput from "../../components/account/PinInput";
+import FeatureHint from "../../components/common/FeatureHint";
+import { pinSignIn, apiMessage } from "../../lib/identity";
 import { AppDispatch } from "../../store/index";
 import { signInUser } from "../../store/features/users/users.slice";
 import AuthShell from "./AuthShell";
@@ -35,13 +40,17 @@ const getAuthErrorMessage = (err: unknown): string => {
 
 const SignIn: React.FC = () => {
   useEffect(() => {
+    // Opening the sign-in page ends any previous session on this device, server side too.
+    if (hasSessionHint()) void revokeServerSession();
     clearAuthCookies();
   }, []);
 
   const [showPassword, setShowPassword] = useState(false);
-  const [email, setEmail] = useState("");
-  const [studentId, setStudentId] = useState("");
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
+  // Password is the default; Quick PIN is an optional alternative for accounts that turned it on.
+  const [method, setMethod] = useState<"password" | "pin">("password");
+  const [pin, setPin] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [userType, setUserType] = useState<"student" | "parent">("student");
@@ -55,33 +64,13 @@ const SignIn: React.FC = () => {
     setUserType(type === "parent" ? "parent" : "student");
   }, [location.search]);
 
-  // Observe/log login errors whenever `error` changes
   useEffect(() => {
-    if (!error) return;
-    console.warn("[AuthObserver] Sign-in error:", {
-      userType,
-      identifier: userType === "student" ? studentId.trim() : email.trim(),
-      error,
-      timestamp: new Date().toISOString(),
-    });
-  }, [error, userType, studentId, email]);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setLoading(true);
     setError(null);
+    setPin("");
+  }, [method, userType]);
 
-    const loginData =
-      userType === "student"
-        ? { userType: "student", email: studentId, password }
-        : { userType: "parent", email, password };
-
-    try {
-      const result = await dispatch(signInUser(loginData)).unwrap();
-      const user = result.data;
-      const token = result.token;
-
+  /** Where to go after a successful sign-in (same for password and Quick PIN). */
+  const finishSignIn = (user: any, token: string) => {
       setCookie("userEmail", user?.email || "");
       setCookie("userId", user?._id || "");
       setAuthCookies({ token, user, userType });
@@ -132,14 +121,33 @@ const SignIn: React.FC = () => {
       }
 
       navigate("/app/subjects");
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setError(null);
+    if (method === "pin" && !/^\d{4}$/.test(pin)) {
+      setError("Enter all 4 digits of your PIN.");
+      return;
+    }
+    setLoading(true);
+    try {
+      if (method === "pin") {
+        const r = await pinSignIn(userType, identifier, pin);
+        finishSignIn(r.data, r.token);
+      } else {
+        const result = await dispatch(signInUser({ userType, email: identifier.trim(), password })).unwrap();
+        finishSignIn(result.data, result.token);
+      }
     } catch (err: any) {
-      const message = getAuthErrorMessage(err);
-      console.error("[SignIn] Rejected payload:", err);
-      setError(message);
+      setError(method === "pin" ? apiMessage(err, "Sign-in failed. Please try again.") : getAuthErrorMessage(err));
     } finally {
       setLoading(false);
     }
   };
+
+  const idLabel = userType === "student" ? "Email, username or school ID" : "Email, username or user ID";
 
   const typeParam = new URLSearchParams(location.search).get("type");
   // Teachers and admins use their own portal
@@ -202,101 +210,112 @@ const SignIn: React.FC = () => {
         ))}
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <AnimatePresence mode="wait">
-          {userType === "student" ? (
-            <motion.div
-              key="student"
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 10 }}
-            >
-              <label htmlFor="signin-id" className="form-label">
-                Student email / ID
-              </label>
-              <div className="relative">
-                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-subtle" />
-                <input
-                  id="signin-id"
-                  type="text"
-                  autoComplete="username"
-                  placeholder="john.doe@yare.ng"
-                  value={studentId}
-                  onChange={(e) => setStudentId(e.target.value)}
-                  required
-                  className="form-input pl-10"
-                />
-              </div>
-            </motion.div>
-          ) : (
-            <motion.div
-              key="parent"
-              initial={{ opacity: 0, x: 10 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -10 }}
-            >
-              <label htmlFor="signin-email" className="form-label">
-                Parent email
-              </label>
-              <div className="relative">
-                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-subtle" />
-                <input
-                  id="signin-email"
-                  type="email"
-                  autoComplete="email"
-                  placeholder="parent@yare.ng"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  className="form-input pl-10"
-                />
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+      <FeatureHint
+        id="quick-pin-signin"
+        title="New: Quick PIN sign-in"
+        icon={<KeyRound className="w-4 h-4" />}
+        className="mb-5"
+      >
+        Turn on a 4-digit PIN in Settings → Profile, then sign in here with your email, username or ID and that PIN. Your password always works too.
+      </FeatureHint>
 
+      <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="signin-password" className="form-label">
-            Password
+          <label htmlFor="signin-id" className="form-label">
+            {idLabel}
           </label>
           <div className="relative">
-            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-subtle" />
+            <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-subtle" />
             <input
-              id="signin-password"
-              type={showPassword ? "text" : "password"}
-              autoComplete="current-password"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              id="signin-id"
+              type="text"
+              inputMode="email"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              autoComplete="username"
+              placeholder={userType === "student" ? "you@email.com, @username or YH-…" : "you@email.com or @username"}
+              value={identifier}
+              onChange={(e) => setIdentifier(e.target.value)}
               required
-              className="form-input pl-10 pr-11"
+              className="form-input pl-10"
             />
-            <button
-              type="button"
-              aria-label={showPassword ? "Hide password" : "Show password"}
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-subtle hover:text-primary transition-colors"
-            >
-              {showPassword ? (
-                <EyeOff className="w-4 h-4" />
-              ) : (
-                <Eye className="w-4 h-4" />
-              )}
-            </button>
           </div>
         </div>
 
-        <div className="text-right">
-          <button
-            type="button"
-            onClick={() =>
-              navigate("/forgot-password", { state: { userType } })
-            }
-            className="text-sm text-muted hover:text-primary font-medium transition-colors"
-          >
-            Forgot password?
-          </button>
+        <div
+          role="radiogroup"
+          aria-label="Sign in with"
+          className="flex gap-1 p-1 bg-surface rounded-full text-sm"
+        >
+          {([
+            ["password", "Password", Lock],
+            ["pin", "Quick PIN", KeyRound],
+          ] as const).map(([key, label, Icon]) => (
+            <button
+              key={key}
+              type="button"
+              role="radio"
+              aria-checked={method === key}
+              onClick={() => setMethod(key)}
+              className={`flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full font-medium transition-all ${
+                method === key ? "bg-card text-primary shadow-card" : "text-muted hover:text-primary"
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5" /> {label}
+            </button>
+          ))}
         </div>
+
+        <AnimatePresence mode="wait" initial={false}>
+          {method === "password" ? (
+            <motion.div key="pw" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} className="space-y-4">
+              <div>
+                <label htmlFor="signin-password" className="form-label">
+                  Password
+                </label>
+                <div className="relative">
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-subtle" />
+                  <input
+                    id="signin-password"
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    className="form-input pl-10 pr-11"
+                  />
+                  <button
+                    type="button"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-subtle hover:text-primary transition-colors"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+
+              <div className="text-right">
+                <button
+                  type="button"
+                  onClick={() => navigate("/forgot-password", { state: { userType } })}
+                  className="text-sm text-muted hover:text-primary font-medium transition-colors"
+                >
+                  Forgot password?
+                </button>
+              </div>
+            </motion.div>
+          ) : (
+            <motion.div key="pin" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} className="space-y-2">
+              <PinInput idPrefix="signin-pin" label="Your 4-digit PIN" value={pin} onChange={setPin} />
+              <p className="text-xs text-muted">
+                Haven't set a PIN yet? Sign in with your password, then turn on Quick PIN in Settings.
+              </p>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <button type="submit" disabled={loading} className="btn-primary w-full">
           {loading ? (

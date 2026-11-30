@@ -227,10 +227,11 @@ export default function WardsPage() {
                       name={`${w.firstName} ${w.lastName}`}
                       email={w.email}
                       src={(w as any).avatarUrl}
+                      config={(w as any).avatarConfig}
                       size={48}
                     />
                     <div className="min-w-0">
-                      <h3 className="text-lg font-semibold text-[var(--color-primary)] truncate">
+                      <h3 className="text-lg font-semibold text-[var(--color-text)] truncate">
                         {w.firstName} {w.lastName}
                       </h3>
                       <p className="text-sm text-[var(--color-muted)] truncate">
@@ -259,7 +260,7 @@ export default function WardsPage() {
                       return (
                         <span
                           key={subId || idx}
-                          className="text-xs px-2.5 py-0.5 rounded-full bg-[var(--row-bg)] text-[var(--color-primary)] font-medium"
+                          className="text-xs px-2.5 py-0.5 rounded-full bg-[var(--row-bg)] text-[var(--color-text)] font-medium"
                         >
                           {subName}
                         </span>
@@ -337,7 +338,7 @@ export default function WardsPage() {
           >
             <div className="flex items-center justify-between gap-3">
               <div>
-                <h2 className="text-lg font-semibold text-[var(--color-primary)]">
+                <h2 className="text-lg font-semibold text-[var(--color-text)]">
                   Edit {editingWard.firstName} {editingWard.lastName}
                 </h2>
                 <p className="text-xs text-[var(--color-muted)]">
@@ -348,7 +349,7 @@ export default function WardsPage() {
                 type="button"
                 onClick={closeEditModal}
                 aria-label="Close edit modal"
-                className="p-1.5 rounded-xl text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)]"
+                className="p-1.5 rounded-xl text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--row-bg)]"
               >
                 <X size={18} />
               </button>
@@ -419,7 +420,7 @@ export default function WardsPage() {
                           key={s._id}
                           className={`flex items-center gap-2.5 rounded-2xl border px-3.5 py-2 text-sm cursor-pointer transition-colors ${
                             checked
-                              ? "border-[var(--color-primary)] bg-[var(--row-bg)]"
+                              ? "border-[var(--color-text)] bg-[var(--row-bg)]"
                               : "border-[var(--color-card-border)]"
                           }`}
                         >

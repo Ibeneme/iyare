@@ -1,5 +1,6 @@
 import { getCookie, clearAuthCookies } from "./cookies";
 import { signInPathFor } from "../config/roles";
+import { revokeServerSession } from "../lib/authSession";
 
 /**
  * Reads a JWT's `exp` claim locally — no network call — and reports whether
@@ -19,30 +20,35 @@ export const isTokenExpired = (token: string): boolean => {
   }
 };
 
+/**
+ * True when the browser holds a session: either a live access token, or the sign-in hint cookies
+ * (the access token is renewed from the HttpOnly refresh cookie on the next API call).
+ */
 export const isAuthenticated = (): boolean => {
   try {
     const userString = getCookie("user");
+    if (!userString || !JSON.parse(userString)) return false;
     const tokenString = getCookie("token");
-    if (!userString || !tokenString) {
-      return false;
-    }
-    if (isTokenExpired(tokenString)) {
-      return false;
-    }
-    const user = JSON.parse(userString);
-    return !!user;
+    if (tokenString && !isTokenExpired(tokenString)) return true;
+    return Boolean(getCookie("userType"));
   } catch {
     return false;
   }
 };
 
+let signingOut = false;
+
 /**
  * Sign the user out and send them to the sign-in screen for their account type
  * (admins -> /admin-sign-in, everyone else -> /sign-in?type=<role>).
- * A full page load is used on purpose so no signed-in data stays in memory.
+ * The server is asked to revoke this device's refresh token first (best effort, never blocks
+ * for more than ~1.5 s). A full page load is used on purpose so no signed-in data stays in memory.
  */
-export const logout = (): void => {
+export const logout = async (): Promise<void> => {
+  if (signingOut) return;
+  signingOut = true;
   const role = getCookie("userType");
   clearAuthCookies();
+  await revokeServerSession();
   window.location.replace(signInPathFor(role));
 };
