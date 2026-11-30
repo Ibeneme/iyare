@@ -1639,6 +1639,9 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                             : suspendImage
                         }
                         alt=""
+                        width={56}
+                        height={56}
+                        decoding="async"
                         className="w-14 h-14"
                       />
                     </div>

@@ -7,6 +7,7 @@ import CheckoutHeader from "./CheckoutHeader";
 import PaymentResultCard from "./PaymentResultCard";
 import type { PaymentRecord } from "./PaymentRecordCard";
 import { BASE_URL } from "../../lib/baseUrl";
+import { CONTACT } from "../../config/site";
 
 const VerifyPayment: React.FC = () => {
   console.log("VerifyPayment component mounted");
@@ -156,8 +157,7 @@ const VerifyPayment: React.FC = () => {
             window.location.reload();
           }}
           onSupport={() => {
-            console.log("User clicked: Contact Support");
-            navigate("/support");
+            window.location.href = `mailto:${CONTACT.email}`;
           }}
         />
       </div>

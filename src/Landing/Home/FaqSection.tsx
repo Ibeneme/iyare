@@ -1,30 +1,18 @@
 import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, BarChart3, BookOpen, CheckCircle, ChevronDown, GraduationCap, Globe2, Laptop, UserPlus } from "lucide-react";
 import { SectionLabel } from "../Shared/index";
+import { FAQS, type FaqIcon } from "./faqData";
 
-interface Faq { question: string; answer: string[]; icon: React.ReactNode }
-
-const FAQS: Faq[] = [
-  { question: "How do I register my child?", icon: <UserPlus size={18} />, answer: [
-    "1. Visit yare.ng and press **Get started**.", "2. Enter your phone number or email.", "3. Pick a plan, or begin with the free trial.",
-    "4. Add your child’s name, class and school.", "5. That’s it. Login details arrive by SMS and email." ] },
-  { question: "How experienced are the teachers?", icon: <GraduationCap size={18} />, answer: [
-    "Every teacher is a **verified graduate** with 3 to 15+ years in the classroom. Many are WAEC/JAMB examiners, former heads of department or ex-British Council trainers, and we accept only the top 5% of applicants." ] },
-  { question: "Do you prepare children for the 11+?", icon: <CheckCircle size={18} />, answer: [
-    "Yes. Our **dedicated 11+ programme** for UK independent schools covers verbal reasoning, non-verbal reasoning, maths and English in GL, CEM and ISEB styles." ] },
-  { question: "How are classes delivered?", icon: <Laptop size={18} />, answer: [
-    "Classes run live on video in small groups of up to 12. Learners get chat, a whiteboard, polls and breakout rooms, and recordings stay available around the clock." ] },
-  { question: "Which countries do you serve?", icon: <Globe2 size={18} />, answer: [
-    "Families in **Nigeria, the UK, USA, Canada, UAE and 20+ other countries** learn with us. With an internet connection, your child can join from anywhere." ] },
-  { question: "Which curricula do you teach?", icon: <BookOpen size={18} />, answer: [
-    "We cover **several curricula** so no child falls behind:", "**British • Nigerian • Australian • Ontario • US • EYFS**", "You can switch at any time in parent settings." ] },
-  { question: "How can I follow my child’s progress?", icon: <BarChart3 size={18} />, answer: [
-    "The **learner portal** shows a **monthly report** with:", "• Topics covered in class", "• Strengths and areas needing extra help", "• Overall progress and next steps",
-    "Teachers are **always reachable** by chat or call to talk about your child’s growth." ] },
-  { question: "Does the content match my child’s school syllabus?", icon: <CheckCircle size={18} />, answer: [
-    "Yes. We **map every lesson** to your child’s school syllabus. Enter the school and class and we line the content up automatically, whether it is Lagos International School, Grange or a public school in Kano." ] },
-];
+const ICONS: Record<FaqIcon, React.ReactNode> = {
+  BarChart3: <BarChart3 size={18} />,
+  BookOpen: <BookOpen size={18} />,
+  CheckCircle: <CheckCircle size={18} />,
+  Globe2: <Globe2 size={18} />,
+  GraduationCap: <GraduationCap size={18} />,
+  Laptop: <Laptop size={18} />,
+  UserPlus: <UserPlus size={18} />,
+};
 
 /** Renders **bold** markers inside a line. */
 const Rich: React.FC<{ text: string }> = ({ text }) => (
@@ -57,20 +45,29 @@ const FaqSection: React.FC = () => {
                     onClick={() => setOpen(isOpen ? null : i)}
                     className="w-full flex items-center gap-4 px-5 py-4 text-left cursor-pointer"
                   >
-                    <span className="w-10 h-10 rounded-full grid place-items-center shrink-0" style={isOpen ? { background: "var(--lp-green)", color: "#fff" } : { background: "var(--lp-yellow)", color: "var(--lp-on-yellow)" }}>{f.icon}</span>
+                    <span className="w-10 h-10 rounded-full grid place-items-center shrink-0" style={isOpen ? { background: "var(--lp-green)", color: "#fff" } : { background: "var(--lp-yellow)", color: "var(--lp-on-yellow)" }}>{ICONS[f.icon]}</span>
                     <span className="flex-1 font-semibold text-base sm:text-lg">{f.question}</span>
                     <ChevronDown className={`shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} size={20} />
                   </button>
                 </h3>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-                      <div className="px-5 pb-5 sm:pl-[4.5rem] space-y-2 text-sm sm:text-base leading-relaxed lp-muted">
-                        {f.answer.map((line, k) => (<p key={k}><Rich text={line} /></p>))}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* Always in the page (crawlers and in-page search can read every answer); collapsed when closed. */}
+                <motion.div
+                  id={`faq-a-${i}`}
+                  role="region"
+                  aria-labelledby={`faq-q-${i}`}
+                  aria-hidden={!isOpen}
+                  initial={false}
+                  animate={
+                    isOpen
+                      ? { height: "auto", opacity: 1, visibility: "visible" }
+                      : { height: 0, opacity: 0, transitionEnd: { visibility: "hidden" } }
+                  }
+                  className="overflow-hidden"
+                >
+                  <div className="px-5 pb-5 sm:pl-[4.5rem] space-y-2 text-sm sm:text-base leading-relaxed lp-muted">
+                    {f.answer.map((line, k) => (<p key={k}><Rich text={line} /></p>))}
+                  </div>
+                </motion.div>
               </div>
             );
           })}

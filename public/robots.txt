@@ -1,0 +1,14 @@
+# Yare Height Learning Hub
+User-agent: *
+Allow: /
+
+# Signed-in dashboard and account flows: private, nothing to index
+Disallow: /app/
+Disallow: /sign-in
+Disallow: /register
+Disallow: /admin-sign-in
+Disallow: /forgot-password
+Disallow: /account-setup
+Disallow: /verify-payment
+
+Sitemap: https://www.yareheight.com/sitemap.xml

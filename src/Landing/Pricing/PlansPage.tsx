@@ -274,6 +274,7 @@ const PricingSection: React.FC = () => {
             subtitle="Choose a plan to unlock live classes, exam prep and friendly teacher support. Pay once and learn for months."
           />
 
+          <h2 className="sr-only">Available plans</h2>
           <div className="mt-16 grid gap-6 md:grid-cols-3 pt-4">
             {dynamicPlans.map((plan, index) => (
               <PlanCard

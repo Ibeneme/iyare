@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Clock, Mail, MessageCircle } from "lucide-react";
 import { Sparkle } from "../Shared/index";
+import { whatsappLink } from "../../config/site";
 
 /** Final call to action, shown above the footer on every public page. */
 const ContactUsSection: React.FC = () => (
@@ -23,7 +24,7 @@ const ContactUsSection: React.FC = () => (
       </p>
 
       <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-        <a href="https://wa.me/2347067363653" target="_blank" rel="noopener noreferrer" className="lp-btn lp-btn--yellow lp-btn--lg"><MessageCircle size={18} /> Chat on WhatsApp</a>
+        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="lp-btn lp-btn--yellow lp-btn--lg"><MessageCircle size={18} /> Chat on WhatsApp</a>
         <a href="mailto:support@yare.ng" className="lp-btn lp-btn--lg" style={{ background: "rgba(255,255,255,.14)", color: "#fff" }}><Mail size={18} /> Email us</a>
       </div>
 

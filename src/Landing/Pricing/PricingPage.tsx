@@ -10,6 +10,7 @@ import PricingTrustNote from "./PricingTrustNote";
 import { PLAN_FEATURES } from "./planCatalog";
 import { fetchPricing } from "../../store/features/pricing/pricing.slice";
 import type { Currency, Pricing } from "../../store/models";
+import { PATHS } from "../../routes/paths";
 
 interface Plan {
   id: string;
@@ -201,7 +202,7 @@ const PricingPage: React.FC = () => {
   const handleButtonClick = (plan: Plan) => {
     if (Array.isArray(studentIds) && studentIds.length > 0) {
       const totalAmount = plan.price * studentIds.length;
-      navigate("/plans/payment", {
+      navigate(PATHS.plans, {
         state: {
           parentId,
           studentIds,
@@ -254,6 +255,7 @@ const PricingPage: React.FC = () => {
           }
         />
 
+        <h2 className="sr-only">Available plans</h2>
         {plans.length === 0 ? (
           <div className="mt-12 sm:mt-16 mx-auto max-w-xl rounded-2xl border p-8 text-center">
             <p className="text-base font-medium">

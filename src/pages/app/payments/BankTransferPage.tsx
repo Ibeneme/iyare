@@ -763,6 +763,7 @@ export default function BankTransferPage() {
                                     <img
                                       src={previewUrl}
                                       alt={f.name}
+                                      decoding="async"
                                       className="w-full h-full object-cover"
                                     />
                                   )}
@@ -894,6 +895,7 @@ export default function BankTransferPage() {
                 <img
                   src={previewTarget.previewUrl}
                   alt={previewTarget.file.name}
+                  decoding="async"
                   className="max-h-[70vh] max-w-full w-auto h-auto rounded-xl object-contain border border-[var(--color-card-border)] bg-[var(--color-card)]"
                 />
               )}
