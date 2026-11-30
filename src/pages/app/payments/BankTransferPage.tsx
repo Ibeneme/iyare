@@ -361,7 +361,7 @@ export default function BankTransferPage() {
             title="1. Transfer to"
             subtitle="Important: Always enter your child's name as the transfer narration / remark so we can match your payment quickly."
           >
-            <div className="mb-3 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2.5 text-xs text-[var(--color-primary)] flex items-start gap-2">
+            <div className="mb-3 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2.5 text-xs text-[var(--color-text)] flex items-start gap-2">
               <AlertCircle
                 size={15}
                 className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"
@@ -396,7 +396,7 @@ export default function BankTransferPage() {
                       <Landmark size={14} aria-hidden="true" /> {a.bankName}
                     </div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xl font-bold tracking-wider text-[var(--color-primary)]">
+                      <span className="font-mono text-xl font-bold tracking-wider text-[var(--color-text)]">
                         {a.accountNumber}
                       </span>
                       <button
@@ -413,7 +413,7 @@ export default function BankTransferPage() {
                         {copied === a.accountNumber ? "Copied" : "Copy"}
                       </button>
                     </div>
-                    <p className="text-sm text-[var(--color-primary)]">
+                    <p className="text-sm text-[var(--color-text)]">
                       {a.accountName}
                     </p>
                   </li>
@@ -467,7 +467,7 @@ export default function BankTransferPage() {
                       >
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div>
-                            <p className="font-semibold text-[var(--color-primary)]">
+                            <p className="font-semibold text-[var(--color-text)]">
                               {p.studentIds
                                 .map(personName)
                                 .filter(Boolean)
@@ -565,7 +565,7 @@ export default function BankTransferPage() {
 
                       <p className="text-xs text-[var(--color-muted)]">
                         Please make sure you used{" "}
-                        <strong className="text-[var(--color-primary)]">
+                        <strong className="text-[var(--color-text)]">
                           {selectedChildNames.length > 0
                             ? selectedChildNames.join(", ")
                             : "the selected child's name"}
@@ -595,7 +595,7 @@ export default function BankTransferPage() {
                                     : on
                                       ? "border-emerald-600/60 dark:border-emerald-400/60 bg-[var(--lp-green-soft)] dark:bg-emerald-950/60 cursor-pointer"
                                       : "border-[var(--color-card-border)] bg-[var(--color-card)] hover:bg-[var(--row-bg)]/50 cursor-pointer"
-                                } text-[var(--color-primary)]`}
+                                } text-[var(--color-text)]`}
                               >
                                 <input
                                   type="checkbox"
@@ -721,7 +721,7 @@ export default function BankTransferPage() {
                           className="text-[var(--color-muted)]"
                           aria-hidden="true"
                         />
-                        <p className="text-sm font-medium text-[var(--color-primary)]">
+                        <p className="text-sm font-medium text-[var(--color-text)]">
                           Drop receipts here or click to browse
                         </p>
                         <p className="text-xs text-[var(--color-muted)]">
@@ -770,7 +770,7 @@ export default function BankTransferPage() {
                                 </button>
 
                                 <div className="flex-1 min-w-0">
-                                  <p className="truncate font-medium text-[var(--color-primary)]">
+                                  <p className="truncate font-medium text-[var(--color-text)]">
                                     {f.name}
                                   </p>
                                   <p className="text-[11px] text-[var(--color-muted)] inline-flex items-center gap-1.5">
@@ -842,7 +842,7 @@ export default function BankTransferPage() {
           onClick={() => setPreviewTarget(null)}
         >
           <div
-            className="w-full max-w-3xl max-h-[90vh] rounded-2xl border border-[var(--color-card-border)] bg-[var(--color-card)] text-[var(--color-primary)] shadow-[var(--shadow-elevated)] flex flex-col overflow-hidden"
+            className="w-full max-w-3xl max-h-[90vh] rounded-2xl border border-[var(--color-card-border)] bg-[var(--color-card)] text-[var(--color-text)] shadow-[var(--shadow-elevated)] flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-4 py-3 sm:px-5 sm:py-3.5 border-b border-[var(--color-card-border)] flex items-center justify-between gap-3 shrink-0">
@@ -877,7 +877,7 @@ export default function BankTransferPage() {
                   type="button"
                   onClick={() => setPreviewTarget(null)}
                   aria-label="Close preview"
-                  className="p-1.5 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors"
+                  className="p-1.5 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--row-bg)] transition-colors"
                 >
                   <X size={18} />
                 </button>

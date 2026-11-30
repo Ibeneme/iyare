@@ -26,10 +26,10 @@ const SettingChangePassword: React.FC = () => {
     <div className="max-w-4xl text-left">
       {/* Header Section */}
       <header className="mb-10 space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--color-success-bg)] text-[var(--color-primary)] rounded-lg text-[10px] font-semibold  tracking-tight border border-[var(--color-card-border)]">
+        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--color-success-bg)] text-[var(--color-text)] rounded-lg text-[10px] font-semibold  tracking-tight border border-[var(--color-card-border)]">
           <KeyRound size={12} /> Security Protocol
         </div>
-        <h1 className="text-4xl md:text-5xl font-semibold text-[var(--color-primary)] tracking-tight">
+        <h1 className="text-4xl md:text-5xl font-semibold text-[var(--color-text)] tracking-tight">
           Credential Reset
         </h1>
       </header>
@@ -43,7 +43,7 @@ const SettingChangePassword: React.FC = () => {
               className={`w-20 h-20 rounded-3xl flex items-center justify-center transition-colors duration-500 ${
                 isSent
                   ? "bg-[#1b2030] text-white"
-                  : "bg-yellow-400 text-[var(--color-primary)]"
+                  : "bg-yellow-400 text-[var(--color-text)]"
               }`}
             >
               {isSent ? <CheckCircle2 size={40} /> : <ShieldAlert size={40} />}
@@ -53,7 +53,7 @@ const SettingChangePassword: React.FC = () => {
           {/* Narrative Content */}
           <div className="flex-1 space-y-6">
             <div className="space-y-2">
-              <h3 className="text-2xl font-semibold text-[var(--color-primary)] tracking-tight ">
+              <h3 className="text-2xl font-semibold text-[var(--color-text)] tracking-tight ">
                 {isSent
                   ? "Verification Initialized"
                   : "Manual Authentication Required"}
@@ -93,7 +93,7 @@ const SettingChangePassword: React.FC = () => {
               {isSent && (
                 <button
                   onClick={() => setIsSent(false)}
-                  className="px-6 py-5 text-[10px] font-semibold  tracking-tight text-[var(--color-muted)] hover:text-[var(--color-primary)] transition-colors"
+                  className="px-6 py-5 text-[10px] font-semibold  tracking-tight text-[var(--color-muted)] hover:text-[var(--color-text)] transition-colors"
                 >
                   Resend Request?
                 </button>
@@ -119,7 +119,7 @@ const SettingChangePassword: React.FC = () => {
             <span className="text-[9px] font-semibold text-[var(--color-muted)]  tracking-tight">
               {stat.label}
             </span>
-            <span className="text-xs font-semibold text-[var(--color-primary)]  tracking-tight">
+            <span className="text-xs font-semibold text-[var(--color-text)]  tracking-tight">
               {stat.val}
             </span>
           </div>

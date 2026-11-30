@@ -11,11 +11,13 @@ import {
   FiLogOut,
   FiArrowLeft,
   FiChevronRight,
+  FiSliders,
 } from "react-icons/fi";
 import SettingAbout from "./sections/AboutSettings";
 import SettingPrivacyPolicy from "./sections/PrivacySettings";
 import SettingProfile from "./sections/ProfileSettings";
 import SettingReport from "./sections/ReportSettings";
+import SettingAppearance from "./sections/AppearanceSettings";
 import { AppDispatch } from "../../../store/index";
 import { useNavigate } from "react-router-dom";
 import ModalDropdown from "../../../components/common/Modal";
@@ -44,6 +46,12 @@ const settingsItems: SettingItem[] = [
     icon: <FiUser className={iconSize} />,
     label: "Profile",
     description: "Identity and personal data",
+    type: "setting",
+  },
+  {
+    icon: <FiSliders className={iconSize} />,
+    label: "Appearance",
+    description: "Theme, accent and text colours",
     type: "setting",
   },
   {
@@ -107,6 +115,7 @@ const SettingsComponent: React.FC<Props> = ({ adminId, adminRole }) => {
   const filteredSettings = settingsItems.filter((item) => {
     const always = [
       "Profile",
+      "Appearance",
       "Privacy & Safety",
       "About",
       "Change Password",
@@ -139,6 +148,8 @@ const SettingsComponent: React.FC<Props> = ({ adminId, adminRole }) => {
         return <SettingPrivacyPolicy />;
       case "About":
         return <SettingAbout />;
+      case "Appearance":
+        return <SettingAppearance />;
       case "Send a Report":
         return <SettingReport />;
       case "Profile":
@@ -202,7 +213,7 @@ const SettingsComponent: React.FC<Props> = ({ adminId, adminRole }) => {
                   className={`w-10 h-10 rounded-xl grid place-items-center shrink-0 ${
                     isLogout
                       ? "bg-[var(--color-danger-bg)] text-[var(--color-danger)]"
-                      : "bg-[var(--color-surface-alt)] text-[var(--color-primary)]"
+                      : "bg-[var(--color-surface-alt)] text-[var(--color-text)]"
                   }`}
                 >
                   {item.icon}
@@ -212,7 +223,7 @@ const SettingsComponent: React.FC<Props> = ({ adminId, adminRole }) => {
                     className={`block text-sm font-semibold ${
                       isLogout
                         ? "text-[var(--color-danger)]"
-                        : "text-[var(--color-primary)]"
+                        : "text-[var(--color-text)]"
                     }`}
                   >
                     {item.label}
@@ -242,11 +253,11 @@ const SettingsComponent: React.FC<Props> = ({ adminId, adminRole }) => {
               >
                 <FiArrowLeft size={18} />
               </button>
-              <span className="hidden sm:grid w-10 h-10 rounded-xl bg-[var(--color-surface-alt)] text-[var(--color-primary)] place-items-center">
+              <span className="hidden sm:grid w-10 h-10 rounded-xl bg-[var(--color-surface-alt)] text-[var(--color-text)] place-items-center">
                 {selectedItem?.icon}
               </span>
               <div className="min-w-0">
-                <h2 className="text-xl font-semibold tracking-tight text-[var(--color-primary)] truncate">
+                <h2 className="text-xl font-semibold tracking-tight text-[var(--color-text)] truncate">
                   {selectedItem?.label}
                 </h2>
                 <p className="text-xs text-[var(--color-muted)]">
@@ -281,7 +292,7 @@ const SettingsComponent: React.FC<Props> = ({ adminId, adminRole }) => {
                 <FiLogOut className="w-7 h-7 text-[var(--color-danger)]" />
               </div>
               <div className="space-y-2">
-                <h3 className="text-2xl font-semibold tracking-tight text-[var(--color-primary)]">
+                <h3 className="text-2xl font-semibold tracking-tight text-[var(--color-text)]">
                   Sign out?
                 </h3>
                 <p className="text-sm text-[var(--color-muted)]">

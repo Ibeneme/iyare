@@ -16,7 +16,10 @@ const ICONS: Record<SubjectIcon, React.ReactNode> = {
 /** One card per subject group, each with its subjects and a Start learning link. */
 const SubjectsGridSection: React.FC = () => (
   <section aria-labelledby="subjects-grid-title" className="pb-8">
-    <h2 id="subjects-grid-title" className="sr-only">Subject groups</h2>
+    <div className="lp-container mb-6">
+      <h2 id="subjects-grid-title" className="lp-h3" style={{ fontSize: "1.8rem" }}>Subject groups</h2>
+      <p className="mt-1 text-sm lp-muted">How our subjects fit together.</p>
+    </div>
     <div className="lp-container grid md:grid-cols-2 lg:grid-cols-3 gap-6">
       {SUBJECT_CATEGORIES.map((s, i) => (
         <motion.article

@@ -163,7 +163,7 @@ export default function PaymentApprovalsPage() {
                 className={`px-3.5 py-1.5 rounded-full text-sm font-semibold transition-colors ${
                   filter === f.value
                     ? "bg-[var(--lp-green-deep)] dark:bg-emerald-600 text-white"
-                    : "text-[var(--color-muted)] hover:text-[var(--color-primary)]"
+                    : "text-[var(--color-muted)] hover:text-[var(--color-text)]"
                 }`}
               >
                 {f.label}
@@ -204,7 +204,7 @@ export default function PaymentApprovalsPage() {
                   <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--color-card-border)]">
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="text-base font-bold text-[var(--color-primary)]">
+                        <p className="text-base font-bold text-[var(--color-text)]">
                           {personName(parent) || "Unknown parent"}
                         </p>
                         <StatusPill status={p.status} />
@@ -234,7 +234,7 @@ export default function PaymentApprovalsPage() {
                       <span className="text-[11px] uppercase tracking-wider text-[var(--color-muted)] block">
                         Declared amount
                       </span>
-                      <p className="text-xl font-bold text-[var(--color-primary)]">
+                      <p className="text-xl font-bold text-[var(--color-text)]">
                         {p.amount != null
                           ? money(p.amount, p.currency)
                           : "Amount not stated"}
@@ -379,7 +379,7 @@ export default function PaymentApprovalsPage() {
           aria-labelledby="review-title"
         >
           <div
-            className="w-full max-w-md rounded-3xl border border-[var(--color-card-border)] bg-[var(--color-card)] text-[var(--color-primary)] p-6 space-y-4 shadow-xl"
+            className="w-full max-w-md rounded-3xl border border-[var(--color-card-border)] bg-[var(--color-card)] text-[var(--color-text)] p-6 space-y-4 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
@@ -388,7 +388,7 @@ export default function PaymentApprovalsPage() {
                   className={`w-9 h-9 rounded-xl grid place-items-center shrink-0 mt-0.5 ${
                     dialog.kind === "reject"
                       ? "bg-[var(--color-danger-bg)] text-[var(--color-danger)]"
-                      : "bg-[var(--row-bg)] text-[var(--color-primary)]"
+                      : "bg-[var(--row-bg)] text-[var(--color-text)]"
                   }`}
                 >
                   {dialog.kind === "reject" ? (

@@ -106,7 +106,7 @@ const EnrolledCourses: React.FC = () => {
               className="bg-[var(--color-card)] rounded-xl shadow-sm border border-[var(--color-card-border)] p-5 hover:shadow-md transition-shadow"
             >
               <div className="flex justify-between items-start mb-3">
-                <h4 className="font-semibold text-[var(--color-primary)] truncate flex-1">
+                <h4 className="font-semibold text-[var(--color-text)] truncate flex-1">
                   {cls.title}
                 </h4>
                 <span
@@ -160,14 +160,14 @@ const EnrolledCourses: React.FC = () => {
           {user.name.charAt(0).toUpperCase()}
         </div>
         <div>
-          <h2 className="text-xl font-bold text-[var(--color-primary)]">{user.name}</h2>
+          <h2 className="text-xl font-bold text-[var(--color-text)]">{user.name}</h2>
           <p className="text-sm text-[var(--color-muted)] capitalize">{role}</p>
         </div>
       </div>
 
       {/* Courses */}
       <div className="mb-6">
-        <h3 className="text-lg font-semibold text-[var(--color-primary)] mb-3 flex items-center gap-2">
+        <h3 className="text-lg font-semibold text-[var(--color-text)] mb-3 flex items-center gap-2">
           <BookOpen className="w-5 h-5 text-[var(--color-success)]" />
           Enrolled Courses
         </h3>
@@ -189,7 +189,7 @@ const EnrolledCourses: React.FC = () => {
 
       {/* Classes */}
       <div>
-        <h3 className="text-lg font-semibold text-[var(--color-primary)] mb-4 flex items-center gap-2">
+        <h3 className="text-lg font-semibold text-[var(--color-text)] mb-4 flex items-center gap-2">
           <Calendar className="w-5 h-5 text-[var(--color-success)]" />
           Upcoming Classes
         </h3>
@@ -223,7 +223,7 @@ const EnrolledCourses: React.FC = () => {
       <div className="min-h-screen bg-[var(--color-surface)] flex items-center justify-center p-6">
         <div className="bg-[var(--color-card)] rounded-2xl p-8 max-w-md w-full text-center">
           <AlertCircle className="w-16 h-16 text-[var(--color-danger)] mx-auto mb-4" />
-          <h3 className="text-xl font-bold text-[var(--color-primary)] mb-2">
+          <h3 className="text-xl font-bold text-[var(--color-text)] mb-2">
             Oops! Something went wrong
           </h3>
           <p className="text-[var(--color-muted)] mb-4">{error}</p>
@@ -242,7 +242,7 @@ const EnrolledCourses: React.FC = () => {
     <div className="min-h-screen bg-[var(--color-surface)] px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-3xl sm:text-4xl font-bold text-[var(--color-primary)]">
+          <h1 className="text-3xl sm:text-4xl font-bold text-[var(--color-text)]">
             My Dashboard
           </h1>
           <p className="mt-2 text-lg text-[var(--color-muted)]">
@@ -260,7 +260,7 @@ const EnrolledCourses: React.FC = () => {
           {/* Parent */}
           {data.parent && (
             <div className="space-y-6">
-              <h2 className="text-2xl font-bold text-[var(--color-primary)] flex items-center gap-3">
+              <h2 className="text-2xl font-bold text-[var(--color-text)] flex items-center gap-3">
                 <User className="w-7 h-7 text-[var(--color-success)]" />
                 My Children
               </h2>

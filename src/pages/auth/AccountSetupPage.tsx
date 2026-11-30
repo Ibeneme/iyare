@@ -414,7 +414,7 @@ const UserSetup: React.FC = () => {
                           disabled={isSubmitting}
                           className={`flex items-center gap-2 px-4 py-2 rounded-full font-medium text-sm transition-all ${
                             activeChildIndex === index
-                              ? "bg-[var(--color-primary)] text-[var(--color-brand-fg)]"
+                              ? "bg-[var(--color-text)] text-[var(--color-brand-fg)]"
                               : "bg-surface text-muted hover:text-primary"
                           } ${
                             isSubmitting ? "opacity-50 cursor-not-allowed" : ""
@@ -576,8 +576,8 @@ const UserSetup: React.FC = () => {
                                       className={`w-6 h-6 rounded-md border-2 flex items-center justify-center transition-all duration-200
                                         ${
                                           isSelected
-                                            ? "bg-[var(--color-primary)] border-[var(--color-primary)]"
-                                            : "bg-card border-[var(--color-card-border)] group-hover:border-[var(--color-primary)]"
+                                            ? "bg-[var(--color-text)] border-[var(--color-text)]"
+                                            : "bg-card border-[var(--color-card-border)] group-hover:border-[var(--color-text)]"
                                         }`}
                                     >
                                       <motion.svg
@@ -636,7 +636,7 @@ const UserSetup: React.FC = () => {
                                   initial={{ scale: 0.8, opacity: 0 }}
                                   animate={{ scale: 1, opacity: 1 }}
                                   exit={{ scale: 0.8, opacity: 0 }}
-                                  className="inline-flex items-center gap-1 px-3 py-1.5 bg-[var(--color-primary)] text-[var(--color-brand-fg)] rounded-full text-sm font-medium"
+                                  className="inline-flex items-center gap-1 px-3 py-1.5 bg-[var(--color-text)] text-[var(--color-brand-fg)] rounded-full text-sm font-medium"
                                 >
                                   {sub.name} ({sub.code})
                                   <button
@@ -808,8 +808,8 @@ const UserSetup: React.FC = () => {
                             className={`w-6 h-6 rounded-md border-2 flex items-center justify-center transition-all duration-200
                               ${
                                 isSelected
-                                  ? "bg-[var(--color-primary)] border-[var(--color-primary)]"
-                                  : "bg-card border-[var(--color-card-border)] group-hover:border-[var(--color-primary)]"
+                                  ? "bg-[var(--color-text)] border-[var(--color-text)]"
+                                  : "bg-card border-[var(--color-card-border)] group-hover:border-[var(--color-text)]"
                               }`}
                           >
                             <motion.svg
@@ -866,7 +866,7 @@ const UserSetup: React.FC = () => {
                         initial={{ scale: 0.8, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
                         exit={{ scale: 0.8, opacity: 0 }}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 bg-[var(--color-primary)] text-[var(--color-brand-fg)] rounded-full text-sm font-medium"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 bg-[var(--color-text)] text-[var(--color-brand-fg)] rounded-full text-sm font-medium"
                       >
                         {sub.name} ({sub.code})
                         <button

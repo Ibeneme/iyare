@@ -167,7 +167,7 @@ const UserDetailsPage: React.FC = () => {
           <h2 className="text-2xl font-semibold text-[var(--color-danger)] mb-2">
             Error
           </h2>
-          <p className="text-[var(--color-primary)] mb-6 font-medium">
+          <p className="text-[var(--color-text)] mb-6 font-medium">
             {error || "The requested user could not be loaded."}
           </p>
           <button
@@ -189,14 +189,14 @@ const UserDetailsPage: React.FC = () => {
   const initials = getInitials(user);
 
   return (
-    <div className="min-h-screen bg-[var(--color-surface)] text-[var(--color-primary)] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[var(--color-surface)] text-[var(--color-text)] flex flex-col lg:flex-row">
       {/* Center - Main Detail */}
       <main className="flex-1 flex flex-col min-w-0">
         {/* Top bar */}
         <div className="h-14 border-b border-[var(--color-card-border)] bg-[var(--color-card)] flex items-center justify-between px-6 shrink-0">
           <button
             onClick={() => navigate(-1)}
-            className="flex items-center gap-2 text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-primary)] transition-colors"
+            className="flex items-center gap-2 text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-text)] transition-colors"
           >
             <ArrowLeft size={16} />
             Back
@@ -205,7 +205,7 @@ const UserDetailsPage: React.FC = () => {
             <button
               type="button"
               aria-label="More options"
-              className="p-2 text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-surface-alt)] rounded-lg transition-colors"
+              className="p-2 text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-alt)] rounded-lg transition-colors"
             >
               <MoreHorizontal size={18} />
             </button>
@@ -220,14 +220,14 @@ const UserDetailsPage: React.FC = () => {
                 {initials}
               </div>
               <div className="flex-1 min-w-0">
-                <h1 className="text-2xl font-semibold text-[var(--color-primary)]">
+                <h1 className="text-2xl font-semibold text-[var(--color-text)]">
                   {fullName}
                 </h1>
                 <p className="text-[var(--color-muted)] text-sm mt-1 truncate">
                   {user.email}
                 </p>
                 <div className="flex items-center gap-2 mt-3 flex-wrap">
-                  <span className="px-3 py-1 bg-yellow-400/20 text-[var(--color-primary)] border border-yellow-400/40 text-xs font-medium rounded-full">
+                  <span className="px-3 py-1 bg-yellow-400/20 text-[var(--color-text)] border border-yellow-400/40 text-xs font-medium rounded-full">
                     {user.userType}
                   </span>
                   {user.userType === "student" && (
@@ -276,7 +276,7 @@ const UserDetailsPage: React.FC = () => {
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs text-[var(--color-muted)]">Role</p>
-                    <p className="font-semibold text-[var(--color-primary)]">
+                    <p className="font-semibold text-[var(--color-text)]">
                       {user.superadmin ? "Super Admin" : user.role}
                     </p>
                   </div>
@@ -288,7 +288,7 @@ const UserDetailsPage: React.FC = () => {
             {(user.userType === "teacher" || user.userType === "student") &&
               subjects.length > 0 && (
                 <div className="mb-6">
-                  <h3 className="text-sm font-semibold text-[var(--color-primary)] mb-3 flex items-center gap-2">
+                  <h3 className="text-sm font-semibold text-[var(--color-text)] mb-3 flex items-center gap-2">
                     <BookOpen size={16} className="text-yellow-500" />
                     {user.userType === "teacher"
                       ? "Teaching Subjects"
@@ -305,7 +305,7 @@ const UserDetailsPage: React.FC = () => {
                           <p className="text-xs text-[var(--color-muted)]">
                             {subject.code}
                           </p>
-                          <p className="font-medium text-[var(--color-primary)]">
+                          <p className="font-medium text-[var(--color-text)]">
                             {subject.name}
                           </p>
                         </div>
@@ -321,7 +321,7 @@ const UserDetailsPage: React.FC = () => {
               user.children &&
               user.children.length > 0 && (
                 <div>
-                  <h3 className="text-sm font-semibold text-[var(--color-primary)] mb-3 flex items-center gap-2">
+                  <h3 className="text-sm font-semibold text-[var(--color-text)] mb-3 flex items-center gap-2">
                     <Users size={16} className="text-yellow-500" />
                     Children
                   </h3>
@@ -336,7 +336,7 @@ const UserDetailsPage: React.FC = () => {
                       >
                         <div className="flex justify-between items-start">
                           <div>
-                            <p className="font-medium text-[var(--color-primary)]">
+                            <p className="font-medium text-[var(--color-text)]">
                               {child.name?.trim() ||
                                 `${child.firstName || ""} ${child.lastName || ""}`.trim() ||
                                 "—"}
@@ -368,14 +368,14 @@ const UserDetailsPage: React.FC = () => {
       <aside className="w-full lg:w-[320px] border-t lg:border-t-0 lg:border-l border-[var(--color-card-border)] bg-[var(--color-card)] p-5 space-y-5 shrink-0 overflow-y-auto">
         {/* Status / Registry */}
         <div className="bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-2xl p-5">
-          <h3 className="text-sm font-semibold text-[var(--color-primary)] mb-4 flex items-center gap-2">
+          <h3 className="text-sm font-semibold text-[var(--color-text)] mb-4 flex items-center gap-2">
             <Calendar size={16} className="text-[var(--color-muted)]" />
             Registry
           </h3>
           <div className="space-y-4">
             <div>
               <p className="text-xs text-[var(--color-muted)]">Joined</p>
-              <p className="font-medium text-sm text-[var(--color-primary)] mt-0.5">
+              <p className="font-medium text-sm text-[var(--color-text)] mt-0.5">
                 {user.createdAt
                   ? format(new Date(user.createdAt), "MMMM d, yyyy")
                   : "—"}
@@ -383,7 +383,7 @@ const UserDetailsPage: React.FC = () => {
             </div>
             <div>
               <p className="text-xs text-[var(--color-muted)]">Last Activity</p>
-              <p className="font-medium text-sm text-[var(--color-primary)] mt-0.5">
+              <p className="font-medium text-sm text-[var(--color-text)] mt-0.5">
                 {user.updatedAt
                   ? format(new Date(user.updatedAt), "MMM d, yyyy • h:mm a")
                   : "—"}
@@ -414,13 +414,13 @@ const UserDetailsPage: React.FC = () => {
         {/* Account status */}
         <div className="bg-[var(--color-card)] border border-[var(--color-card-border)] rounded-2xl p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-semibold text-[var(--color-primary)] flex items-center gap-2">
+            <h3 className="text-sm font-semibold text-[var(--color-text)] flex items-center gap-2">
               <CheckSquare size={16} className="text-[var(--color-muted)]" />
               Account
             </h3>
           </div>
           <div className="flex items-center justify-between p-3 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-xl">
-            <span className="text-sm text-[var(--color-primary)]">
+            <span className="text-sm text-[var(--color-text)]">
               Account Status
             </span>
             <span
@@ -450,7 +450,7 @@ const InfoItem = ({
 }) => (
   <div>
     <p className="text-xs text-[var(--color-muted)] mb-1">{label}</p>
-    <div className="flex items-center gap-2 text-sm font-medium text-[var(--color-primary)]">
+    <div className="flex items-center gap-2 text-sm font-medium text-[var(--color-text)]">
       {icon}
       <span className="truncate">{value || "—"}</span>
     </div>

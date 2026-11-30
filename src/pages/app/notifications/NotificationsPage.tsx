@@ -177,7 +177,7 @@ export default function NotificationsManager() {
               <span className="text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-[var(--row-bg)] text-[var(--color-muted)] font-medium inline-block">
                 {typeLabel}
               </span>
-              <h2 className="text-base sm:text-lg font-semibold text-[var(--color-primary)] leading-snug">
+              <h2 className="text-base sm:text-lg font-semibold text-[var(--color-text)] leading-snug">
                 {notification.title}
               </h2>
             </div>
@@ -186,7 +186,7 @@ export default function NotificationsManager() {
 
           <div>
             <span className="form-label block mb-1 text-xs">Message</span>
-            <div className="p-3 rounded-xl bg-[var(--row-bg)] border border-[var(--color-card-border)] text-xs sm:text-sm text-[var(--color-primary)] leading-relaxed whitespace-pre-wrap break-words">
+            <div className="p-3 rounded-xl bg-[var(--row-bg)] border border-[var(--color-card-border)] text-xs sm:text-sm text-[var(--color-text)] leading-relaxed whitespace-pre-wrap break-words">
               {notification.description ||
                 "No description provided for this notification."}
             </div>
@@ -199,7 +199,7 @@ export default function NotificationsManager() {
                 <span className="text-[11px] text-[var(--color-muted)] block">
                   Category
                 </span>
-                <span className="font-medium text-xs sm:text-sm text-[var(--color-primary)] capitalize truncate block">
+                <span className="font-medium text-xs sm:text-sm text-[var(--color-text)] capitalize truncate block">
                   {typeLabel}
                 </span>
               </div>
@@ -211,7 +211,7 @@ export default function NotificationsManager() {
                 <span className="text-[11px] text-[var(--color-muted)] block">
                   Received
                 </span>
-                <span className="font-medium text-xs sm:text-sm text-[var(--color-primary)] truncate block">
+                <span className="font-medium text-xs sm:text-sm text-[var(--color-text)] truncate block">
                   {new Date(notification.createdAt).toLocaleString("en-NG", {
                     dateStyle: "medium",
                     timeStyle: "short",
@@ -257,7 +257,7 @@ export default function NotificationsManager() {
           <span className="inline-flex items-center gap-1">
             <Info size={12} /> Notification record
           </span>
-          <span className="inline-flex items-center gap-1 text-[var(--color-primary)] font-medium">
+          <span className="inline-flex items-center gap-1 text-[var(--color-text)] font-medium">
             <Check size={13} /> Delivered
           </span>
         </div>
@@ -351,7 +351,7 @@ export default function NotificationsManager() {
       >
         {loading && notifications.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-10 gap-2.5 text-[var(--color-muted)]">
-            <Loader2 className="w-6 h-6 animate-spin text-[var(--color-primary)]" />
+            <Loader2 className="w-6 h-6 animate-spin text-[var(--color-text)]" />
             <p className="text-xs font-medium">Loading notifications…</p>
           </div>
         ) : (
@@ -391,7 +391,7 @@ export default function NotificationsManager() {
                           </span>
                           <div className="flex items-center gap-1.5 shrink-0">
                             {!notification.isRead && (
-                              <span className="text-[9px] font-semibold px-1.5 py-0.2 rounded-full bg-[var(--color-primary)] text-[var(--color-brand-fg)]">
+                              <span className="text-[9px] font-semibold px-1.5 py-0.2 rounded-full bg-[var(--color-text)] text-[var(--color-brand-fg)]">
                                 New
                               </span>
                             )}
@@ -409,8 +409,8 @@ export default function NotificationsManager() {
                         <h4
                           className={`text-xs sm:text-sm truncate leading-snug ${
                             !notification.isRead || isSelected
-                              ? "font-semibold text-[var(--color-primary)]"
-                              : "font-medium text-[var(--color-primary)]"
+                              ? "font-semibold text-[var(--color-text)]"
+                              : "font-medium text-[var(--color-text)]"
                           }`}
                         >
                           {notification.title}
@@ -424,7 +424,7 @@ export default function NotificationsManager() {
 
                       <ChevronRight
                         size={14}
-                        className="text-[var(--color-muted)] group-hover:text-[var(--color-primary)] shrink-0"
+                        className="text-[var(--color-muted)] group-hover:text-[var(--color-text)] shrink-0"
                       />
                     </button>
                   );
@@ -468,14 +468,14 @@ export default function NotificationsManager() {
               className="relative bg-[var(--color-card)] border border-[var(--color-card-border)] rounded-t-3xl sm:rounded-3xl shadow-[var(--shadow-elevated)] w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden"
             >
               <div className="px-4 py-3 border-b border-[var(--color-card-border)] flex items-center justify-between gap-3 shrink-0">
-                <h3 className="text-sm sm:text-base font-semibold text-[var(--color-primary)] truncate">
+                <h3 className="text-sm sm:text-base font-semibold text-[var(--color-text)] truncate">
                   Notification details
                 </h3>
                 <button
                   type="button"
                   onClick={handleCloseMobileDetail}
                   aria-label="Close notification details"
-                  className="p-1.5 rounded-xl text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
+                  className="p-1.5 rounded-xl text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
                 >
                   <X size={16} />
                 </button>

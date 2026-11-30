@@ -398,7 +398,7 @@ const UserSetupUpdates: React.FC = () => {
                   onClick={() => setActiveChildIndex(i)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all shrink-0 ${
                     activeChildIndex === i
-                      ? "bg-[var(--color-primary)] text-[var(--color-brand-fg)]"
+                      ? "bg-[var(--color-text)] text-[var(--color-brand-fg)]"
                       : "bg-surface text-muted hover:text-primary"
                   }`}
                 >

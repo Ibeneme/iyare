@@ -1154,10 +1154,10 @@ export default function ScheduleClassPage() {
           <div className="flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-[var(--color-muted)]">
             <Info
               size={16}
-              className="text-[var(--color-primary)] shrink-0 mt-0.5 sm:mt-0"
+              className="text-[var(--color-text)] shrink-0 mt-0.5 sm:mt-0"
             />
             <span>
-              <strong className="font-medium text-[var(--color-primary)]">
+              <strong className="font-medium text-[var(--color-text)]">
                 About this page ({roleInfo.roleLabel}):
               </strong>{" "}
               {roleInfo.description}
@@ -1167,7 +1167,7 @@ export default function ScheduleClassPage() {
             type="button"
             onClick={() => setShowPageInfo(false)}
             aria-label="Close page information"
-            className="p-1 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-card)] transition-colors shrink-0"
+            className="p-1 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-card)] transition-colors shrink-0"
           >
             <X size={14} />
           </button>
@@ -1190,7 +1190,7 @@ export default function ScheduleClassPage() {
       {loadingInitial ? (
         <Panel title={isEditing ? "Edit scheduled class" : "Schedule a class"}>
           <div className="flex flex-col items-center justify-center py-14 gap-3 text-[var(--color-muted)]">
-            <Loader2 className="w-7 h-7 animate-spin text-[var(--color-primary)]" />
+            <Loader2 className="w-7 h-7 animate-spin text-[var(--color-text)]" />
             <p className="text-xs font-medium">Loading schedule details…</p>
           </div>
         </Panel>
@@ -1238,11 +1238,11 @@ export default function ScheduleClassPage() {
                 <div className="rounded-2xl border border-[var(--color-card-border)] bg-[var(--row-bg)] p-4 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="p-1.5 rounded-xl bg-[var(--color-card)] border border-[var(--color-card-border)] text-[var(--color-primary)]">
+                      <span className="p-1.5 rounded-xl bg-[var(--color-card)] border border-[var(--color-card-border)] text-[var(--color-text)]">
                         <GraduationCap size={15} />
                       </span>
                       <div>
-                        <p className="text-xs font-semibold text-[var(--color-primary)]">
+                        <p className="text-xs font-semibold text-[var(--color-text)]">
                           Assign teacher(s) ({form.selectedTeacherIds.length}{" "}
                           selected)
                         </p>
@@ -1312,7 +1312,7 @@ export default function ScheduleClassPage() {
                             key={teacher._id}
                             className={`flex items-center justify-between gap-3 p-2.5 rounded-xl border cursor-pointer transition-colors ${
                               checked
-                                ? "border-[var(--color-primary)] bg-[var(--color-card)]"
+                                ? "border-[var(--color-text)] bg-[var(--color-card)]"
                                 : "border-[var(--color-card-border)] bg-[var(--color-card)]/70 hover:bg-[var(--color-card)]"
                             }`}
                           >
@@ -1323,11 +1323,11 @@ export default function ScheduleClassPage() {
                                 onChange={() =>
                                   toggleTeacherSelection(teacher._id)
                                 }
-                                className="rounded border-[var(--color-card-border)] accent-[var(--color-primary)]"
+                                className="rounded border-[var(--color-card-border)] accent-[var(--color-text)]"
                               />
                               <Avatar name={fullName} size={28} />
                               <div className="min-w-0 flex-1">
-                                <p className="text-xs font-semibold text-[var(--color-primary)] truncate">
+                                <p className="text-xs font-semibold text-[var(--color-text)] truncate">
                                   {fullName}
                                 </p>
                                 {teacher.email && (
@@ -1339,7 +1339,7 @@ export default function ScheduleClassPage() {
                               </div>
                             </div>
                             {checked && idx === 0 && (
-                              <span className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--row-bg)] text-[var(--color-primary)] font-medium shrink-0">
+                              <span className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--row-bg)] text-[var(--color-text)] font-medium shrink-0">
                                 Lead
                               </span>
                             )}
@@ -1359,15 +1359,15 @@ export default function ScheduleClassPage() {
                       onClick={() => handleScopeChange("general")}
                       className={`p-3.5 rounded-2xl border text-left transition-all flex items-start gap-3 ${
                         form.scope === "general"
-                          ? "border-[var(--color-primary)] bg-[var(--row-bg)] ring-1 ring-[var(--color-primary)]"
+                          ? "border-[var(--color-text)] bg-[var(--row-bg)] ring-1 ring-[var(--color-text)]"
                           : "border-[var(--color-card-border)] bg-[var(--color-card)] hover:bg-[var(--row-bg)]/60"
                       }`}
                     >
-                      <span className="p-2 rounded-xl bg-[var(--color-card)] border border-[var(--color-card-border)] text-[var(--color-primary)] shrink-0">
+                      <span className="p-2 rounded-xl bg-[var(--color-card)] border border-[var(--color-card-border)] text-[var(--color-text)] shrink-0">
                         <Users size={16} />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[var(--color-primary)]">
+                        <p className="text-sm font-semibold text-[var(--color-text)]">
                           General class
                         </p>
                         <p className="text-xs text-[var(--color-muted)] mt-0.5">
@@ -1383,15 +1383,15 @@ export default function ScheduleClassPage() {
                       onClick={() => handleScopeChange("specific")}
                       className={`p-3.5 rounded-2xl border text-left transition-all flex items-start gap-3 ${
                         form.scope === "specific"
-                          ? "border-[var(--color-primary)] bg-[var(--row-bg)] ring-1 ring-[var(--color-primary)]"
+                          ? "border-[var(--color-text)] bg-[var(--row-bg)] ring-1 ring-[var(--color-text)]"
                           : "border-[var(--color-card-border)] bg-[var(--color-card)] hover:bg-[var(--row-bg)]/60"
                       }`}
                     >
-                      <span className="p-2 rounded-xl bg-[var(--color-card)] border border-[var(--color-card-border)] text-[var(--color-primary)] shrink-0">
+                      <span className="p-2 rounded-xl bg-[var(--color-card)] border border-[var(--color-card-border)] text-[var(--color-text)] shrink-0">
                         <UserCheck size={16} />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[var(--color-primary)]">
+                        <p className="text-sm font-semibold text-[var(--color-text)]">
                           Specific student(s)
                         </p>
                         <p className="text-xs text-[var(--color-muted)] mt-0.5">
@@ -1408,7 +1408,7 @@ export default function ScheduleClassPage() {
                   <div className="rounded-2xl border border-[var(--color-card-border)] bg-[var(--row-bg)] p-4 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <p className="text-xs font-semibold text-[var(--color-primary)]">
+                        <p className="text-xs font-semibold text-[var(--color-text)]">
                           Select students in {subjectName || "subject"} (
                           {form.selectedStudentIds.length} selected)
                         </p>
@@ -1476,7 +1476,7 @@ export default function ScheduleClassPage() {
                               key={st._id}
                               className={`flex items-start justify-between gap-3 p-2.5 rounded-xl border cursor-pointer transition-colors ${
                                 checked
-                                  ? "border-[var(--color-primary)] bg-[var(--color-card)]"
+                                  ? "border-[var(--color-text)] bg-[var(--color-card)]"
                                   : "border-[var(--color-card-border)] bg-[var(--color-card)]/70 hover:bg-[var(--color-card)]"
                               }`}
                             >
@@ -1487,11 +1487,11 @@ export default function ScheduleClassPage() {
                                   onChange={() =>
                                     toggleStudentSelection(st._id)
                                   }
-                                  className="mt-1 rounded border-[var(--color-card-border)] accent-[var(--color-primary)]"
+                                  className="mt-1 rounded border-[var(--color-card-border)] accent-[var(--color-text)]"
                                 />
                                 <Avatar name={fullName} size={28} />
                                 <div className="min-w-0 flex-1">
-                                  <p className="text-xs font-semibold text-[var(--color-primary)] truncate">
+                                  <p className="text-xs font-semibold text-[var(--color-text)] truncate">
                                     {fullName}
                                   </p>
                                   {st.email && (
@@ -1651,7 +1651,7 @@ export default function ScheduleClassPage() {
             <Panel title="Schedule summary">
               <div className="space-y-4 text-sm">
                 <div className="flex items-start gap-3">
-                  <span className="p-2 rounded-xl bg-[var(--row-bg)] text-[var(--color-primary)] shrink-0 mt-0.5">
+                  <span className="p-2 rounded-xl bg-[var(--row-bg)] text-[var(--color-text)] shrink-0 mt-0.5">
                     {isRecurringPreview ? (
                       <Repeat size={15} />
                     ) : (
@@ -1659,7 +1659,7 @@ export default function ScheduleClassPage() {
                     )}
                   </span>
                   <div className="min-w-0 flex-1 space-y-1">
-                    <p className="font-semibold text-[var(--color-primary)] break-words">
+                    <p className="font-semibold text-[var(--color-text)] break-words">
                       {form.title.trim() || "Untitled class"}
                     </p>
                     <p className="text-xs text-[var(--color-muted)] leading-relaxed break-words">
@@ -1674,7 +1674,7 @@ export default function ScheduleClassPage() {
                       <span className="text-xs text-[var(--color-muted)]">
                         Subject
                       </span>
-                      <span className="text-xs font-medium text-[var(--color-primary)]">
+                      <span className="text-xs font-medium text-[var(--color-text)]">
                         {subjectName}
                       </span>
                     </div>
@@ -1684,7 +1684,7 @@ export default function ScheduleClassPage() {
                       <span className="text-xs text-[var(--color-muted)]">
                         Grade
                       </span>
-                      <span className="text-xs font-medium text-[var(--color-primary)]">
+                      <span className="text-xs font-medium text-[var(--color-text)]">
                         {gradeTitle}
                       </span>
                     </div>
@@ -1693,7 +1693,7 @@ export default function ScheduleClassPage() {
                     <span className="text-xs text-[var(--color-muted)]">
                       Class type
                     </span>
-                    <span className="text-xs font-medium text-[var(--color-primary)] capitalize">
+                    <span className="text-xs font-medium text-[var(--color-text)] capitalize">
                       {form.scope === "specific"
                         ? "Specific student(s)"
                         : "General (all subject)"}
@@ -1703,7 +1703,7 @@ export default function ScheduleClassPage() {
                     <span className="text-xs text-[var(--color-muted)]">
                       Teachers assigned
                     </span>
-                    <span className="text-xs font-medium text-[var(--color-primary)]">
+                    <span className="text-xs font-medium text-[var(--color-text)]">
                       {alertedTeachersCount}
                     </span>
                   </div>
@@ -1711,7 +1711,7 @@ export default function ScheduleClassPage() {
                     <span className="text-xs text-[var(--color-muted)]">
                       Students alerted
                     </span>
-                    <span className="text-xs font-medium text-[var(--color-primary)]">
+                    <span className="text-xs font-medium text-[var(--color-text)]">
                       {alertedStudentsCount}
                     </span>
                   </div>
@@ -1719,7 +1719,7 @@ export default function ScheduleClassPage() {
                     <span className="text-xs text-[var(--color-muted)]">
                       Parents alerted
                     </span>
-                    <span className="text-xs font-medium text-[var(--color-primary)]">
+                    <span className="text-xs font-medium text-[var(--color-text)]">
                       {alertedParentsCount}
                     </span>
                   </div>
@@ -1727,7 +1727,7 @@ export default function ScheduleClassPage() {
                     <span className="text-xs text-[var(--color-muted)]">
                       Rules
                     </span>
-                    <span className="text-xs font-medium text-[var(--color-primary)]">
+                    <span className="text-xs font-medium text-[var(--color-text)]">
                       {form.schedules.length}
                     </span>
                   </div>
@@ -1735,7 +1735,7 @@ export default function ScheduleClassPage() {
 
                 {selectedTeachersDetails.length > 0 && (
                   <div className="border-t border-[var(--color-card-border)] pt-3 space-y-2">
-                    <p className="text-xs font-semibold text-[var(--color-primary)]">
+                    <p className="text-xs font-semibold text-[var(--color-text)]">
                       Assigned teachers
                     </p>
                     <div className="space-y-1.5 max-h-40 overflow-y-auto">
@@ -1744,7 +1744,7 @@ export default function ScheduleClassPage() {
                           key={t._id}
                           className="p-2 rounded-xl bg-[var(--row-bg)] text-xs space-y-0.5"
                         >
-                          <p className="font-medium text-[var(--color-primary)]">
+                          <p className="font-medium text-[var(--color-text)]">
                             {t.firstName} {t.lastName}{" "}
                             {idx === 0 ? "(Lead)" : ""}
                           </p>
@@ -1762,7 +1762,7 @@ export default function ScheduleClassPage() {
                 {form.scope === "specific" &&
                   selectedStudentsDetails.length > 0 && (
                     <div className="border-t border-[var(--color-card-border)] pt-3 space-y-2">
-                      <p className="text-xs font-semibold text-[var(--color-primary)]">
+                      <p className="text-xs font-semibold text-[var(--color-text)]">
                         Selected student details
                       </p>
                       <div className="space-y-1.5 max-h-48 overflow-y-auto">
@@ -1771,7 +1771,7 @@ export default function ScheduleClassPage() {
                             key={st._id}
                             className="p-2 rounded-xl bg-[var(--row-bg)] text-xs space-y-0.5"
                           >
-                            <p className="font-medium text-[var(--color-primary)]">
+                            <p className="font-medium text-[var(--color-text)]">
                               {st.firstName} {st.lastName}
                             </p>
                             {st.email && (
@@ -1935,10 +1935,10 @@ const ScheduleEditor = ({
       {/* Rule Header */}
       <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--color-card-border)]">
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[var(--color-primary)] text-[var(--color-brand-fg)] text-xs font-semibold">
+          <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[var(--color-text)] text-[var(--color-brand-fg)] text-xs font-semibold">
             {index + 1}
           </span>
-          <span className="text-sm font-semibold text-[var(--color-primary)]">
+          <span className="text-sm font-semibold text-[var(--color-text)]">
             Rule {index + 1}
           </span>
         </div>
@@ -2025,7 +2025,7 @@ const ScheduleEditor = ({
                     key={entry.day}
                     className="rounded-2xl border border-[var(--color-card-border)] bg-[var(--color-card)] p-3.5 space-y-2.5"
                   >
-                    <p className="text-xs font-semibold text-[var(--color-primary)]">
+                    <p className="text-xs font-semibold text-[var(--color-text)]">
                       {DAY_NAMES[entry.day]}
                     </p>
                     <TimeSlotRows
@@ -2064,8 +2064,8 @@ const ScheduleEditor = ({
                   onClick={() => onToggleDayOfMonth(day)}
                   className={`h-8 rounded-xl text-xs font-medium transition-colors ${
                     active
-                      ? "bg-[var(--color-primary)] text-[var(--color-brand-fg)]"
-                      : "bg-[var(--row-bg)] text-[var(--color-muted)] hover:text-[var(--color-primary)]"
+                      ? "bg-[var(--color-text)] text-[var(--color-brand-fg)]"
+                      : "bg-[var(--row-bg)] text-[var(--color-muted)] hover:text-[var(--color-text)]"
                   }`}
                 >
                   {day}
@@ -2084,7 +2084,7 @@ const ScheduleEditor = ({
                     key={entry.day}
                     className="rounded-2xl border border-[var(--color-card-border)] bg-[var(--color-card)] p-3.5 space-y-2.5"
                   >
-                    <p className="text-xs font-semibold text-[var(--color-primary)]">
+                    <p className="text-xs font-semibold text-[var(--color-text)]">
                       Day {entry.day}
                     </p>
                     <TimeSlotRows

@@ -68,7 +68,7 @@ const ClassCardList: React.FC<ClassCardListProps> = ({
 
           {/* Info */}
           <div className="p-4 space-y-3">
-            <p className="text-base font-semibold text-[var(--color-primary)]">
+            <p className="text-base font-semibold text-[var(--color-text)]">
               Course:{" "}
               {typeof classData.course === "object"
                 ? classData.course.title || classData.course.name

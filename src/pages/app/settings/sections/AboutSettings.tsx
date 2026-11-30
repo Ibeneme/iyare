@@ -25,19 +25,19 @@ const SettingAbout: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--color-success-bg)] text-[var(--color-primary)] rounded-lg text-[10px] font-semibold  tracking-tight border border-[var(--color-card-border)]"
+          className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--color-success-bg)] text-[var(--color-text)] rounded-lg text-[10px] font-semibold  tracking-tight border border-[var(--color-card-border)]"
         >
           <Heart size={12} className="fill-current" /> The Yare Manifesto
         </motion.div>
 
-        <h1 className="text-5xl md:text-7xl font-semibold text-[var(--color-primary)] tracking-tight leading-[0.9]">
+        <h1 className="text-5xl md:text-7xl font-semibold text-[var(--color-text)] tracking-tight leading-[0.9]">
           Empowering <br />
           <span className="text-[var(--color-muted)]">
             Africa’s Future.
           </span>
         </h1>
 
-        <p className="text-lg md:text-2xl text-[var(--color-primary)] font-medium leading-relaxed max-w-2xl border-l-4 border-yellow-400 pl-6">
+        <p className="text-lg md:text-2xl text-[var(--color-text)] font-medium leading-relaxed max-w-2xl border-l-4 border-yellow-400 pl-6">
           Yare Learning Hub is a vibrant, community-driven education initiative
           dedicated to unlocking opportunities for individuals across Nigeria
           and beyond.
@@ -78,10 +78,10 @@ const SettingAbout: React.FC = () => {
             <div
               className={`absolute top-0 left-0 w-2 h-full bg-[var(--color-surface)] group-hover:bg-[var(--color-brand)] transition-colors`}
             />
-            <div className="mb-6 p-4 bg-[var(--color-success-bg)] text-[var(--color-primary)] inline-block rounded-2xl">
+            <div className="mb-6 p-4 bg-[var(--color-success-bg)] text-[var(--color-text)] inline-block rounded-2xl">
               {v.icon}
             </div>
-            <h3 className="text-2xl font-semibold text-[var(--color-primary)] tracking-tight mb-4 ">
+            <h3 className="text-2xl font-semibold text-[var(--color-text)] tracking-tight mb-4 ">
               {v.title}
             </h3>
             <p className="text-sm text-[var(--color-muted)] font-semibold leading-relaxed">
@@ -106,7 +106,7 @@ const SettingAbout: React.FC = () => {
           Our long-term vision is to be a sustainable force for positive change,
           leaving a legacy of thriving communities.
         </p>
-        <button className="px-10 py-4 bg-yellow-400 text-[var(--color-primary)] font-semibold text-[11px]  tracking-tight rounded-full hover:scale-105 transition-transform">
+        <button className="px-10 py-4 bg-yellow-400 text-[var(--color-text)] font-semibold text-[11px]  tracking-tight rounded-full hover:scale-105 transition-transform">
           Join Our Mission
         </button>
       </div>

@@ -37,6 +37,12 @@ import axios from "axios";
 import { BASE_URL } from "../../../lib/baseUrl";
 import { useNavigate } from "react-router-dom";
 import { getUserType } from "../../../utils/userType";
+import RankShowcaseCard from "../../../components/ranks/RankShowcaseCard";
+import FeatureHint from "../../../components/common/FeatureHint";
+import { KeyRound, Medal, Sparkles, Trophy } from "lucide-react";
+import { Link } from "react-router-dom";
+import { PATHS } from "../../../routes/paths";
+import { useMyAvatarState } from "../../../components/avatar/myAvatar";
 import {
   PageHeader,
   Panel,
@@ -250,6 +256,24 @@ export default function SubjectsManager() {
     (userType || "").trim().toLowerCase() === "admin" ||
     (userType || "").trim().toLowerCase().includes("admin");
   const roleInfo = getRolePageInfo(userType);
+  const { teenActive } = useMyAvatarState();
+  // The Ranks card on this page can be hidden; the choice is remembered on this device.
+  const [ranksHidden, setRanksHidden] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem("yare:ranks-card-hidden") === "1";
+    } catch {
+      return false;
+    }
+  });
+  const setRanksHiddenPersist = (hide: boolean) => {
+    setRanksHidden(hide);
+    try {
+      if (hide) localStorage.setItem("yare:ranks-card-hidden", "1");
+      else localStorage.removeItem("yare:ranks-card-hidden");
+    } catch {
+      /* private mode: just hide for this visit */
+    }
+  };
 
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [grades, setGrades] = useState<Grade[]>([]);
@@ -611,7 +635,7 @@ export default function SubjectsManager() {
             type="button"
             onClick={() => openAddEdit(subject)}
             aria-label={`Edit ${subject.name}`}
-            className="p-1.5 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors"
+            className="p-1.5 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--row-bg)] transition-colors"
           >
             <Pencil size={14} />
           </button>
@@ -665,10 +689,10 @@ export default function SubjectsManager() {
           <div className="flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-[var(--color-muted)]">
             <Info
               size={16}
-              className="text-[var(--color-primary)] shrink-0 mt-0.5 sm:mt-0"
+              className="text-[var(--color-text)] shrink-0 mt-0.5 sm:mt-0"
             />
             <span>
-              <strong className="font-medium text-[var(--color-primary)]">
+              <strong className="font-medium text-[var(--color-text)]">
                 About this page ({roleInfo.eyebrow}):
               </strong>{" "}
               {roleInfo.description}
@@ -678,12 +702,63 @@ export default function SubjectsManager() {
             type="button"
             onClick={() => setShowPageInfo(false)}
             aria-label="Close page information"
-            className="p-1 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-card)] transition-colors shrink-0"
+            className="p-1 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-card)] transition-colors shrink-0"
           >
             <X size={14} />
           </button>
         </div>
       )}
+
+      {/* Ranks & Badges (students, parents, teachers; admins have no rank) */}
+      {!isAdmin && (
+        <>
+          <FeatureHint id="ranks-and-badges" title="New: Ranks & Badges" icon={<Medal className="w-4 h-4" />}>
+            You now earn XP and badges from real activity: joining or teaching classes, streaks, check-ins and more. Hover a
+            locked badge to see how to unlock it.
+          </FeatureHint>
+          {ranksHidden ? (
+            <p className="text-sm text-[var(--color-muted)] flex flex-wrap items-center gap-x-3 gap-y-1">
+              <Trophy className="w-4 h-4" aria-hidden="true" />
+              <button type="button" onClick={() => setRanksHiddenPersist(false)} className="font-semibold text-[var(--color-text)] underline underline-offset-2">
+                Show Ranks
+              </button>
+              <span aria-hidden="true">·</span>
+              <Link to={PATHS.ranks} className="font-semibold text-[var(--color-text)] underline underline-offset-2">
+                Open Ranks & Badges
+              </Link>
+            </p>
+          ) : (
+            <RankShowcaseCard compact onClose={() => setRanksHiddenPersist(true)} />
+          )}
+        </>
+      )}
+      {/* Teen Mode is a page design style: on by default for students, opt-in for everyone else */}
+      <FeatureHint
+        id={teenActive ? "teen-mode-ui-on" : "teen-mode-ui-try"}
+        title={teenActive ? "Teen Mode is on ✨ (a playful page design)" : "Try Teen Mode: a playful new look"}
+        icon={<Sparkles className="w-4 h-4" />}
+        action={
+          <button type="button" onClick={() => navigate("/app/account")} className="text-sm font-semibold text-[var(--color-text)] underline underline-offset-2">
+            {teenActive ? "Switch Teen Mode off or on" : "Turn on Teen Mode"}
+          </button>
+        }
+      >
+        {teenActive
+          ? "Your dashboard and pages are using the lively Teen UI: bright gradients, bold cards, fun shapes and bouncy buttons. Prefer the classic clean look? Switch Teen Mode off any time in your Account settings."
+          : "Give your dashboard and pages a brighter, bolder design with gradients, sticker shapes and bouncy buttons. Turn Teen Mode on or off any time in your Account settings."}
+      </FeatureHint>
+      <FeatureHint
+        id="quick-pin-setup"
+        title="Faster sign-in with a Quick PIN"
+        icon={<KeyRound className="w-4 h-4" />}
+        action={
+          <button type="button" onClick={() => navigate("/app/account")} className="text-sm font-semibold text-[var(--color-text)] underline underline-offset-2">
+            Set up your PIN
+          </button>
+        }
+      >
+        Optional: set a 4-digit PIN and a @username, then sign in with your email, username or ID plus the PIN. Your password keeps working.
+      </FeatureHint>
 
       {error && subjects.length === 0 && !isInitialLoading && (
         <div className="p-4 bg-[var(--color-danger-bg)] border border-[var(--color-card-border)] rounded-2xl flex items-center justify-between gap-4">
@@ -775,7 +850,7 @@ export default function SubjectsManager() {
       >
         {isInitialLoading ? (
           <div className="flex flex-col items-center justify-center py-14 gap-3 text-[var(--color-muted)]">
-            <Loader2 className="w-7 h-7 animate-spin text-[var(--color-primary)]" />
+            <Loader2 className="w-7 h-7 animate-spin text-[var(--color-text)]" />
             <p className="text-xs font-medium">Loading subjects…</p>
           </div>
         ) : filteredSubjects.length === 0 ? (
@@ -797,7 +872,7 @@ export default function SubjectsManager() {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="font-medium text-sm text-[var(--color-primary)] break-words">
+                        <p className="font-medium text-sm text-[var(--color-text)] break-words">
                           {subject.name}
                         </p>
                         <p className="text-xs text-[var(--color-muted)] mt-0.5">
@@ -848,7 +923,7 @@ export default function SubjectsManager() {
                       <tr key={subject._id}>
                         <td className="py-3 pr-4">
                           <div className="leading-tight">
-                            <div className="font-medium text-[var(--color-primary)]">
+                            <div className="font-medium text-[var(--color-text)]">
                               {subject.name}
                             </div>
                             <div className="text-xs text-[var(--color-muted)] mt-0.5">
@@ -905,7 +980,7 @@ export default function SubjectsManager() {
             >
               <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-[var(--color-card-border)] flex items-center justify-between gap-4 shrink-0">
                 <div>
-                  <h2 className="text-base sm:text-lg font-semibold text-[var(--color-primary)]">
+                  <h2 className="text-base sm:text-lg font-semibold text-[var(--color-text)]">
                     {editingSubject ? "Edit subject" : "New subject"}
                   </h2>
                   <p className="text-xs text-[var(--color-muted)] mt-0.5">
@@ -916,7 +991,7 @@ export default function SubjectsManager() {
                   type="button"
                   onClick={closeAddEdit}
                   aria-label="Close modal"
-                  className="p-2 rounded-xl text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
+                  className="p-2 rounded-xl text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
                 >
                   <X size={18} />
                 </button>
@@ -1032,7 +1107,7 @@ export default function SubjectsManager() {
                           className={
                             form.teachers.length === 0
                               ? "text-[var(--color-muted)]"
-                              : "text-[var(--color-primary)]"
+                              : "text-[var(--color-text)]"
                           }
                         >
                           {form.teachers.length === 0
@@ -1060,8 +1135,8 @@ export default function SubjectsManager() {
                                 onClick={() => toggleTeacher(teacher._id)}
                                 className={`w-full flex items-center justify-between gap-2 p-2.5 text-left text-xs font-medium transition-colors ${
                                   isSelected
-                                    ? "bg-[var(--row-bg)] text-[var(--color-primary)]"
-                                    : "text-[var(--color-primary)] hover:bg-[var(--row-bg)]/60"
+                                    ? "bg-[var(--row-bg)] text-[var(--color-text)]"
+                                    : "text-[var(--color-text)] hover:bg-[var(--row-bg)]/60"
                                 }`}
                               >
                                 <span>{formatTeacherName(teacher)}</span>
@@ -1101,7 +1176,7 @@ export default function SubjectsManager() {
                         checked={form.isActive}
                         onChange={handleActiveToggle}
                       />
-                      <span className="font-medium text-[var(--color-primary)]">
+                      <span className="font-medium text-[var(--color-text)]">
                         Active in catalog
                       </span>
                     </label>
@@ -1161,7 +1236,7 @@ export default function SubjectsManager() {
                 <AlertCircle size={22} />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-[var(--color-primary)]">
+                <h3 className="text-lg font-semibold text-[var(--color-text)]">
                   Delete subject?
                 </h3>
                 <p className="text-sm text-[var(--color-muted)] mt-1">

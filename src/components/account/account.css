@@ -1,0 +1,76 @@
+/* Username, school ID and Quick PIN cards; PIN boxes; feature hints. */
+
+.identity-card {
+  border-radius: var(--radius-xl, 1.6rem);
+  padding: 1.25rem;
+  background: var(--color-card);
+  border: 1px solid var(--color-card-border);
+  box-shadow: var(--shadow-card);
+}
+@media (min-width: 640px) { .identity-card { padding: 1.5rem; } }
+.identity-card__icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.9rem;
+  background: var(--color-success-bg);
+  color: var(--color-text);
+  flex-shrink: 0;
+}
+.identity-card__title { font-weight: 650; color: var(--color-text); }
+.identity-card__sub { font-size: 0.8rem; color: var(--color-muted); max-width: 36rem; }
+.identity-card__field { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.75rem 1rem; border-radius: 1rem; background: var(--color-surface); border: 1px solid var(--color-card-border); }
+.identity-card__label { font-size: 0.7rem; font-weight: 600; color: var(--color-muted); }
+.identity-card__value { font-weight: 650; color: var(--color-text); word-break: break-all; }
+.identity-card__value--empty { font-weight: 500; color: var(--color-muted); font-style: italic; }
+.identity-card__copy { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 0.6rem; color: var(--color-muted); border: 1px solid var(--color-card-border); background: var(--color-card); }
+.identity-card__copy:hover { color: var(--color-text); }
+
+.pin-input { border: 0; padding: 0; margin: 0; min-width: 0; }
+.pin-input__box {
+  width: 3rem;
+  height: 3.4rem;
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  border-radius: 0.95rem;
+  border: 1.5px solid var(--color-card-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.pin-input__box:focus { border-color: var(--color-text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand) 45%, transparent); }
+.pin-input:disabled .pin-input__box { opacity: 0.6; }
+.pin-input__toggle {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-left: 0.15rem;
+  border-radius: 999px;
+  color: var(--color-muted);
+  border: 1px solid var(--color-card-border);
+  background: var(--color-card);
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.pin-input__toggle:hover { color: var(--color-text); background: var(--color-surface); }
+.pin-input__toggle:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand) 45%, transparent); }
+
+.feature-hint { overflow: hidden; }
+.feature-hint__inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 0.9rem 0.85rem 0.85rem;
+  border-radius: 1.1rem;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-brand) 16%, var(--color-card)), var(--color-card));
+  border: 1px solid color-mix(in srgb, var(--color-brand) 45%, var(--color-card-border));
+  box-shadow: var(--shadow-card);
+}
+.feature-hint__icon { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.75rem; background: var(--color-brand); color: var(--color-brand-fg); flex-shrink: 0; }
+.feature-hint__title { font-weight: 650; font-size: 0.9rem; color: var(--color-text); }
+.feature-hint__body { font-size: 0.82rem; color: var(--color-muted); margin-top: 0.1rem; }
+.feature-hint__close { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 0.6rem; color: var(--color-muted); flex-shrink: 0; }
+.feature-hint__close:hover { color: var(--color-text); background: var(--color-surface); }

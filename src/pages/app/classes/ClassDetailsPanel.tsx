@@ -84,15 +84,15 @@ const ClassDetailsComponent: React.FC<ClassDetailsProps> = ({
       <div className="card p-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
         <div>
           <p className="stat-label">Date &amp; time</p>
-          <p className="mt-1 text-sm font-medium text-[var(--color-primary)]">{formatDateTime(date, time)}</p>
+          <p className="mt-1 text-sm font-medium text-[var(--color-text)]">{formatDateTime(date, time)}</p>
         </div>
         <div>
           <p className="stat-label">Duration</p>
-          <p className="mt-1 text-sm font-medium text-[var(--color-primary)]">{duration} minutes</p>
+          <p className="mt-1 text-sm font-medium text-[var(--color-text)]">{duration} minutes</p>
         </div>
         <div>
           <p className="stat-label">Teacher</p>
-          <p className="mt-1 text-sm font-medium text-[var(--color-primary)]">
+          <p className="mt-1 text-sm font-medium text-[var(--color-text)]">
             {teacherId?.firstName} {teacherId?.lastName}
           </p>
         </div>

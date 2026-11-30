@@ -1,3 +1,4 @@
+import { trackFeature } from "../../../lib/analytics";
 import {
   useEffect,
   useState,
@@ -1269,7 +1270,7 @@ export default function SubjectDetails() {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-semibold text-[var(--color-primary)] inline-flex items-center gap-1.5">
+          <span className="text-[11px] font-semibold text-[var(--color-text)] inline-flex items-center gap-1.5">
             <Users size={12} />
             Students in class ({assignedStudents.length})
           </span>
@@ -1278,7 +1279,7 @@ export default function SubjectDetails() {
             <button
               type="button"
               onClick={onToggle}
-              className="text-[11px] font-medium text-[var(--color-muted)] hover:text-[var(--color-primary)] inline-flex items-center gap-0.5"
+              className="text-[11px] font-medium text-[var(--color-muted)] hover:text-[var(--color-text)] inline-flex items-center gap-0.5"
             >
               <span>{isExpanded ? "Show less" : "View all"}</span>
               {isExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
@@ -1294,11 +1295,11 @@ export default function SubjectDetails() {
                 key={st._id}
                 type="button"
                 onClick={() => setSelectedStudentDetail(st)}
-                className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[var(--color-card)] border border-[var(--color-card-border)] text-left hover:border-[var(--color-primary)] transition-colors min-w-0"
+                className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[var(--color-card)] border border-[var(--color-card-border)] text-left hover:border-[var(--color-text)] transition-colors min-w-0"
               >
                 <Avatar name={stName} size={24} />
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-[var(--color-primary)] truncate">
+                  <p className="text-xs font-semibold text-[var(--color-text)] truncate">
                     {stName}
                   </p>
                   <p className="text-[10px] text-[var(--color-muted)] truncate">
@@ -1315,7 +1316,7 @@ export default function SubjectDetails() {
           <button
             type="button"
             onClick={onToggle}
-            className="text-[11px] font-medium text-[var(--color-primary)] hover:underline"
+            className="text-[11px] font-medium text-[var(--color-text)] hover:underline"
           >
             +{remainingCount} more{" "}
             {remainingCount === 1 ? "student" : "students"} in{" "}
@@ -1411,12 +1412,12 @@ export default function SubjectDetails() {
               className="py-3.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-start justify-between gap-3"
             >
               <div className="flex items-start gap-3 min-w-0 flex-1">
-                <span className="p-2 rounded-xl bg-[var(--row-bg)] text-[var(--color-primary)] shrink-0 mt-0.5">
+                <span className="p-2 rounded-xl bg-[var(--row-bg)] text-[var(--color-text)] shrink-0 mt-0.5">
                   <Icon size={15} />
                 </span>
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <h4 className="font-semibold text-sm text-[var(--color-primary)] break-words">
+                    <h4 className="font-semibold text-sm text-[var(--color-text)] break-words">
                       {resTitle}
                     </h4>
                     <span className="text-xs text-[var(--color-muted)] shrink-0">
@@ -1437,7 +1438,7 @@ export default function SubjectDetails() {
                     type="button"
                     onClick={() => openEditResource(res)}
                     aria-label={`Edit ${resTitle}`}
-                    className="p-1.5 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors"
+                    className="p-1.5 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--row-bg)] transition-colors"
                   >
                     <Edit2 size={14} />
                   </button>
@@ -1484,7 +1485,7 @@ export default function SubjectDetails() {
               <div className="flex items-center gap-3 min-w-0 flex-1">
                 <Avatar name={fullName} size={32} />
                 <div className="min-w-0 flex-1">
-                  <p className="font-medium text-sm text-[var(--color-primary)] truncate">
+                  <p className="font-medium text-sm text-[var(--color-text)] truncate">
                     {fullName}
                   </p>
                   {teacher.email && (
@@ -1579,11 +1580,11 @@ export default function SubjectDetails() {
                     <Avatar name={fullName} size={34} />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <p className="font-semibold text-sm text-[var(--color-primary)] truncate">
+                        <p className="font-semibold text-sm text-[var(--color-text)] truncate">
                           {fullName}
                         </p>
                         {student.gradeTitle && (
-                          <span className="text-[11px] px-2 py-0.5 rounded-full bg-[var(--row-bg)] text-[var(--color-primary)] font-medium">
+                          <span className="text-[11px] px-2 py-0.5 rounded-full bg-[var(--row-bg)] text-[var(--color-text)] font-medium">
                             {student.gradeTitle}
                           </span>
                         )}
@@ -1708,10 +1709,10 @@ export default function SubjectDetails() {
           <div className="flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-[var(--color-muted)]">
             <Info
               size={16}
-              className="text-[var(--color-primary)] shrink-0 mt-0.5 sm:mt-0"
+              className="text-[var(--color-text)] shrink-0 mt-0.5 sm:mt-0"
             />
             <span>
-              <strong className="font-medium text-[var(--color-primary)]">
+              <strong className="font-medium text-[var(--color-text)]">
                 About this page ({roleInfo.roleLabel}):
               </strong>{" "}
               {roleInfo.description}
@@ -1721,7 +1722,7 @@ export default function SubjectDetails() {
             type="button"
             onClick={() => setShowPageInfo(false)}
             aria-label="Close page information"
-            className="p-1 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-card)] transition-colors shrink-0"
+            className="p-1 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-card)] transition-colors shrink-0"
           >
             <X size={14} />
           </button>
@@ -1759,7 +1760,7 @@ export default function SubjectDetails() {
       {anyLoading ? (
         <Panel title="Subject details">
           <div className="flex flex-col items-center justify-center py-14 gap-3 text-[var(--color-muted)]">
-            <Loader2 className="w-7 h-7 animate-spin text-[var(--color-primary)]" />
+            <Loader2 className="w-7 h-7 animate-spin text-[var(--color-text)]" />
             <p className="text-xs font-medium">Loading subject details…</p>
           </div>
         </Panel>
@@ -1825,19 +1826,19 @@ export default function SubjectDetails() {
                 <div className="divide-y divide-[var(--color-card-border)] text-sm">
                   <div className="py-2.5 first:pt-0 flex items-center justify-between gap-2">
                     <span className="text-[var(--color-muted)]">Grade</span>
-                    <span className="font-medium text-[var(--color-primary)]">
+                    <span className="font-medium text-[var(--color-text)]">
                       {gradeTitle}
                     </span>
                   </div>
                   <div className="py-2.5 flex items-center justify-between gap-2">
                     <span className="text-[var(--color-muted)]">Code</span>
-                    <span className="font-medium text-[var(--color-primary)]">
+                    <span className="font-medium text-[var(--color-text)]">
                       {subject?.code || "—"}
                     </span>
                   </div>
                   <div className="py-2.5 flex items-center justify-between gap-2">
                     <span className="text-[var(--color-muted)]">Sessions</span>
-                    <span className="font-medium text-[var(--color-primary)]">
+                    <span className="font-medium text-[var(--color-text)]">
                       {visibleClasses.length}
                     </span>
                   </div>
@@ -1847,7 +1848,7 @@ export default function SubjectDetails() {
                         <span className="text-[var(--color-muted)]">
                           Teachers
                         </span>
-                        <span className="font-medium text-[var(--color-primary)]">
+                        <span className="font-medium text-[var(--color-text)]">
                           {subject?.teachers?.length || 0}
                         </span>
                       </div>
@@ -1855,7 +1856,7 @@ export default function SubjectDetails() {
                         <span className="text-[var(--color-muted)]">
                           Students
                         </span>
-                        <span className="font-medium text-[var(--color-primary)]">
+                        <span className="font-medium text-[var(--color-text)]">
                           {enrolledStudents.length}
                         </span>
                       </div>
@@ -2012,8 +2013,8 @@ export default function SubjectDetails() {
                 onClick={() => setMobileTab(tab.key)}
                 className={`flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-xs transition-colors ${
                   isActiveTab
-                    ? "text-[var(--color-primary)] font-semibold"
-                    : "text-[var(--color-muted)] hover:text-[var(--color-primary)]"
+                    ? "text-[var(--color-text)] font-semibold"
+                    : "text-[var(--color-muted)] hover:text-[var(--color-text)]"
                 }`}
               >
                 <Icon size={17} />
@@ -2037,7 +2038,7 @@ export default function SubjectDetails() {
                   size={46}
                 />
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-base font-semibold text-[var(--color-primary)] truncate">
+                  <h3 className="text-base font-semibold text-[var(--color-text)] truncate">
                     {getPersonDisplayName(selectedStudentDetail)}
                   </h3>
                   <p className="text-xs text-[var(--color-muted)]">
@@ -2051,7 +2052,7 @@ export default function SubjectDetails() {
                   <span className="text-[var(--color-muted)] inline-flex items-center gap-1.5">
                     <Mail size={14} /> Email
                   </span>
-                  <span className="font-medium text-[var(--color-primary)] truncate">
+                  <span className="font-medium text-[var(--color-text)] truncate">
                     {selectedStudentDetail.email || "—"}
                   </span>
                 </div>
@@ -2059,7 +2060,7 @@ export default function SubjectDetails() {
                 {selectedStudentDetail.phone && (
                   <div className="py-2.5 flex items-center justify-between gap-3">
                     <span className="text-[var(--color-muted)]">Phone</span>
-                    <span className="font-medium text-[var(--color-primary)]">
+                    <span className="font-medium text-[var(--color-text)]">
                       {selectedStudentDetail.phone}
                     </span>
                   </div>
@@ -2069,7 +2070,7 @@ export default function SubjectDetails() {
                   <span className="text-[var(--color-muted)] inline-flex items-center gap-1.5">
                     <GraduationCap size={14} /> Grade
                   </span>
-                  <span className="font-medium text-[var(--color-primary)]">
+                  <span className="font-medium text-[var(--color-text)]">
                     {selectedStudentDetail.gradeTitle || gradeTitle || "—"}
                   </span>
                 </div>
@@ -2078,7 +2079,7 @@ export default function SubjectDetails() {
                   <span className="text-[var(--color-muted)]">
                     Subscription
                   </span>
-                  <span className="font-medium text-[var(--color-primary)]">
+                  <span className="font-medium text-[var(--color-text)]">
                     {selectedStudentDetail.isSubscribed === undefined
                       ? "—"
                       : selectedStudentDetail.isSubscribed
@@ -2091,7 +2092,7 @@ export default function SubjectDetails() {
                   <span className="text-[var(--color-muted)]">
                     Enrolled subjects
                   </span>
-                  <span className="font-medium text-[var(--color-primary)]">
+                  <span className="font-medium text-[var(--color-text)]">
                     {selectedStudentDetail.subjectsCount ??
                       selectedStudentDetail.subjects?.length ??
                       0}
@@ -2137,11 +2138,11 @@ export default function SubjectDetails() {
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-start gap-2.5 min-w-0">
-                          <span className="p-2 rounded-xl bg-[var(--color-card)] text-[var(--color-primary)] shrink-0 mt-0.5">
+                          <span className="p-2 rounded-xl bg-[var(--color-card)] text-[var(--color-text)] shrink-0 mt-0.5">
                             <Volume2 size={15} />
                           </span>
                           <div className="min-w-0">
-                            <p className="text-xs sm:text-sm font-semibold text-[var(--color-primary)] truncate">
+                            <p className="text-xs sm:text-sm font-semibold text-[var(--color-text)] truncate">
                               {fileLabel}
                             </p>
                             <p className="text-[11px] text-[var(--color-muted)] mt-0.5">
@@ -2179,6 +2180,7 @@ export default function SubjectDetails() {
                           <a
                             href={rec.url}
                             download={fileLabel}
+                            onClick={() => trackFeature("resource_download")}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn btn-secondary !min-h-0 !py-1.5 !px-2.5 text-xs inline-flex items-center gap-1"
@@ -2257,7 +2259,7 @@ export default function SubjectDetails() {
                 <Trash2 size={22} />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-[var(--color-primary)]">
+                <h3 className="text-lg font-semibold text-[var(--color-text)]">
                   Remove {pendingRemoveRecording.label}?
                 </h3>
                 <p className="text-sm text-[var(--color-muted)] mt-1">
@@ -2299,12 +2301,12 @@ export default function SubjectDetails() {
                 <UserMinus size={22} />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-[var(--color-primary)]">
+                <h3 className="text-lg font-semibold text-[var(--color-text)]">
                   Remove {pendingRemoveMember.name}?
                 </h3>
                 <p className="text-sm text-[var(--color-muted)] mt-1">
                   This removes this {pendingRemoveMember.role} from{" "}
-                  <span className="font-medium text-[var(--color-primary)]">
+                  <span className="font-medium text-[var(--color-text)]">
                     {subjectDisplayName}
                   </span>
                   .
@@ -2370,7 +2372,7 @@ export default function SubjectDetails() {
                         key={person._id}
                         className={`flex items-center gap-3 p-2.5 rounded-xl border cursor-pointer transition-colors ${
                           checked
-                            ? "border-[var(--color-primary)] bg-[var(--row-bg)]"
+                            ? "border-[var(--color-text)] bg-[var(--row-bg)]"
                             : "border-[var(--color-card-border)] hover:bg-[var(--row-bg)]/60"
                         }`}
                       >
@@ -2378,11 +2380,11 @@ export default function SubjectDetails() {
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleCandidateSelection(person._id)}
-                          className="rounded border-[var(--color-card-border)] accent-[var(--color-primary)]"
+                          className="rounded border-[var(--color-card-border)] accent-[var(--color-text)]"
                         />
                         <Avatar name={fullName} size={28} />
                         <div className="min-w-0 flex-1">
-                          <p className="text-xs font-semibold text-[var(--color-primary)] truncate">
+                          <p className="text-xs font-semibold text-[var(--color-text)] truncate">
                             {fullName}
                           </p>
                           <p className="text-[11px] text-[var(--color-muted)] truncate">
@@ -2436,7 +2438,7 @@ export default function SubjectDetails() {
                 <AlertCircle size={22} />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-[var(--color-primary)]">
+                <h3 className="text-lg font-semibold text-[var(--color-text)]">
                   Delete {subjectDisplayName}?
                 </h3>
                 <p className="text-sm text-[var(--color-muted)] mt-1">
@@ -2536,7 +2538,7 @@ export default function SubjectDetails() {
                 <AlertCircle size={22} />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-[var(--color-primary)]">
+                <h3 className="text-lg font-semibold text-[var(--color-text)]">
                   Remove session?
                 </h3>
                 <p className="text-sm text-[var(--color-muted)] mt-1">
@@ -2575,7 +2577,7 @@ export default function SubjectDetails() {
                 <Trash2 size={22} />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-[var(--color-primary)] capitalize">
+                <h3 className="text-lg font-semibold text-[var(--color-text)] capitalize">
                   Delete {activeTab}?
                 </h3>
                 <p className="text-sm text-[var(--color-muted)] mt-1">
@@ -2638,14 +2640,14 @@ const Modal = ({
       className="relative bg-[var(--color-card)] border border-[var(--color-card-border)] rounded-t-3xl sm:rounded-3xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden"
     >
       <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-[var(--color-card-border)] flex items-center justify-between gap-4 shrink-0">
-        <h2 className="text-base sm:text-lg font-semibold text-[var(--color-primary)]">
+        <h2 className="text-base sm:text-lg font-semibold text-[var(--color-text)]">
           {title}
         </h2>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="p-2 rounded-xl text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
+          className="p-2 rounded-xl text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--row-bg)] transition-colors shrink-0"
         >
           <X size={18} />
         </button>
@@ -2718,13 +2720,13 @@ const ClassCard = ({
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0 flex-1">
-          <span className="p-2 rounded-xl bg-[var(--row-bg)] text-[var(--color-primary)] shrink-0 mt-0.5">
+          <span className="p-2 rounded-xl bg-[var(--row-bg)] text-[var(--color-text)] shrink-0 mt-0.5">
             {isRecurring ? <Repeat size={15} /> : <Calendar size={15} />}
           </span>
 
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <h4 className="font-semibold text-sm text-[var(--color-primary)] break-words">
+              <h4 className="font-semibold text-sm text-[var(--color-text)] break-words">
                 {displayTitle}
               </h4>
               <StatusPill status={status} />
@@ -2742,7 +2744,7 @@ const ClassCard = ({
                     e.stopPropagation();
                     onToggleStudents();
                   }}
-                  className="inline-flex items-center gap-1 hover:text-[var(--color-primary)] transition-colors font-medium"
+                  className="inline-flex items-center gap-1 hover:text-[var(--color-text)] transition-colors font-medium"
                 >
                   <Users size={12} />
                   <span>
@@ -2787,7 +2789,7 @@ const ClassCard = ({
                 type="button"
                 onClick={onEdit}
                 aria-label={`Edit ${displayTitle}`}
-                className="p-1.5 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors"
+                className="p-1.5 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--row-bg)] transition-colors"
               >
                 <Edit2 size={14} />
               </button>

@@ -223,14 +223,14 @@ const ClassesGrid: React.FC = () => {
       <motion.h1
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-xl font-semibold text-[var(--color-primary)]"
+        className="text-xl font-semibold text-[var(--color-text)]"
       >
         Dear
         {user?.firstName && ` ${user.firstName}`}
         {user?.lastName && ` ${user.lastName}`}, Here's All Classes
       </motion.h1>
 
-      <span className="inline-block mt-1 px-3 py-1 text-xs font-semibold text-[var(--color-primary)] bg-yellow-300 rounded-full border border-emerald-900">
+      <span className="inline-block mt-1 px-3 py-1 text-xs font-semibold text-[var(--color-text)] bg-yellow-300 rounded-full border border-emerald-900">
         {userRole && userRole.charAt(0).toUpperCase() + userRole.slice(1)}
       </span>
 
@@ -326,7 +326,7 @@ const ClassesGrid: React.FC = () => {
               exit={{ opacity: 0, scale: 0.9 }}
               className="bg-[var(--color-card)] rounded-2xl p-6 max-w-md w-full mx-auto"
             >
-              <h2 className="text-lg font-semibold text-[var(--color-primary)] mb-3">
+              <h2 className="text-lg font-semibold text-[var(--color-text)] mb-3">
                 Add New Class
               </h2>
               <p className="text-sm text-[var(--color-muted)] bg-[var(--color-surface)] p-3 rounded-lg mb-5">
@@ -354,7 +354,7 @@ const ClassesGrid: React.FC = () => {
                       value={newClassFormData.title}
                       onChange={handleAddClassChange}
                       required
-                      className="w-full px-3 py-2 border border-[var(--color-card-border)] rounded-lg focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-[var(--color-primary)] outline-none transition"
+                      className="w-full px-3 py-2 border border-[var(--color-card-border)] rounded-lg focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-[var(--color-text)] outline-none transition"
                     />
                   </div>
 
@@ -368,7 +368,7 @@ const ClassesGrid: React.FC = () => {
                       value={newClassFormData.courseId}
                       onChange={handleAddClassChange}
                       required
-                      className="w-full px-3 py-2 border border-[var(--color-card-border)] rounded-lg focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-[var(--color-primary)] outline-none transition"
+                      className="w-full px-3 py-2 border border-[var(--color-card-border)] rounded-lg focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-[var(--color-text)] outline-none transition"
                     >
                       <option value="">-- Select Course --</option>
                       {availableCourses.map((course) => (
@@ -389,7 +389,7 @@ const ClassesGrid: React.FC = () => {
                       value={newClassFormData.teacherId}
                       onChange={handleAddClassChange}
                       required
-                      className="w-full px-3 py-2 border border-[var(--color-card-border)] rounded-lg focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-[var(--color-primary)] outline-none transition"
+                      className="w-full px-3 py-2 border border-[var(--color-card-border)] rounded-lg focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-[var(--color-text)] outline-none transition"
                     >
                       <option value="">-- Select Teacher --</option>
                       {availableTeachers.map((teacher) => (
@@ -413,7 +413,7 @@ const ClassesGrid: React.FC = () => {
                         value={newClassFormData.date}
                         onChange={handleAddClassChange}
                         required
-                        className="w-full px-3 py-2 border border-[var(--color-card-border)] rounded-lg focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-[var(--color-primary)] outline-none transition"
+                        className="w-full px-3 py-2 border border-[var(--color-card-border)] rounded-lg focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-[var(--color-text)] outline-none transition"
                       />
                     </div>
                     <div>
@@ -426,7 +426,7 @@ const ClassesGrid: React.FC = () => {
                         value={newClassFormData.time}
                         onChange={handleAddClassChange}
                         required
-                        className="w-full px-3 py-2 border border-[var(--color-card-border)] rounded-lg focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-[var(--color-primary)] outline-none transition"
+                        className="w-full px-3 py-2 border border-[var(--color-card-border)] rounded-lg focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-[var(--color-text)] outline-none transition"
                       />
                     </div>
                   </div>
@@ -441,7 +441,7 @@ const ClassesGrid: React.FC = () => {
                       value={newClassFormData.duration}
                       onChange={handleAddClassChange}
                       required
-                      className="w-full px-3 py-2 border border-[var(--color-card-border)] rounded-lg focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-[var(--color-primary)] outline-none transition"
+                      className="w-full px-3 py-2 border border-[var(--color-card-border)] rounded-lg focus:ring-2 focus:ring-[var(--color-card-border)] focus:border-[var(--color-text)] outline-none transition"
                     >
                       <option value="">-- Select Duration --</option>
                       {durationOptions.map((opt) => (

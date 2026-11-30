@@ -1,3 +1,4 @@
+import UsernameField, { usernameSubmittable, type UsernameStatus } from "../../../components/account/UsernameField";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -94,7 +95,7 @@ function SearchableParentSelect({
         onClick={() => setOpen((prev) => !prev)}
         className="form-input w-full flex items-center justify-between gap-3 text-left pr-4"
       >
-        <span className={selectedParent ? "text-[var(--color-primary)] font-medium truncate" : "text-[var(--color-muted)] truncate"}>
+        <span className={selectedParent ? "text-[var(--color-text)] font-medium truncate" : "text-[var(--color-muted)] truncate"}>
           {selectedParent
             ? `${selectedParent.displayName}${selectedParent.email ? ` (${selectedParent.email})` : ""}`
             : "No parent yet"}
@@ -115,7 +116,7 @@ function SearchableParentSelect({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search parent by name or email..."
-                className="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-[var(--color-surface)] text-[var(--color-primary)] placeholder:text-[var(--color-muted)] focus:outline-none"
+                className="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-[var(--color-surface)] text-[var(--color-text)] placeholder:text-[var(--color-muted)] focus:outline-none"
               />
             </div>
           </div>
@@ -126,8 +127,8 @@ function SearchableParentSelect({
               onClick={() => pick("")}
               className={`w-full px-4 py-2.5 text-left text-sm flex items-center justify-between transition-colors ${
                 value === ""
-                  ? "bg-[var(--color-surface-alt)] text-[var(--color-primary)] font-semibold"
-                  : "text-[var(--color-muted)] hover:bg-[var(--color-surface)] hover:text-[var(--color-primary)]"
+                  ? "bg-[var(--color-surface-alt)] text-[var(--color-text)] font-semibold"
+                  : "text-[var(--color-muted)] hover:bg-[var(--color-surface)] hover:text-[var(--color-text)]"
               }`}
             >
               <span>No parent yet</span>
@@ -146,15 +147,15 @@ function SearchableParentSelect({
                     onClick={() => pick(p._id)}
                     className={`w-full px-4 py-2.5 text-left text-sm flex items-center justify-between gap-3 transition-colors ${
                       active
-                        ? "bg-[var(--color-surface-alt)] text-[var(--color-primary)] font-semibold"
-                        : "text-[var(--color-primary)] hover:bg-[var(--color-surface)]"
+                        ? "bg-[var(--color-surface-alt)] text-[var(--color-text)] font-semibold"
+                        : "text-[var(--color-text)] hover:bg-[var(--color-surface)]"
                     }`}
                   >
                     <div className="min-w-0">
                       <p className="truncate">{p.displayName}</p>
                       {p.email && <p className="text-xs text-[var(--color-muted)] truncate">{p.email}</p>}
                     </div>
-                    {active && <Check className="w-4 h-4 text-[var(--color-primary)] shrink-0" />}
+                    {active && <Check className="w-4 h-4 text-[var(--color-text)] shrink-0" />}
                   </button>
                 );
               })
@@ -187,7 +188,8 @@ export default function UserFormPage() {
     [rawParents]
   );
   const [subjects, setSubjects] = useState<Array<{ _id: string; name: string }>>([]);
-  const [f, setF] = useState({ firstName: "", lastName: "", email: "", phoneNumber: "", password: "", parentId: "", gradeIds: [] as string[], subjectIds: [] as string[] });
+  const [f, setF] = useState({ firstName: "", lastName: "", email: "", phoneNumber: "", password: "", parentId: "", gradeIds: [] as string[], subjectIds: [] as string[], username: "" });
+  const [usernameStatus, setUsernameStatus] = useState<UsernameStatus>("empty");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -232,10 +234,10 @@ export default function UserFormPage() {
       if (editing) {
         await dispatch(updateUser({ id: id!, userType: kind, updateData: { firstName: f.firstName, lastName: f.lastName, phoneNumber: f.phoneNumber, ...(kind === "teacher" && { gradeIds: f.gradeIds, subjectIds: f.subjectIds }) } })).unwrap();
       } else if (kind === "admin") {
-        const r: any = await dispatch(addAdmin({ email: f.email, password: f.password, role: "admin", firstName: f.firstName, lastName: f.lastName })).unwrap();
+        const r: any = await dispatch(addAdmin({ email: f.email, password: f.password, role: "admin", firstName: f.firstName, lastName: f.lastName, ...(f.username && { username: f.username }) })).unwrap();
         if (r?.success === false) throw new Error(r.message);
       } else {
-        const r: any = await dispatch(createUser({ firstName: f.firstName, lastName: f.lastName, email: f.email, phoneNumber: f.phoneNumber, userType: kind, ...(kind === "student" && f.parentId && { parentId: f.parentId }), ...(kind === "teacher" && { gradeIds: f.gradeIds, subjectIds: f.subjectIds }) })).unwrap();
+        const r: any = await dispatch(createUser({ firstName: f.firstName, lastName: f.lastName, email: f.email, phoneNumber: f.phoneNumber, userType: kind, ...(f.username && { username: f.username }), ...(kind === "student" && f.parentId && { parentId: f.parentId }), ...(kind === "teacher" && { gradeIds: f.gradeIds, subjectIds: f.subjectIds }) })).unwrap();
         if (r?.success === false) throw new Error(r.message);
       }
       toast.success(editing ? "Saved" : `${LABEL[kind]} added`);
@@ -254,6 +256,8 @@ export default function UserFormPage() {
         <label><span className="form-label">First name</span><input required className="form-input" value={f.firstName} onChange={(e) => setF({ ...f, firstName: e.target.value })} /></label>
         <label><span className="form-label">Last name</span><input required className="form-input" value={f.lastName} onChange={(e) => setF({ ...f, lastName: e.target.value })} /></label>
         <label><span className="form-label">Email</span><input required disabled={editing} type="email" className="form-input" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></label>
+        {/* New accounts can get a username now; people change their own later in Settings. */}
+        {!editing && <UsernameField value={f.username} onChange={(v) => setF({ ...f, username: v })} onStatusChange={setUsernameStatus} />}
         {kind !== "admin" && <label><span className="form-label">Phone number</span><input required className="form-input" value={f.phoneNumber} onChange={(e) => setF({ ...f, phoneNumber: e.target.value })} /></label>}
         {kind === "admin" && !editing && <label><span className="form-label">Password</span><input required minLength={8} type="password" className="form-input" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /></label>}
         {kind === "student" && !editing && (
@@ -274,7 +278,7 @@ export default function UserFormPage() {
               <div className="grid gap-2 sm:grid-cols-3">{subjects.map((s) => <label key={s._id} className="flex items-center gap-3 rounded-2xl bg-[var(--row-bg)] px-4 py-2.5 cursor-pointer"><input type="checkbox" checked={f.subjectIds.includes(s._id)} onChange={() => toggle("subjectIds", s._id)} />{s.name}</label>)}</div></fieldset>}
           </>
         )}
-        <div className="md:col-span-2 flex justify-end gap-3"><button type="button" className="btn btn-secondary" onClick={() => nav(back)}>Cancel</button><button className="btn btn-primary" disabled={busy}>{busy ? "Saving…" : editing ? "Save changes" : `Add ${LABEL[kind]}`}</button></div>
+        <div className="md:col-span-2 flex justify-end gap-3"><button type="button" className="btn btn-secondary" onClick={() => nav(back)}>Cancel</button><button className="btn btn-primary" disabled={busy || (!editing && !usernameSubmittable(usernameStatus))}>{busy ? "Saving…" : editing ? "Save changes" : `Add ${LABEL[kind]}`}</button></div>
       </form>
     </FormShell>
   );

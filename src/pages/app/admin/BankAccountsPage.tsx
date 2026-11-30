@@ -255,10 +255,10 @@ export default function BankAccountsPage() {
       <div className="rounded-2xl border border-[var(--color-card-border)] bg-[var(--row-bg)]/70 px-4 py-3 text-xs sm:text-sm text-[var(--color-muted)] flex items-start gap-2.5">
         <Info
           size={16}
-          className="text-[var(--color-primary)] shrink-0 mt-0.5"
+          className="text-[var(--color-text)] shrink-0 mt-0.5"
         />
         <div className="space-y-0.5">
-          <p className="font-medium text-[var(--color-primary)]">
+          <p className="font-medium text-[var(--color-text)]">
             How bank transfer accounts work
           </p>
           <p>
@@ -523,7 +523,7 @@ export default function BankAccountsPage() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 8 }}
               transition={{ duration: 0.15 }}
-              className="relative w-full max-w-md rounded-2xl border border-[var(--color-card-border)] bg-[var(--color-card)] text-[var(--color-primary)] p-5 sm:p-6 shadow-[var(--shadow-elevated)] space-y-4"
+              className="relative w-full max-w-md rounded-2xl border border-[var(--color-card-border)] bg-[var(--color-card)] text-[var(--color-text)] p-5 sm:p-6 shadow-[var(--shadow-elevated)] space-y-4"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-2.5">
@@ -531,7 +531,7 @@ export default function BankAccountsPage() {
                     className={`w-9 h-9 rounded-xl grid place-items-center shrink-0 ${
                       modal.danger
                         ? "bg-[var(--color-danger-bg)] text-[var(--color-danger)]"
-                        : "bg-[var(--row-bg)] text-[var(--color-primary)]"
+                        : "bg-[var(--row-bg)] text-[var(--color-text)]"
                     }`}
                   >
                     {modal.danger ? (
@@ -549,13 +549,13 @@ export default function BankAccountsPage() {
                   onClick={closeModal}
                   disabled={modalSubmitting}
                   aria-label="Close modal"
-                  className="p-1.5 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors"
+                  className="p-1.5 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--row-bg)] transition-colors"
                 >
                   <X size={16} />
                 </button>
               </div>
 
-              <p className="text-xs sm:text-sm text-[var(--color-primary)] leading-relaxed break-words">
+              <p className="text-xs sm:text-sm text-[var(--color-text)] leading-relaxed break-words">
                 {modal.message}
               </p>
 
@@ -563,7 +563,7 @@ export default function BankAccountsPage() {
                 <div className="rounded-xl border border-[var(--color-card-border)] bg-[var(--row-bg)] px-3.5 py-2.5 text-xs text-[var(--color-muted)] flex items-start gap-2">
                   <Info
                     size={14}
-                    className="shrink-0 mt-0.5 text-[var(--color-primary)]"
+                    className="shrink-0 mt-0.5 text-[var(--color-text)]"
                   />
                   <span>{modal.infoNote}</span>
                 </div>

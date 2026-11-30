@@ -1,3 +1,4 @@
+import { getCookie } from "../../../utils/cookies";
 import { useEffect, useState } from "react";
 import {
   Loader2,
@@ -23,6 +24,8 @@ import { useNavigate } from "react-router-dom";
 import Avatar from "../../../components/ui/Avatar";
 import { getUserType } from "../../../utils/userType";
 import ChangePasswordPanel from "../account/ChangePasswordPanel";
+import RankShowcaseCard from "../../../components/ranks/RankShowcaseCard";
+import IdentitySettingsSection from "../../../components/account/IdentitySettingsSection";
 
 interface Subject {
   _id: string;
@@ -253,6 +256,8 @@ export default function UserProfile() {
                           name={`${student.firstName} ${student.lastName}`}
                           email={(student as any).email}
                           src={(student as any).avatarUrl}
+                          config={(student as any).avatarConfig}
+                          self={String(student._id) === String(getCookie("userId") || "")}
                           size={56}
                         />
                         <div className="min-w-0">
@@ -403,6 +408,8 @@ export default function UserProfile() {
         </>
       )}
 
+      <RankShowcaseCard />
+      <IdentitySettingsSection />
       <ChangePasswordPanel />
 
       {/* Cancel subscription dialog */}

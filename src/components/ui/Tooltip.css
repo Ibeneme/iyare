@@ -3,7 +3,7 @@
   position: fixed;
   transform: translate(-50%, -100%);
   translate: 0 -8px;
-  background: var(--color-primary);
+  background: var(--color-text);
   color: var(--color-card);
   font-size: 0.75rem;
   font-style: normal;

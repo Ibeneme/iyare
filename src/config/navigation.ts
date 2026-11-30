@@ -1,8 +1,8 @@
 import type { LucideIcon } from "lucide-react";
 import {
   BookOpen, CalendarDays, Bell, CreditCard, ClipboardList, GraduationCap, Users, UserCog,
-  UserRound, FileBarChart,Settings, Award, School, Baby, Star,
-  KanbanSquare, Receipt, Tag, Megaphone, ShieldCheck, Crown, Users2, Landmark, BadgeCheck, LifeBuoy,
+  UserRound, FileBarChart,Settings, Award, School, Baby, Star, Trophy,
+  KanbanSquare, Receipt, Tag, Megaphone, ShieldCheck, Crown, Users2, Landmark, BadgeCheck, Headset, Code2, BarChart3,
 } from "lucide-react";
 import { PATHS } from "../routes/paths";
 import type { Role } from "./roles";
@@ -14,6 +14,10 @@ export interface NavItem {
   roles: Role[];
   /** Only the Super Admin sees this entry. */
   superOnly?: boolean;
+  /** Small pill after the title, e.g. "BETA". */
+  badge?: string;
+  /** Tooltip for the badge (and the link) explaining it. */
+  badgeHint?: string;
   children?: NavItem[];
 }
 
@@ -28,6 +32,7 @@ export const NAV_ITEMS: NavItem[] = [
   { title: "Grades",        icon: GraduationCap, path: PATHS.grades,        roles: ["admin", "student", "parent"] },
   { title: "Fees",          icon: CreditCard,    path: PATHS.fees,          roles: ["student", "parent"] },
   { title: "Awards",        icon: Award,         path: PATHS.awards,        roles: ["admin", "student", "parent"] },
+  { title: "Ranks & Badges", icon: Trophy,        path: PATHS.ranks,         roles: ["student", "parent", "teacher"] },
   { title: "Notifications", icon: Bell,          path: PATHS.notifications, roles: ALL },
   { title: "My Profile",    icon: UserRound,     path: PATHS.profile,       roles: ["student", "parent"] },
   { title: "My Profile",    icon: UserRound,     path: PATHS.account,       roles: ["admin", "teacher"] },
@@ -54,6 +59,7 @@ export const NAV_ITEMS: NavItem[] = [
       { title: "Task tracker",  icon: KanbanSquare, path: PATHS.taskTracker,         roles: ["admin"] },
       { title: "Pricing",       icon: Tag,          path: PATHS.pricingAdmin,        roles: ["admin"] },
       { title: "Bank accounts", icon: Landmark,     path: PATHS.bankAccountsAdmin,   roles: ["admin"] },
+      { title: "Analytics",     icon: BarChart3,    path: PATHS.analyticsAdmin,      roles: ["admin"] },
       { title: "Access & trial",icon: ShieldCheck,  path: PATHS.accessAdmin,         roles: ["admin"] },
       { title: "Announcements", icon: Megaphone,    path: PATHS.announcementsAdmin,  roles: ["admin"] },
       { title: "Super Admin",   icon: Crown,        path: PATHS.superAdmin,          roles: ["admin"], superOnly: true },
@@ -63,7 +69,15 @@ export const NAV_ITEMS: NavItem[] = [
 
 /** Footer links (shown under the main list). */
 export const FOOTER_ITEMS: NavItem[] = [
- { title: "Help & support", icon: LifeBuoy, path: PATHS.help, roles: ["student", "parent"] },
+ { title: "Help & support", icon: Headset, path: PATHS.help, roles: ["student", "parent"] },
+  {
+    title: "Code Sandbox",
+    icon: Code2,
+    path: PATHS.sandbox,
+    roles: ALL,
+    badge: "BETA",
+    badgeHint: "Beta: our new coding tutorial & practice space. Still being improved, so some things may change.",
+  },
   { title: "Settings", icon: Settings, path: PATHS.settings, roles: ALL },
 ];
 

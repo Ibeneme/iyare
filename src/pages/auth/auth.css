@@ -10,12 +10,12 @@
 }
 .phone-input:focus-within {
   background: var(--color-card);
-  border-color: color-mix(in srgb, var(--color-primary) 25%, transparent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 6%, transparent);
+  border-color: color-mix(in srgb, var(--color-text) 25%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-text) 6%, transparent);
 }
 .phone-input .PhoneInputInput {
   flex: 1; min-width: 0; background: transparent; border: 0; outline: 0;
-  color: var(--color-primary); font: inherit; font-size: 0.875rem;
+  color: var(--color-text); font: inherit; font-size: 0.875rem;
 }
 .phone-input.disabled { opacity: .6; cursor: not-allowed; }
 
@@ -28,7 +28,7 @@
   --color-surface-alt: var(--lp-green-soft);
   --color-card: var(--lp-surface);
   --color-card-border: var(--lp-line);
-  --color-primary: var(--lp-ink);
+  --color-text: var(--lp-ink);
   --color-secondary: var(--lp-ink);
   --color-muted: var(--lp-muted);
   --color-subtle: color-mix(in srgb, var(--lp-muted) 70%, transparent);

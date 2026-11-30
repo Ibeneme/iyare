@@ -5,6 +5,7 @@ import { fetchPricing } from "../store/features/pricing/pricing.slice";
 import { fetchPaymentMethods } from "../store/features/platform/platformSettings.slice";
 import { fetchWardAccess } from "../store/features/access/access.slice";
 import useAuth from "../hooks/useAuth";
+import { trackFeature } from "../lib/analytics";
 import { plansFromPricing } from "../config/structuredData";
 import {
   continueFlow,
@@ -115,6 +116,7 @@ export function SupportBotProvider({ children }: { children: ReactNode }) {
     (text: string) => {
       const q = text.trim();
       if (!q || !ctx) return;
+      trackFeature("support_bot");
       setLastQuestion(q);
       setTriedSteps(0);
       setMessages((m) => [...m, { id: nextId(), from: "user", text: q }]);

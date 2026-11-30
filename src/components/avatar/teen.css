@@ -1,0 +1,107 @@
+/* ═══════════════════════════════════════════
+   Teen Mode: animated cartoon avatars + a little UI flair.
+   Only transform/opacity are animated (GPU-friendly). All motion stops under
+   prefers-reduced-motion.
+═══════════════════════════════════════════ */
+
+.teen-av { display: block; overflow: hidden; }
+.teen-av__float,
+.teen-av__body,
+.teen-av__eyes,
+.teen-av__twinkle,
+.teen-av__badge {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.teen-av__body { transform-origin: 50% 100%; }
+
+/* gentle float */
+.teen-av__float { animation: teen-float 3.8s ease-in-out infinite; will-change: transform; }
+@keyframes teen-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-2.6px) rotate(-1.6deg); }
+}
+
+/* blink every few seconds */
+.teen-av__eyes { animation: teen-blink 5.2s ease-in-out infinite; }
+@keyframes teen-blink {
+  0%, 89%, 100% { transform: scaleY(1); }
+  92% { transform: scaleY(0.1); }
+  95% { transform: scaleY(1); }
+}
+
+/* the expression shifts now and then */
+.teen-av__mouth--alt { opacity: 0; animation: teen-alt 9s ease-in-out infinite; }
+.teen-av__mouth--base { animation: teen-base 9s ease-in-out infinite; }
+@keyframes teen-alt { 0%, 70%, 86%, 100% { opacity: 0; } 73%, 83% { opacity: 1; } }
+@keyframes teen-base { 0%, 70%, 86%, 100% { opacity: 1; } 73%, 83% { opacity: 0; } }
+
+/* sparkle twinkle and badge pop */
+.teen-av__twinkle { animation: teen-twinkle 2.6s ease-in-out infinite; }
+@keyframes teen-twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(0.72) rotate(25deg); opacity: 0.85; }
+}
+.teen-av__badge { animation: teen-pop 4s ease-in-out infinite; }
+@keyframes teen-pop { 0%, 80%, 100% { transform: scale(1); } 86% { transform: scale(1.14); } 92% { transform: scale(0.96); } }
+
+/* thumbnails: calm until hovered */
+.teen-av--still .teen-av__float,
+.teen-av--still .teen-av__eyes,
+.teen-av--still .teen-av__mouth--base,
+.teen-av--still .teen-av__twinkle,
+.teen-av--still .teen-av__badge { animation: none; }
+.teen-av--still .teen-av__mouth--alt { animation: none; opacity: 0; }
+
+/* bouncy hover: squash & stretch, and the face lights up */
+.teen-av:hover .teen-av__body,
+.teen-hover:hover .teen-av__body,
+.teen-hover:focus-visible .teen-av__body { animation: teen-bounce 0.7s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes teen-bounce {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.08, 0.9); }
+  55% { transform: scale(0.95, 1.07) translateY(-3px); }
+  80% { transform: scale(1.02, 0.98); }
+  100% { transform: scale(1, 1); }
+}
+.teen-av:hover .teen-av__mouth--alt,
+.teen-hover:hover .teen-av__mouth--alt { opacity: 1; animation: none; }
+.teen-av:hover .teen-av__mouth--base,
+.teen-hover:hover .teen-av__mouth--base { opacity: 0; animation: none; }
+
+/* colourful spinning ring around the signed-in student's avatar */
+.teen-ring { position: relative; display: inline-grid; place-items: center; border-radius: 999px; isolation: isolate; }
+.teen-ring::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(#ffcc00, #ff7300, #e2187e, #6a2bf2, #00a3ff, #2fcb64, #ffcc00);
+  animation: teen-spin 6s linear infinite;
+  will-change: transform;
+}
+@keyframes teen-spin { to { transform: rotate(1turn); } }
+
+/* UI flair while Teen Mode is on */
+html.teen-mode .rank-pill { transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1); }
+html.teen-mode .rank-pill:hover { transform: rotate(-3deg) scale(1.05); }
+html.teen-mode .badge-tile:hover { transform: translateY(-3px) rotate(-2deg); }
+html.teen-mode .feature-hint__icon { border-radius: 999px; }
+
+/* the teen-mode toggle */
+.teen-switch { position: relative; width: 3.25rem; height: 1.9rem; border-radius: 999px; background: var(--color-card-border); transition: background 0.2s ease; flex-shrink: 0; }
+.teen-switch[aria-checked="true"] { background: linear-gradient(90deg, #ff7300, #e2187e, #6a2bf2); }
+.teen-switch__thumb { position: absolute; top: 0.2rem; left: 0.2rem; width: 1.5rem; height: 1.5rem; border-radius: 999px; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1); display: grid; place-items: center; font-size: 0.8rem; }
+.teen-switch[aria-checked="true"] .teen-switch__thumb { transform: translateX(1.35rem); }
+.teen-switch:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand) 55%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .teen-av *,
+  .teen-ring::before,
+  html.teen-mode .rank-pill,
+  .teen-switch,
+  .teen-switch__thumb { animation: none !important; transition: none !important; }
+  .teen-av .teen-av__mouth--alt { opacity: 0 !important; }
+  .teen-av .teen-av__mouth--base { opacity: 1 !important; }
+}

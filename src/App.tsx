@@ -37,6 +37,10 @@ import PaymentApprovalsPage from "./pages/app/admin/PaymentApprovalsPage";
 import PaymentStatusPage from "./pages/app/subscriptions/PaymentStatusPage";
 import PaymentsPage from "./pages/app/payments/PaymentsPage";
 import PlansPage from "./Landing/Pricing/PlansPage";
+import { lazy, Suspense } from "react";
+// The sandbox carries its own editor and runners, so it loads only when opened.
+const SandboxPage = lazy(() => import("./pages/sandbox/SandboxPage"));
+const sandboxFallback = <div className="min-h-screen grid place-items-center text-sm text-[var(--color-muted)]">Loading sandbox…</div>;
 import PricingAdminPage from "./pages/app/admin/PricingPage";
 import PricingPage from "./Landing/Pricing/PricingPage";
 import PrivacyPolicyPage from "./Landing/Legal/PrivacyPolicyPage";
@@ -59,6 +63,8 @@ import SettingsPage from "./pages/app/settings/SettingsPage";
 import SignInPage from "./pages/auth/SignInPage";
 import SubjectDetailsPage from "./pages/app/subjects/SubjectDetailsPage";
 import SubjectsListPage from "./pages/app/subjects/SubjectsListPage";
+import RanksPage from "./pages/app/ranks/RanksPage";
+import AnalyticsPage from "./pages/app/admin/AnalyticsPage";
 import SubjectsOverviewPage from "./Landing/Subjects/SubjectsOverviewPage";
 import SubscriptionHistoryPage from "./pages/app/subscriptions/SubscriptionHistoryPage";
 import SubscriptionsPage from "./pages/app/subscriptions/SubscriptionsPage";
@@ -164,6 +170,22 @@ function App() {
           }
         />
         <Route
+          path={PATHS.sandbox}
+          element={
+            <Suspense fallback={sandboxFallback}>
+              <SandboxPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path={PATHS.sandboxSnippet}
+          element={
+            <Suspense fallback={sandboxFallback}>
+              <SandboxPage />
+            </Suspense>
+          }
+        />
+        <Route
           path={PATHS.subjectsOverview}
           element={
             <Public>
@@ -233,6 +255,14 @@ function App() {
           <Route
             path="/app/subjects/:id/classes/new"
             element={<ScheduleClassPage />}
+          />
+          <Route
+            path={PATHS.ranks}
+            element={
+              <InApp>
+                <RanksPage />
+              </InApp>
+            }
           />
           <Route
             path={PATHS.account}
@@ -439,6 +469,14 @@ function App() {
           </Route>
 
           <Route element={<RoleRoute allow={["admin"]} />}>
+            <Route
+              path={PATHS.analyticsAdmin}
+              element={
+                <InApp>
+                  <AnalyticsPage />
+                </InApp>
+              }
+            />
             <Route
               path={PATHS.accessAdmin}
               element={

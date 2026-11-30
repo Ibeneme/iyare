@@ -362,7 +362,7 @@ export default function PricingPage() {
                         <button
                           type="button"
                           aria-label={`Edit ${p.name}`}
-                          className="p-2 hover:text-[var(--color-primary)]"
+                          className="p-2 hover:text-[var(--color-text)]"
                           onClick={() => openEditModal(p)}
                         >
                           <Pencil size={15} />
@@ -433,7 +433,7 @@ export default function PricingPage() {
                 </p>
                 <h2
                   id="edit-pricing-modal-title"
-                  className="text-lg font-semibold text-[var(--color-primary)] mt-0.5"
+                  className="text-lg font-semibold text-[var(--color-text)] mt-0.5"
                 >
                   Edit {editingPlan.name}
                 </h2>
@@ -442,7 +442,7 @@ export default function PricingPage() {
                 type="button"
                 onClick={closeEditModal}
                 aria-label="Close modal"
-                className="w-9 h-9 rounded-full flex items-center justify-center text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--row-bg)] transition-colors"
+                className="w-9 h-9 rounded-full flex items-center justify-center text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--row-bg)] transition-colors"
               >
                 <X size={18} />
               </button>

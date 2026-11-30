@@ -790,7 +790,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                       </span>
                     </div>
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-2xl font-semibold text-[var(--color-primary)]">
+                      <span className="text-2xl font-semibold text-[var(--color-text)]">
                         {m.current}
                       </span>
                       <span className="text-xs text-[var(--color-muted)]">
@@ -806,8 +806,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
             <div className="card p-5 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <TrendingUp className="w-4 h-4 text-[var(--color-primary)]" />
-                  <h2 className="text-sm font-semibold text-[var(--color-primary)] capitalize">
+                  <TrendingUp className="w-4 h-4 text-[var(--color-text)]" />
+                  <h2 className="text-sm font-semibold text-[var(--color-text)] capitalize">
                     {userType} Growth Comparison Across Time Windows
                   </h2>
                 </div>
@@ -921,7 +921,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                   filter === f
                     ? "bg-[var(--color-brand)] text-[var(--color-brand-fg)]"
-                    : "bg-[var(--color-card)] text-[var(--color-muted)] hover:text-[var(--color-primary)]"
+                    : "bg-[var(--color-card)] text-[var(--color-muted)] hover:text-[var(--color-text)]"
                 }`}
               >
                 {formatFilterText(f)}
@@ -957,7 +957,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                         >
                           <td className="whitespace-nowrap">
                             <div className="flex items-center gap-3">
-                              <span className="w-9 h-9 rounded-full bg-[var(--color-surface-alt)] grid place-items-center text-sm font-semibold text-[var(--color-primary)]">
+                              <span className="w-9 h-9 rounded-full bg-[var(--color-surface-alt)] grid place-items-center text-sm font-semibold text-[var(--color-text)]">
                                 {getUserDisplayName(user)[0] || "?"}
                               </span>
                               <span className="font-medium">
@@ -987,7 +987,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                                   e.stopPropagation();
                                   handleExportSingleCsv(user);
                                 }}
-                                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[var(--color-primary)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-alt)] inline-flex items-center gap-1 transition-colors"
+                                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[var(--color-text)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-alt)] inline-flex items-center gap-1 transition-colors"
                               >
                                 <Download className="w-3.5 h-3.5" />
                                 CSV
@@ -1000,7 +1000,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                                   e.stopPropagation();
                                   handleExportSingleJson(user);
                                 }}
-                                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[var(--color-primary)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-alt)] inline-flex items-center gap-1 transition-colors"
+                                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[var(--color-text)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-alt)] inline-flex items-center gap-1 transition-colors"
                               >
                                 <FileJson className="w-3.5 h-3.5" />
                                 JSON
@@ -1063,7 +1063,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                             e.stopPropagation();
                             handleExportSingleCsv(user);
                           }}
-                          className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--color-surface)] text-[var(--color-primary)] inline-flex items-center gap-1"
+                          className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--color-surface)] text-[var(--color-text)] inline-flex items-center gap-1"
                         >
                           <Download className="w-3.5 h-3.5" />
                           CSV
@@ -1074,7 +1074,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                             e.stopPropagation();
                             handleExportSingleJson(user);
                           }}
-                          className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--color-surface)] text-[var(--color-primary)] inline-flex items-center gap-1"
+                          className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--color-surface)] text-[var(--color-text)] inline-flex items-center gap-1"
                         >
                           <FileJson className="w-3.5 h-3.5" />
                           JSON
@@ -1119,15 +1119,15 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                       onClick={closeModal}
                       className="absolute top-5 right-5 w-10 h-10 rounded-full bg-[var(--color-surface)] hover:bg-[var(--color-surface-alt)] flex items-center justify-center transition-colors"
                     >
-                      <X className="w-5 h-5 text-[var(--color-primary)]" />
+                      <X className="w-5 h-5 text-[var(--color-text)]" />
                     </button>
 
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-2xl bg-yellow-400 flex items-center justify-center text-[var(--color-primary)] shadow-[var(--shadow-elevated)]">
+                      <div className="w-12 h-12 rounded-2xl bg-yellow-400 flex items-center justify-center text-[var(--color-text)] shadow-[var(--shadow-elevated)]">
                         <FaUserPlus className="w-5 h-5" />
                       </div>
                       <div>
-                        <h2 className="text-2xl font-semibold text-[var(--color-primary)] tracking-tight">
+                        <h2 className="text-2xl font-semibold text-[var(--color-text)] tracking-tight">
                           Add New{" "}
                           {userType.charAt(0).toUpperCase() + userType.slice(1)}
                         </h2>
@@ -1155,7 +1155,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                             value={addAdminEmail}
                             onChange={(e) => setAddAdminEmail(e.target.value)}
                             placeholder="admin@school.edu"
-                            className="w-full px-5 py-3.5 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-2xl text-[var(--color-primary)] font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition"
+                            className="w-full px-5 py-3.5 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-2xl text-[var(--color-text)] font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition"
                           />
                           {formErrors.email && (
                             <p className="text-[var(--color-danger)] text-xs font-semibold mt-1.5">
@@ -1191,7 +1191,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                                 <div
                                   className={`w-5 h-5 rounded-full border flex items-center justify-center ${
                                     addAdminRole === role
-                                      ? "border-[var(--color-primary)] bg-[var(--color-brand)]"
+                                      ? "border-[var(--color-text)] bg-[var(--color-brand)]"
                                       : "border-[var(--color-card-border)]"
                                   }`}
                                 >
@@ -1202,8 +1202,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                                 <span
                                   className={`font-semibold text-sm ${
                                     addAdminRole === role
-                                      ? "text-[var(--color-primary)]"
-                                      : "text-[var(--color-primary)]"
+                                      ? "text-[var(--color-text)]"
+                                      : "text-[var(--color-text)]"
                                   }`}
                                 >
                                   {role === "superadmin"
@@ -1232,7 +1232,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                                 setAddAdminFirstName(e.target.value)
                               }
                               placeholder="John"
-                              className="w-full px-5 py-3.5 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-2xl text-[var(--color-primary)] font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition"
+                              className="w-full px-5 py-3.5 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-2xl text-[var(--color-text)] font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition"
                             />
                             {formErrors.firstName && (
                               <p className="text-[var(--color-danger)] text-xs font-semibold mt-1.5">
@@ -1251,7 +1251,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                                 setAddAdminLastName(e.target.value)
                               }
                               placeholder="Doe"
-                              className="w-full px-5 py-3.5 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-2xl text-[var(--color-primary)] font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition"
+                              className="w-full px-5 py-3.5 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-2xl text-[var(--color-text)] font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition"
                             />
                             {formErrors.lastName && (
                               <p className="text-[var(--color-danger)] text-xs font-semibold mt-1.5">
@@ -1273,7 +1273,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                                 setAddAdminPassword(e.target.value)
                               }
                               placeholder="••••••••"
-                              className="w-full px-5 py-3.5 pr-16 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-2xl text-[var(--color-primary)] font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition"
+                              className="w-full px-5 py-3.5 pr-16 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-2xl text-[var(--color-text)] font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition"
                             />
                             <button
                               type="button"
@@ -1282,7 +1282,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                               }
                               aria-pressed={showPassword}
                               onClick={() => setShowPassword((prev) => !prev)}
-                              className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--color-primary)] font-semibold text-xs tracking-tight hover:text-[var(--color-primary)]"
+                              className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--color-text)] font-semibold text-xs tracking-tight hover:text-[var(--color-text)]"
                             >
                               {showPassword ? "Hide" : "Show"}
                             </button>
@@ -1309,7 +1309,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                               value={userFirstName}
                               onChange={(e) => setUserFirstName(e.target.value)}
                               placeholder="Emma"
-                              className="w-full px-5 py-3.5 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-2xl text-[var(--color-primary)] font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition"
+                              className="w-full px-5 py-3.5 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-2xl text-[var(--color-text)] font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition"
                             />
                             {formErrorsUsers.firstName && (
                               <p className="text-[var(--color-danger)] text-xs font-semibold mt-1.5">
@@ -1326,7 +1326,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                               value={userLastName}
                               onChange={(e) => setUserLastName(e.target.value)}
                               placeholder="Wilson"
-                              className="w-full px-5 py-3.5 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-2xl text-[var(--color-primary)] font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition"
+                              className="w-full px-5 py-3.5 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-2xl text-[var(--color-text)] font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition"
                             />
                             {formErrorsUsers.lastName && (
                               <p className="text-[var(--color-danger)] text-xs font-semibold mt-1.5">
@@ -1345,7 +1345,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                             value={userEmail}
                             onChange={(e) => setUserEmail(e.target.value)}
                             placeholder="emma.wilson@school.com"
-                            className="w-full px-5 py-3.5 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-2xl text-[var(--color-primary)] font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition"
+                            className="w-full px-5 py-3.5 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-2xl text-[var(--color-text)] font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition"
                           />
                           {formErrorsUsers.email && (
                             <p className="text-[var(--color-danger)] text-xs font-semibold mt-1.5">
@@ -1363,7 +1363,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                             value={userPhoneNumber}
                             onChange={(e) => setUserPhoneNumber(e.target.value)}
                             placeholder="+234 801 234 5678"
-                            className="w-full px-5 py-3.5 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-2xl text-[var(--color-primary)] font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition"
+                            className="w-full px-5 py-3.5 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-2xl text-[var(--color-text)] font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition"
                           />
                           {formErrorsUsers.phoneNumber && (
                             <p className="text-[var(--color-danger)] text-xs font-semibold mt-1.5">
@@ -1380,7 +1380,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                             <Select
                               value={parentId}
                               onChange={(e) => setParentId(e.target.value)}
-                              className="w-full px-5 py-3.5 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-2xl text-[var(--color-primary)] font-medium focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition"
+                              className="w-full px-5 py-3.5 bg-[var(--color-surface)] border border-[var(--color-card-border)] rounded-2xl text-[var(--color-text)] font-medium focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition"
                             >
                               <option value="">Choose parent...</option>
                               {activeParents.map((p: any) => (
@@ -1401,7 +1401,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                                   <span className="w-6 h-6 rounded-lg bg-[var(--color-brand)] text-[var(--color-brand-fg)] flex items-center justify-center text-xs font-semibold">
                                     1
                                   </span>
-                                  <h3 className="text-sm font-semibold text-[var(--color-primary)]">
+                                  <h3 className="text-sm font-semibold text-[var(--color-text)]">
                                     Assign Grades{" "}
                                     <span className="text-xs font-normal text-[var(--color-muted)]">
                                       (Optional)
@@ -1415,7 +1415,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
 
                               {loadingGrades ? (
                                 <div className="flex justify-center py-8">
-                                  <Loader2 className="w-8 h-8 animate-spin text-[var(--color-primary)]" />
+                                  <Loader2 className="w-8 h-8 animate-spin text-[var(--color-text)]" />
                                 </div>
                               ) : (
                                 <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
@@ -1444,8 +1444,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                                         <div
                                           className={`p-3.5 rounded-2xl border text-center transition-all ${
                                             isSelected
-                                              ? "bg-[var(--color-brand)] border-[var(--color-primary)] text-[var(--color-brand-fg)] shadow-[var(--shadow-card)] scale-[1.02]"
-                                              : "bg-[var(--color-card)] border-[var(--color-card-border)] hover:border-[var(--color-card-border)] text-[var(--color-primary)]"
+                                              ? "bg-[var(--color-brand)] border-[var(--color-text)] text-[var(--color-brand-fg)] shadow-[var(--shadow-card)] scale-[1.02]"
+                                              : "bg-[var(--color-card)] border-[var(--color-card-border)] hover:border-[var(--color-card-border)] text-[var(--color-text)]"
                                           }`}
                                         >
                                           <p className="font-semibold text-lg leading-none">
@@ -1481,10 +1481,10 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                               <div className="pt-2 space-y-4">
                                 <div className="flex items-center justify-between">
                                   <div className="flex items-center gap-2">
-                                    <span className="w-6 h-6 rounded-lg bg-yellow-400 text-[var(--color-primary)] flex items-center justify-center text-xs font-semibold">
+                                    <span className="w-6 h-6 rounded-lg bg-yellow-400 text-[var(--color-text)] flex items-center justify-center text-xs font-semibold">
                                       2
                                     </span>
-                                    <h3 className="text-sm font-semibold text-[var(--color-primary)]">
+                                    <h3 className="text-sm font-semibold text-[var(--color-text)]">
                                       Assign Subjects{" "}
                                       <span className="text-xs font-normal text-[var(--color-muted)]">
                                         (Optional)
@@ -1509,7 +1509,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                                       key={gradeId}
                                       className="bg-[var(--color-surface)] rounded-2xl p-5 border border-[var(--color-card-border)]"
                                     >
-                                      <h4 className="font-semibold text-[var(--color-primary)] text-sm mb-3">
+                                      <h4 className="font-semibold text-[var(--color-text)] text-sm mb-3">
                                         {grade?.title}
                                       </h4>
                                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -1562,7 +1562,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                                                 className={`text-sm font-semibold truncate ${
                                                   isSelected
                                                     ? "text-yellow-400"
-                                                    : "text-[var(--color-primary)]"
+                                                    : "text-[var(--color-text)]"
                                                 }`}
                                               >
                                                 {subject.name || subject.title}
@@ -1586,7 +1586,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                       <button
                         type="button"
                         onClick={closeModal}
-                        className="flex-1 py-4 bg-[var(--color-surface-alt)] text-[var(--color-primary)] rounded-full font-semibold text-sm tracking-tight hover:bg-[var(--color-surface-alt)] transition"
+                        className="flex-1 py-4 bg-[var(--color-surface-alt)] text-[var(--color-text)] rounded-full font-semibold text-sm tracking-tight hover:bg-[var(--color-surface-alt)] transition"
                       >
                         Cancel
                       </button>
@@ -1645,7 +1645,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                         className="w-14 h-14"
                       />
                     </div>
-                    <h3 className="text-2xl font-semibold text-[var(--color-primary)] tracking-tight">
+                    <h3 className="text-2xl font-semibold text-[var(--color-text)] tracking-tight">
                       {confirmModal.type === "remove" ? "Delete" : "Suspend"}{" "}
                       {userType}?
                     </h3>
@@ -1653,7 +1653,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
 
                   {/* Body */}
                   <div className="p-8">
-                    <p className="text-center text-[var(--color-primary)] font-medium leading-relaxed">
+                    <p className="text-center text-[var(--color-text)] font-medium leading-relaxed">
                       You are about to{" "}
                       <span
                         className={`font-semibold ${
@@ -1675,7 +1675,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                     <div className="flex gap-3 mt-8">
                       <button
                         onClick={() => setConfirmModal(null)}
-                        className="flex-1 py-4 bg-[var(--color-surface-alt)] text-[var(--color-primary)] rounded-2xl font-semibold text-sm tracking-tight hover:bg-[var(--color-surface-alt)] transition"
+                        className="flex-1 py-4 bg-[var(--color-surface-alt)] text-[var(--color-text)] rounded-2xl font-semibold text-sm tracking-tight hover:bg-[var(--color-surface-alt)] transition"
                       >
                         Cancel
                       </button>

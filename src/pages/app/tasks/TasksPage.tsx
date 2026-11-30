@@ -101,7 +101,7 @@ export default function TasksPage() {
                 {board[c.key].map((t) => (
                   <article key={t._id} draggable onDragStart={() => setDragId(t._id)} className="card !p-3.5 cursor-grab active:cursor-grabbing">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-semibold text-sm text-[var(--color-primary)]">{t.title}</h3>
+                      <h3 className="font-semibold text-sm text-[var(--color-text)]">{t.title}</h3>
                       {!t.assignedByAdmin && (
                         <button aria-label="Delete task" className="text-[var(--color-muted)] hover:text-red-600" onClick={() => remove(t)}><Trash2 size={14} /></button>
                       )}

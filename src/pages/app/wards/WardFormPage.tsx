@@ -1,3 +1,4 @@
+import UsernameField, { usernameSubmittable, type UsernameStatus } from "../../../components/account/UsernameField";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
@@ -12,7 +13,8 @@ export default function WardFormPage() {
   const dispatch = useAppDispatch();
   const nav = useNavigate();
   const catalogue = useAppSelector((s) => s.wards.catalogue);
-  const [f, setF] = useState({ firstName: "", lastName: "", email: "", password: "", gradeId: "", subjects: [] as string[] });
+  const [f, setF] = useState({ firstName: "", lastName: "", email: "", password: "", gradeId: "", subjects: [] as string[], username: "" });
+  const [usernameStatus, setUsernameStatus] = useState<UsernameStatus>("empty");
   const [busy, setBusy] = useState(false);
   const passwordInputRef = useRef<HTMLInputElement>(null);
   const eyeIconRef = useRef<SVGSVGElement>(null);
@@ -45,7 +47,8 @@ export default function WardFormPage() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setBusy(true);
-    const r = await dispatch(addWard(f as any));
+    const { username, ...rest } = f;
+    const r = await dispatch(addWard({ ...rest, ...(username && { username }) } as any));
     setBusy(false);
     if (addWard.fulfilled.match(r)) { toast.success(`${f.firstName} added`); nav(PATHS.wards); } else toast.error(String(r.payload));
   };
@@ -56,6 +59,7 @@ export default function WardFormPage() {
         <label><span className="form-label">First name</span><input required className="form-input" value={f.firstName} onChange={(e) => setF({ ...f, firstName: e.target.value })} /></label>
         <label><span className="form-label">Last name</span><input required className="form-input" value={f.lastName} onChange={(e) => setF({ ...f, lastName: e.target.value })} /></label>
         <label><span className="form-label">Email</span><input required type="email" className="form-input" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></label>
+        <UsernameField label="Child's username" value={f.username} onChange={(v) => setF({ ...f, username: v })} onStatusChange={setUsernameStatus} />
         <label className="block">
           <span className="form-label">Password</span>
           <div className="relative">
@@ -74,7 +78,7 @@ export default function WardFormPage() {
               onClick={handleTogglePassword}
               aria-label="Show password"
               aria-pressed={false}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-primary)] transition-colors"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-[var(--color-muted)] hover:text-[var(--color-text)] transition-colors"
             >
               <Eye ref={eyeIconRef} size={16} />
               <EyeOff ref={eyeOffIconRef} size={16} style={{ display: "none" }} />
@@ -93,7 +97,7 @@ export default function WardFormPage() {
               <label key={s._id} className="flex items-center gap-3 rounded-2xl border border-[var(--color-card-border)] px-4 py-2.5 cursor-pointer"><input type="checkbox" checked={f.subjects.includes(s._id)} onChange={() => toggle(s._id)} />{s.name}</label>
             ))}
           </div></fieldset>
-        <div className="md:col-span-2 flex justify-end gap-3"><button type="button" className="btn btn-secondary" onClick={() => nav(PATHS.wards)}>Cancel</button><button className="btn btn-primary" disabled={busy}>{busy ? "Saving…" : "Save child"}</button></div>
+        <div className="md:col-span-2 flex justify-end gap-3"><button type="button" className="btn btn-secondary" onClick={() => nav(PATHS.wards)}>Cancel</button><button className="btn btn-primary" disabled={busy || !usernameSubmittable(usernameStatus)}>{busy ? "Saving…" : "Save child"}</button></div>
       </form>
     </FormShell>
   );

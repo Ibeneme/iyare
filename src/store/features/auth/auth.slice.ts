@@ -2,6 +2,7 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 // --- Change 1: Import the configured axiosInstance ---
 import axiosInstance from '../../../lib/axiosInstance';
+import { setCookie } from '../../../utils/cookies';
 
 //import UserType from '../../../pages/app/users/UserManagement'
 
@@ -202,17 +203,14 @@ export const deleteAdmin = createAsyncThunk(
 export const updateSelfAdmin = createAsyncThunk(
     "admin/updateSelf",
     async (
-        { id, email, password, role, token }: { id: string; email?: string; password?: string; role?: string; token: string },
+        { id, email, password, currentPassword }: { id: string; email?: string; password?: string; currentPassword?: string },
         thunkAPI
     ) => {
         try {
-            console.log(token)
-            // Use axiosInstance, token is handled by the interceptor (token argument no longer strictly necessary)
-            const res = await axiosInstance.put(
-                `${API_BASE}/self-update/${id}`,
-                { email, password, role }
-                // Removed manual headers
-            );
+            // The access token is added by the axios interceptor. Changing email or password needs the current password.
+            const res = await axiosInstance.put(`${API_BASE}/self-update/${id}`, { email, password, currentPassword });
+            // A password change signs out other devices and returns a fresh token for this one.
+            if (res.data.token) setCookie("token", res.data.token, 1);
             return res.data.data;
         } catch (err: any) {
             return thunkAPI.rejectWithValue(err.response?.data?.message || "Failed to update profile");
@@ -223,7 +221,7 @@ export const updateSelfAdmin = createAsyncThunk(
 export const addAdmin = createAsyncThunk(
     "admin/add",
     async (
-        { email, password, role, firstName, lastName }: { email: string; password: string; role: string; firstName: string, lastName: string },
+        { email, password, role, firstName, lastName, username }: { email: string; password: string; role: string; firstName: string, lastName: string; username?: string },
         thunkAPI
     ) => {
         try {
@@ -234,8 +232,7 @@ export const addAdmin = createAsyncThunk(
             // Use axiosInstance
             const res = await axiosInstance.post(
                 `${API_BASE}/add-admin`,
-                { email, password, role, firstName, lastName }
-                // Removed manual headers
+                { email, password, role, firstName, lastName, ...(username && { username }) }
             );
             return res.data;
         } catch (err: any) {
@@ -252,7 +249,6 @@ export const verifyAuthToken = createAsyncThunk(
         try {
             // Uses axiosInstance; authorization header will be automatically injected by interceptors if token is stored
             const response = await axiosInstance.get(`${API_BASE_USERS}/verify-token`);
-            console.warn(response, 'responseresponse')
             return response.data.data;
         } catch (err: any) {
             return thunkAPI.rejectWithValue(err.response?.data?.message || 'Token verification failed');

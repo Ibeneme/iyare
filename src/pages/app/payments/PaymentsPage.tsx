@@ -401,7 +401,7 @@ export default function PaymentsPage() {
                         className={`text-left p-3.5 rounded-2xl border transition-all flex items-start gap-3 ${
                           on
                             ? "bg-[var(--lp-green-deep)] dark:bg-emerald-950/90 text-white border-[var(--lp-green-deep)] dark:border-emerald-400/60 shadow-sm ring-1 ring-emerald-500/30"
-                            : "bg-[var(--color-card)] text-[var(--color-primary)] border-[var(--color-card-border)] hover:border-emerald-600/50"
+                            : "bg-[var(--color-card)] text-[var(--color-text)] border-[var(--color-card-border)] hover:border-emerald-600/50"
                         }`}
                       >
                         <Icon
@@ -439,7 +439,7 @@ export default function PaymentsPage() {
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                   <div className="space-y-2 flex-1">
                     <div className="flex items-center gap-2 text-xs font-semibold text-[var(--color-muted)]">
-                      <Tag size={14} className="text-[var(--color-primary)]" />
+                      <Tag size={14} className="text-[var(--color-text)]" />
                       <span>Choose Subscription Plan ({currency})</span>
                     </div>
 
@@ -467,7 +467,7 @@ export default function PaymentsPage() {
                               className={`text-left p-3.5 rounded-2xl border transition-all flex flex-col justify-between gap-2 ${
                                 isSelected
                                   ? "bg-[var(--lp-green-deep)] dark:bg-emerald-950/90 text-white dark:text-emerald-50 border-[var(--lp-green-deep)] dark:border-emerald-400/60 shadow-sm ring-1 ring-emerald-500/30"
-                                  : "bg-[var(--color-card)] text-[var(--color-primary)] border-[var(--color-card-border)] hover:border-emerald-600/50 dark:hover:border-emerald-400/50 hover:bg-[var(--row-bg)]/50"
+                                  : "bg-[var(--color-card)] text-[var(--color-text)] border-[var(--color-card-border)] hover:border-emerald-600/50 dark:hover:border-emerald-400/50 hover:bg-[var(--row-bg)]/50"
                               }`}
                             >
                               <div className="space-y-1">
@@ -539,7 +539,7 @@ export default function PaymentsPage() {
                       Total ({payablePicked.length} child
                       {payablePicked.length === 1 ? "" : "ren"})
                     </p>
-                    <p className="text-xl font-bold text-[var(--color-primary)] mt-0.5">
+                    <p className="text-xl font-bold text-[var(--color-text)] mt-0.5">
                       {unitPrice > 0
                         ? money(estimatedTotal, currency)
                         : "Calculated at checkout"}
@@ -550,14 +550,14 @@ export default function PaymentsPage() {
                 {/* Plan Features directly from currentPlan.meta.features */}
                 {currentPlan && planFeatures.length > 0 && (
                   <div className="pt-3.5 border-t border-[var(--color-card-border)] space-y-2.5">
-                    <p className="text-xs font-semibold text-[var(--color-primary)]">
+                    <p className="text-xs font-semibold text-[var(--color-text)]">
                       Included in {currentPlan.name}:
                     </p>
                     <ul className="grid gap-2 sm:grid-cols-2">
                       {planFeatures.map((feature, idx) => (
                         <li
                           key={idx}
-                          className="flex items-start gap-2 text-xs text-[var(--color-primary)]"
+                          className="flex items-start gap-2 text-xs text-[var(--color-text)]"
                         >
                           <span className="mt-0.5 w-4 h-4 rounded-full bg-[var(--lp-green-soft)] dark:bg-emerald-950/90 text-[var(--lp-green-deep)] dark:text-emerald-300 border border-emerald-500/20 grid place-items-center shrink-0">
                             <Check size={11} />
@@ -584,10 +584,10 @@ export default function PaymentsPage() {
                       <label
                         className={`flex items-center gap-3 rounded-2xl border px-4 py-3 transition-colors ${
                           isPaidLocked
-                            ? "border-[var(--color-card-border)] bg-[var(--row-bg)]/60 opacity-65 cursor-not-allowed text-[var(--color-primary)]"
+                            ? "border-[var(--color-card-border)] bg-[var(--row-bg)]/60 opacity-65 cursor-not-allowed text-[var(--color-text)]"
                             : on
-                              ? "border-emerald-600/60 dark:border-emerald-400/60 bg-[var(--lp-green-soft)] dark:bg-emerald-950/60 text-[var(--color-primary)] cursor-pointer"
-                              : "border-[var(--color-card-border)] bg-[var(--color-card)] text-[var(--color-primary)] hover:bg-[var(--row-bg)]/50 cursor-pointer"
+                              ? "border-emerald-600/60 dark:border-emerald-400/60 bg-[var(--lp-green-soft)] dark:bg-emerald-950/60 text-[var(--color-text)] cursor-pointer"
+                              : "border-[var(--color-card-border)] bg-[var(--color-card)] text-[var(--color-text)] hover:bg-[var(--row-bg)]/50 cursor-pointer"
                         }`}
                       >
                         <input
@@ -663,7 +663,7 @@ export default function PaymentsPage() {
                       className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-colors ${
                         currency === c
                           ? "bg-[var(--lp-green-deep)] dark:bg-emerald-600 text-white"
-                          : "text-[var(--color-muted)] hover:text-[var(--color-primary)]"
+                          : "text-[var(--color-muted)] hover:text-[var(--color-text)]"
                       }`}
                     >
                       {c}
@@ -793,7 +793,7 @@ export default function PaymentsPage() {
           onClick={() => setSelectedTx(null)}
         >
           <div
-            className="w-full max-w-lg rounded-3xl border border-[var(--color-card-border)] bg-[var(--color-card)] text-[var(--color-primary)] p-6 space-y-5 shadow-xl"
+            className="w-full max-w-lg rounded-3xl border border-[var(--color-card-border)] bg-[var(--color-card)] text-[var(--color-text)] p-6 space-y-5 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">

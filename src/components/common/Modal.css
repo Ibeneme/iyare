@@ -5,7 +5,7 @@
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  background: color-mix(in srgb, var(--color-text) 35%, transparent);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   z-index: 10000000;
@@ -34,7 +34,7 @@
   box-shadow: var(--shadow-card);
   transition: color 0.15s ease, background 0.15s ease;
 }
-.modal-close:hover { color: var(--color-primary); background: var(--color-surface-alt); }
+.modal-close:hover { color: var(--color-text); background: var(--color-surface-alt); }
 
 .modal-content {
   position: relative;
@@ -45,14 +45,14 @@
   flex-direction: column;
   gap: 1rem;
   background: var(--color-card);
-  color: var(--color-primary);
+  color: var(--color-text);
   border-radius: 1.75rem;
   box-shadow: var(--shadow-elevated);
   animation: modalRise 0.25s ease;
 }
 
 .modal-title {
-  color: var(--color-primary);
+  color: var(--color-text);
   font-size: 1.5rem;
   font-weight: 600;
   letter-spacing: -0.01em;

@@ -113,8 +113,8 @@ export default function DateInput({ type = "date", value = "", onChange, classNa
           )}
           <div className="flex justify-between mt-3">
             <button type="button" className="text-xs font-semibold text-[var(--color-muted)]" onClick={() => { emit("", ""); setOpen(false); }}>Clear</button>
-            <button type="button" className="text-xs font-semibold text-[var(--color-primary)]" onClick={() => (showCal ? (emit(today, timePart), setView({ y: new Date().getFullYear(), m: new Date().getMonth() })) : emit("", `${pad(new Date().getHours())}:${pad(new Date().getMinutes())}`))}>{showCal ? "Today" : "Now"}</button>
-            {showTime && <button type="button" className="text-xs font-semibold text-[var(--color-primary)]" onClick={() => setOpen(false)}>Done</button>}
+            <button type="button" className="text-xs font-semibold text-[var(--color-text)]" onClick={() => (showCal ? (emit(today, timePart), setView({ y: new Date().getFullYear(), m: new Date().getMonth() })) : emit("", `${pad(new Date().getHours())}:${pad(new Date().getMinutes())}`))}>{showCal ? "Today" : "Now"}</button>
+            {showTime && <button type="button" className="text-xs font-semibold text-[var(--color-text)]" onClick={() => setOpen(false)}>Done</button>}
           </div>
         </div>,
         document.body

@@ -1,0 +1,39 @@
+/* Theme additions: true-black "Dark" theme and light-theme touches. Loaded after index.css. */
+
+/* ── Dark: pure black pages, cards and sidebar ── */
+.theme-black {
+  --lp-bg: #000000;
+  --lp-surface: #0a0a0a;
+  --lp-ink: #ffffff;
+  --lp-muted: #a3a3a3;
+  --lp-line: #262626;
+  --lp-sand: #141414;
+  --lp-green-soft: #141414;
+  --color-secondary: #e5e5e5;
+  --color-subtle: #737373;
+  --color-sidebar-bg: #000000;
+  --color-sidebar-border: #262626;
+  --color-sidebar-text: #a3a3a3;
+  --app-canvas: #000000;
+  --row-bg: #141414;
+  --shadow-card: none;
+  color-scheme: dark;
+}
+.theme-black .stat-card--green { background: linear-gradient(160deg, #141414, #0a0a0a); }
+.theme-black .stat-card--yellow { background: linear-gradient(160deg, #1a1a1a, #0a0a0a); }
+.theme-black .stat-card--sand { background: #0f0f0f; }
+.theme-black .stat-card--deep { background: #141414; }
+.theme-black .layout-content input[type=checkbox]:not([role=switch]) { background: #0a0a0a; border-color: #404040; }
+.theme-black .layout-content input[type=checkbox]:not([role=switch]):checked { background: var(--color-primary); border-color: var(--color-primary); }
+.theme-black .layout-content :where(.card, .panel) { border-color: #1f1f1f !important; }
+
+/* Light: the sidebar is white, so give it a soft edge instead of a heavy panel */
+.theme-light aside[aria-label="Sidebar"] { border-color: var(--color-sidebar-border) !important; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 30px -20px rgba(0,0,0,.25); }
+
+/* The old inline .dark primary-button rule now follows the accent in every theme */
+.layout-content .btn-primary { background: var(--color-primary); color: var(--color-primary-contrast); }
+.layout-content .btn-primary:hover { background: var(--color-primary-hover); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { transition: background-color .2s ease, color .2s ease; }
+}
