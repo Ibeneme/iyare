@@ -132,19 +132,24 @@ const getAccountRoleLabel = (
   }
 };
 
+/**
+ * Role pill under the user's name. Light theme: solid dark-green pill with a light, role-tinted
+ * label (the sidebar is white there). Dim and Dark: the original soft tinted pill.
+ */
 const getRoleBadgeStyle = (role?: string | null, isSuperAdmin?: boolean) => {
   const normalized = isSuperAdmin ? "superadmin" : (role || "").toLowerCase();
+  const light = "bg-[#023009] border-[#023009]";
   switch (normalized) {
     case "admin":
     case "superadmin":
-      return "bg-amber-400/20 text-amber-200 border-amber-300/30";
+      return `${light} text-amber-200 dark:bg-amber-400/20 dark:text-amber-200 dark:border-amber-300/30`;
     case "teacher":
-      return "bg-sky-400/20 text-sky-200 border-sky-300/30";
+      return `${light} text-sky-200 dark:bg-sky-400/20 dark:text-sky-200 dark:border-sky-300/30`;
     case "parent":
-      return "bg-purple-400/20 text-purple-200 border-purple-300/30";
+      return `${light} text-purple-200 dark:bg-purple-400/20 dark:text-purple-200 dark:border-purple-300/30`;
     case "student":
     default:
-      return "bg-[var(--color-accent)]/20 text-[var(--color-accent)] border-[var(--color-accent)]/35";
+      return `${light} text-[#ffd000] dark:bg-[var(--color-accent)]/20 dark:text-[var(--color-accent)] dark:border-[var(--color-accent)]/35`;
   }
 };
 
@@ -313,7 +318,9 @@ const NavList: React.FC<{ items: NavItem[]; onNavigate?: () => void }> = ({
                 to={item.path!}
                 end={hasSubPath(item.path!)}
                 onClick={onNavigate}
-                className={({ isActive }) => `${linkClass(isActive)}${item.badge ? " nav-link--badged" : ""}`}
+                className={({ isActive }) =>
+                  `${linkClass(isActive)}${item.badge ? " nav-link--badged" : ""}`
+                }
               >
                 {({ isActive }) => (
                   <>
@@ -519,7 +526,7 @@ const PanelContent: React.FC<{
         </kbd>
       </div>
 
-      {/* Scrollable navigation + flowing utility items (Settings, Dark mode, Sign out) */}
+      {/* Scrollable navigation + flowing utility items (Settings, Theme, Sign out) */}
       <nav
         aria-label="Main"
         className="flex-1 min-h-0 overflow-y-auto -mx-1 px-1 py-0.5 space-y-2"
@@ -540,7 +547,9 @@ const PanelContent: React.FC<{
                   to={i.path!}
                   end={hasSubPath(i.path!)}
                   onClick={onNavigate}
-                  className={({ isActive }) => `${linkClass(isActive)}${i.badge ? " nav-link--badged" : ""}`}
+                  className={({ isActive }) =>
+                    `${linkClass(isActive)}${i.badge ? " nav-link--badged" : ""}`
+                  }
                 >
                   {({ isActive }) => (
                     <>
@@ -558,7 +567,9 @@ const PanelContent: React.FC<{
               </li>
             ))}
             <li className="px-1 py-1">
-              <p className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[rgb(var(--sb-rgb)/0.55)]">Theme</p>
+              <p className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[rgb(var(--sb-rgb)/0.55)]">
+                Theme
+              </p>
               <ThemePicker onSidebar />
             </li>
             <li>
@@ -605,12 +616,12 @@ const PanelContent: React.FC<{
                 <ShieldCheck size={10} />
                 {accountRoleLabel}
               </span>
-              {email && (
-                <span className="text-xs text-[rgb(var(--sb-rgb)/0.6)] truncate">{email}</span>
-              )}
             </div>
           </div>
-          <ChevronsUpDown size={15} className="text-[rgb(var(--sb-rgb)/0.45)] shrink-0" />
+          <ChevronsUpDown
+            size={15}
+            className="text-[rgb(var(--sb-rgb)/0.45)] shrink-0"
+          />
         </div>
       </div>
     </div>
@@ -627,7 +638,7 @@ const Sidebar: React.FC = () => {
   useEffect(() => setOpen(false), [pathname]);
   // Pick up an avatar / Teen Mode change made on another device (once per tab).
   useEffect(() => void syncMyAvatarOnce(), []);
-  // Playful UI touches while a student has Teen Mode on.
+  // Playful UI touches while Teen Mode is on.
   useTeenModeClass();
 
   const handleConfirmLogout = async () => {
@@ -655,17 +666,27 @@ const Sidebar: React.FC = () => {
       <header className="lg:hidden fixed top-0 inset-x-0 h-14 z-40 flex items-center justify-between px-4 bg-[var(--color-sidebar-bg)] border-b border-[rgb(var(--sb-rgb)/0.1)]">
         <Brand />
         <div className="flex items-center gap-2">
-        <Link to="/app/account" aria-label="Your account" className={`rounded-full ${focusRingClass}`}>
-          <Avatar self name={headerName} email={headerUser?.email} src={headerUser?.avatarUrl || headerUser?.profilePicture} size={34} />
-        </Link>
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-label="Open menu"
-          className={`w-10 h-10 grid place-items-center rounded-full bg-[rgb(var(--sb-rgb)/0.1)] text-[rgb(var(--sb-rgb))] hover:bg-[rgb(var(--sb-rgb)/0.15)] transition-colors ${focusRingClass}`}
-        >
-          <Menu size={18} />
-        </button>
+          <Link
+            to="/app/account"
+            aria-label="Your account"
+            className={`rounded-full ${focusRingClass}`}
+          >
+            <Avatar
+              self
+              name={headerName}
+              email={headerUser?.email}
+              src={headerUser?.avatarUrl || headerUser?.profilePicture}
+              size={34}
+            />
+          </Link>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            className={`w-10 h-10 grid place-items-center rounded-full bg-[rgb(var(--sb-rgb)/0.1)] text-[rgb(var(--sb-rgb))] hover:bg-[rgb(var(--sb-rgb)/0.15)] transition-colors ${focusRingClass}`}
+          >
+            <Menu size={18} />
+          </button>
         </div>
       </header>
 
