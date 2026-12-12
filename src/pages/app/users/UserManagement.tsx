@@ -30,8 +30,6 @@ import {
   TrendingUp,
 } from "lucide-react";
 
-const GRADES_API = `${BASE_URL}/api/grades/grades`;
-
 interface AdminUser {
   _id: string;
   isSuspended: boolean;
@@ -51,11 +49,6 @@ export type FilterType = "all" | "active" | "disabled" | "suspended";
 
 interface AdminDashboardProps {
   userType: UserType;
-}
-
-interface Grade {
-  _id: string;
-  title: string;
 }
 
 interface Subject {
@@ -189,14 +182,9 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
   const [userPhoneNumber, setUserPhoneNumber] = useState("");
   const [parentId, setParentId] = useState("");
 
-  // Teacher-specific (grades optional)
-  const [selectedGradeIds, setSelectedGradeIds] = useState<string[]>([]);
+  // Teacher-specific (subjects only — grades are not linked to subjects)
   const [selectedSubjectIds, setSelectedSubjectIds] = useState<string[]>([]);
-  const [grades, setGrades] = useState<Grade[]>([]);
-  const [subjectsByGrade, setSubjectsByGrade] = useState<
-    Record<string, Subject[]>
-  >({});
-  const [loadingGrades, setLoadingGrades] = useState(false);
+  const [allSubjects, setAllSubjects] = useState<Subject[]>([]);
   const [loadingSubjects, setLoadingSubjects] = useState(false);
 
   console.log(loadingSubjects);
@@ -273,54 +261,27 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
   }, [userType, filter]);
 
   /* ------------------------------------------------------------------ */
-  /* Fetch Grades */
+  /* Fetch All Subjects for Teacher Assignment */
   /* ------------------------------------------------------------------ */
   useEffect(() => {
     if (!token || userType !== "teacher") return;
 
-    const fetchGrades = async () => {
+    const loadAllSubjects = async () => {
       try {
-        setLoadingGrades(true);
-        const res = await axios.get(GRADES_API, {
+        setLoadingSubjects(true);
+        const res = await axios.get(`${BASE_URL}/api/subject/token`, {
           headers: { Authorization: `Bearer ${token}` },
         });
-        setGrades(res.data.data || res.data || []);
-      } catch (err: any) {
-        addToast(
-          "error",
-          err.response?.data?.message || "Failed to load grades",
-        );
+        setAllSubjects(res.data?.data || []);
+      } catch (err) {
+        console.error("Failed to fetch subjects:", err);
       } finally {
-        setLoadingGrades(false);
+        setLoadingSubjects(false);
       }
     };
 
-    fetchGrades();
+    loadAllSubjects();
   }, [token, userType]);
-
-  /* ------------------------------------------------------------------ */
-  /* Fetch Subjects for Selected Grade */
-  /* ------------------------------------------------------------------ */
-  const fetchSubjectsForGrade = async (gradeId: string) => {
-    if (subjectsByGrade[gradeId] || !token) return;
-
-    try {
-      setLoadingSubjects(true);
-      const res = await axios.get(`${GRADES_API}/subjects/${gradeId}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      const subjects = res.data.data || [];
-      setSubjectsByGrade((prev) => ({ ...prev, [gradeId]: subjects }));
-    } catch (err) {
-      console.error("Failed to fetch subjects:", err);
-    } finally {
-      setLoadingSubjects(false);
-    }
-  };
-
-  useEffect(() => {
-    selectedGradeIds.forEach(fetchSubjectsForGrade);
-  }, [selectedGradeIds]);
 
   /* ------------------------------------------------------------------ */
   /* Data Filtering */
@@ -574,7 +535,6 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
     setUserEmail("");
     setUserPhoneNumber("");
     setParentId("");
-    setSelectedGradeIds([]);
     setSelectedSubjectIds([]);
     setFormErrorsUsers({});
   };
@@ -643,10 +603,6 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
           phoneNumber: userPhoneNumber,
           userType,
           ...(userType === "student" && parentId && { parentId }),
-          ...(userType === "teacher" &&
-            selectedGradeIds.length > 0 && {
-              gradeIds: selectedGradeIds,
-            }),
           ...(userType === "teacher" &&
             selectedSubjectIds.length > 0 && {
               subjectIds: selectedSubjectIds,
@@ -1391,190 +1347,83 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ userType }) => {
                         )}
 
                         {userType === "teacher" && (
-                          <>
-                            {/* Grades (Optional) */}
-                            <div className="pt-2">
-                              <div className="flex items-center justify-between mb-4">
-                                <div className="flex items-center gap-2">
-                                  <span className="w-6 h-6 rounded-lg bg-[var(--color-brand)] text-[var(--color-brand-fg)] flex items-center justify-center text-xs font-semibold">
-                                    1
-                                  </span>
-                                  <h3 className="text-sm font-semibold text-[var(--color-text)]">
-                                    Assign Grades{" "}
-                                    <span className="text-xs font-normal text-[var(--color-muted)]">
-                                      (Optional)
-                                    </span>
-                                  </h3>
-                                </div>
-                                <span className="text-xs font-semibold text-[var(--color-muted)]">
-                                  {selectedGradeIds.length} selected
+                          <div className="pt-2 space-y-4">
+                            <div className="flex items-center justify-between">
+                              <h3 className="text-sm font-semibold text-[var(--color-text)]">
+                                Assign Subjects{" "}
+                                <span className="text-xs font-normal text-[var(--color-muted)]">
+                                  (Optional)
                                 </span>
-                              </div>
+                              </h3>
+                              <span className="text-xs font-semibold text-[var(--color-muted)]">
+                                {selectedSubjectIds.length} selected
+                              </span>
+                            </div>
 
-                              {loadingGrades ? (
-                                <div className="flex justify-center py-8">
-                                  <Loader2 className="w-8 h-8 animate-spin text-[var(--color-text)]" />
-                                </div>
-                              ) : (
-                                <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
-                                  {grades.map((grade) => {
+                            {loadingSubjects ? (
+                              <div className="flex justify-center py-6">
+                                <Loader2 className="w-6 h-6 animate-spin text-[var(--color-text)]" />
+                              </div>
+                            ) : allSubjects.length === 0 ? (
+                              <p className="text-xs text-[var(--color-muted)] py-2">
+                                No subjects available yet.
+                              </p>
+                            ) : (
+                              <div className="bg-[var(--color-surface)] rounded-2xl p-5 border border-[var(--color-card-border)]">
+                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                                  {allSubjects.map((subject) => {
                                     const isSelected =
-                                      selectedGradeIds.includes(grade._id);
+                                      selectedSubjectIds.includes(subject._id);
                                     return (
                                       <label
-                                        key={grade._id}
-                                        className="cursor-pointer"
+                                        key={subject._id}
+                                        className={`flex items-center gap-2.5 p-3 rounded-xl cursor-pointer transition-all ${
+                                          isSelected
+                                            ? "bg-[var(--color-brand)] text-[var(--color-brand-fg)]"
+                                            : "bg-[var(--color-card)] border border-[var(--color-card-border)] hover:border-[var(--color-card-border)]"
+                                        }`}
                                       >
                                         <input
                                           type="checkbox"
                                           checked={isSelected}
                                           onChange={() =>
-                                            setSelectedGradeIds((prev) =>
-                                              prev.includes(grade._id)
+                                            setSelectedSubjectIds((prev) =>
+                                              prev.includes(subject._id)
                                                 ? prev.filter(
-                                                    (id) => id !== grade._id,
+                                                    (id) => id !== subject._id,
                                                   )
-                                                : [...prev, grade._id],
+                                                : [...prev, subject._id],
                                             )
                                           }
                                           className="sr-only"
                                         />
                                         <div
-                                          className={`p-3.5 rounded-2xl border text-center transition-all ${
+                                          className={`w-4 h-4 rounded-full border flex items-center justify-center flex-shrink-0 ${
                                             isSelected
-                                              ? "bg-[var(--color-brand)] border-[var(--color-text)] text-[var(--color-brand-fg)] shadow-[var(--shadow-card)] scale-[1.02]"
-                                              : "bg-[var(--color-card)] border-[var(--color-card-border)] hover:border-[var(--color-card-border)] text-[var(--color-text)]"
+                                              ? "border-yellow-400 bg-yellow-400"
+                                              : "border-[var(--color-card-border)]"
                                           }`}
                                         >
-                                          <p className="font-semibold text-lg leading-none">
-                                            {grade.title.match(/\d+/)?.[0] ||
-                                              "?"}
-                                          </p>
-                                          <p
-                                            className={`text-[10px] font-semibold mt-1 tracking-tight ${
-                                              isSelected
-                                                ? "text-white/70"
-                                                : "text-[var(--color-muted)]"
-                                            }`}
-                                          >
-                                            {grade.title
-                                              .replace(/\d+/g, "")
-                                              .trim() || "Grade"}
-                                          </p>
+                                          {isSelected && (
+                                            <div className="w-1.5 h-1.5 bg-[var(--color-brand)] rounded-full" />
+                                          )}
                                         </div>
+                                        <span
+                                          className={`text-sm font-semibold truncate ${
+                                            isSelected
+                                              ? "text-yellow-400"
+                                              : "text-[var(--color-text)]"
+                                          }`}
+                                        >
+                                          {subject.name || subject.title}
+                                        </span>
                                       </label>
                                     );
                                   })}
                                 </div>
-                              )}
-                              {formErrorsUsers.grades && (
-                                <p className="text-[var(--color-danger)] text-xs font-semibold mt-2">
-                                  {formErrorsUsers.grades}
-                                </p>
-                              )}
-                            </div>
-
-                            {/* Subjects */}
-                            {selectedGradeIds.length > 0 && (
-                              <div className="pt-2 space-y-4">
-                                <div className="flex items-center justify-between">
-                                  <div className="flex items-center gap-2">
-                                    <span className="w-6 h-6 rounded-lg bg-yellow-400 text-[var(--color-text)] flex items-center justify-center text-xs font-semibold">
-                                      2
-                                    </span>
-                                    <h3 className="text-sm font-semibold text-[var(--color-text)]">
-                                      Assign Subjects{" "}
-                                      <span className="text-xs font-normal text-[var(--color-muted)]">
-                                        (Optional)
-                                      </span>
-                                    </h3>
-                                  </div>
-                                  <span className="text-xs font-semibold text-[var(--color-muted)]">
-                                    {selectedSubjectIds.length} selected
-                                  </span>
-                                </div>
-
-                                {selectedGradeIds.map((gradeId) => {
-                                  const grade = grades.find(
-                                    (g) => g._id === gradeId,
-                                  );
-                                  const subjects =
-                                    subjectsByGrade[gradeId] || [];
-                                  if (subjects.length === 0) return null;
-
-                                  return (
-                                    <div
-                                      key={gradeId}
-                                      className="bg-[var(--color-surface)] rounded-2xl p-5 border border-[var(--color-card-border)]"
-                                    >
-                                      <h4 className="font-semibold text-[var(--color-text)] text-sm mb-3">
-                                        {grade?.title}
-                                      </h4>
-                                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                                        {subjects.map((subject) => {
-                                          const isSelected =
-                                            selectedSubjectIds.includes(
-                                              subject._id,
-                                            );
-                                          return (
-                                            <label
-                                              key={subject._id}
-                                              className={`flex items-center gap-2.5 p-3 rounded-xl cursor-pointer transition-all ${
-                                                isSelected
-                                                  ? "bg-[var(--color-brand)] text-[var(--color-brand-fg)]"
-                                                  : "bg-[var(--color-card)] border border-[var(--color-card-border)] hover:border-[var(--color-card-border)]"
-                                              }`}
-                                            >
-                                              <input
-                                                type="checkbox"
-                                                checked={isSelected}
-                                                onChange={() =>
-                                                  setSelectedSubjectIds(
-                                                    (prev) =>
-                                                      prev.includes(subject._id)
-                                                        ? prev.filter(
-                                                            (id) =>
-                                                              id !==
-                                                              subject._id,
-                                                          )
-                                                        : [
-                                                            ...prev,
-                                                            subject._id,
-                                                          ],
-                                                  )
-                                                }
-                                                className="sr-only"
-                                              />
-                                              <div
-                                                className={`w-4 h-4 rounded-full border flex items-center justify-center flex-shrink-0 ${
-                                                  isSelected
-                                                    ? "border-yellow-400 bg-yellow-400"
-                                                    : "border-[var(--color-card-border)]"
-                                                }`}
-                                              >
-                                                {isSelected && (
-                                                  <div className="w-1.5 h-1.5 bg-[var(--color-brand)] rounded-full" />
-                                                )}
-                                              </div>
-                                              <span
-                                                className={`text-sm font-semibold truncate ${
-                                                  isSelected
-                                                    ? "text-yellow-400"
-                                                    : "text-[var(--color-text)]"
-                                                }`}
-                                              >
-                                                {subject.name || subject.title}
-                                              </span>
-                                            </label>
-                                          );
-                                        })}
-                                      </div>
-                                    </div>
-                                  );
-                                })}
                               </div>
                             )}
-                          </>
+                          </div>
                         )}
                       </div>
                     )}

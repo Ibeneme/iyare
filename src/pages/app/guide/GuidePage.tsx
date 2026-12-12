@@ -212,7 +212,7 @@ const adminSuperadminSteps: GuideStep[] = [
   },
   {
     title: "Subjects",
-    body: "Create and organize all subjects offered in the school. Assign unique codes, write detailed descriptions, link them to appropriate grades and classes, and ensure each subject is taught by qualified teachers. Keep the curriculum structured and up-to-date for all academic programs.",
+    body: "Create and organize all subjects offered in the school. Assign unique codes, write detailed descriptions, schedule classes, and ensure each subject is taught by qualified teachers. Keep the curriculum structured and up-to-date for all academic programs.",
     icon: BookOpen,
   },
   {

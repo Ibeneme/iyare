@@ -41,14 +41,14 @@ export default function WardFormPage() {
     }
   };
 
-  const subs = (catalogue?.subjects ?? []).filter((s: any) => !f.gradeId || !s.gradeLevel || String(s.gradeLevel) === f.gradeId);
+  const subs = catalogue?.subjects ?? [];
   const toggle = (id: string) => setF((x) => ({ ...x, subjects: x.subjects.includes(id) ? x.subjects.filter((y) => y !== id) : [...x.subjects, id] }));
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setBusy(true);
-    const { username, ...rest } = f;
-    const r = await dispatch(addWard({ ...rest, ...(username && { username }) } as any));
+    const { username, subjects, ...rest } = f;
+    const r = await dispatch(addWard({ ...rest, subjectIds: subjects, ...(username && { username }) } as any));
     setBusy(false);
     if (addWard.fulfilled.match(r)) { toast.success(`${f.firstName} added`); nav(PATHS.wards); } else toast.error(String(r.payload));
   };
@@ -85,14 +85,14 @@ export default function WardFormPage() {
             </button>
           </div>
         </label>
-        <label className="md:col-span-2"><span className="form-label">Class</span>
-          <Select required value={f.gradeId} onChange={(e) => setF({ ...f, gradeId: e.target.value, subjects: [] })}>
-            <option value="">Choose a class…</option>
+        <label className="md:col-span-2"><span className="form-label">Grade / Class</span>
+          <Select required value={f.gradeId} onChange={(e) => setF({ ...f, gradeId: e.target.value })}>
+            <option value="">Choose a grade…</option>
             {catalogue?.grades.map((g) => <option key={g._id} value={g._id}>{g.title}</option>)}
           </Select></label>
         <fieldset className="md:col-span-2"><legend className="form-label">Subjects</legend>
           <div className="grid gap-2 sm:grid-cols-2">
-            {subs.length === 0 && <p className="text-sm text-[var(--color-muted)]">Pick a class to see its subjects.</p>}
+            {subs.length === 0 && <p className="text-sm text-[var(--color-muted)]">No subjects available yet.</p>}
             {subs.map((s) => (
               <label key={s._id} className="flex items-center gap-3 rounded-2xl border border-[var(--color-card-border)] px-4 py-2.5 cursor-pointer"><input type="checkbox" checked={f.subjects.includes(s._id)} onChange={() => toggle(s._id)} />{s.name}</label>
             ))}

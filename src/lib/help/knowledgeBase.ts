@@ -308,7 +308,7 @@ export const HELP_ARTICLES: HelpArticleSource[] = [
     steps: [
       "Open My children from the menu.",
       "Press Edit on your child's card.",
-      "Change their class/grade, or add and remove subjects. Pick a class first to see its subjects.",
+      "Change their grade, or add and remove subjects independently. Changing a child's grade keeps their enrolled subjects intact.",
       "Save your changes.",
       "To take a child off your account, press Remove on their card.",
     ],

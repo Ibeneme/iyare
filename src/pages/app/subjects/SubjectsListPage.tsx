@@ -52,16 +52,9 @@ import {
   Avatar,
 } from "../../../components/ui";
 
-const GRADES_API = `${BASE_URL}/api/grades/grades`;
 const TEACHERS_API = `${BASE_URL}/api/grades/grades/teachers/all`;
 
 /* ------------------------------------------------- Types ------------------------------------------------- */
-
-interface Grade {
-  _id: string;
-  title: string;
-  description: string;
-}
 
 interface Teacher {
   _id: string;
@@ -74,7 +67,6 @@ type SubjectForm = {
   name: string;
   code: string;
   description: string;
-  gradeLevel: string;
   isActive: boolean;
   teachers: string[];
 };
@@ -84,8 +76,6 @@ type Subject = {
   name: string;
   code: string;
   description?: string;
-  gradeLevelTitle?: string;
-  gradeLevelId: string;
   isActive: boolean;
   teachers: Teacher[];
   children: any[];
@@ -277,10 +267,8 @@ export default function SubjectsManager() {
   };
 
   const [subjects, setSubjects] = useState<Subject[]>([]);
-  const [grades, setGrades] = useState<Grade[]>([]);
   const [teachers, setTeachers] = useState<Teacher[]>([]);
   const [loading, setLoading] = useState(true);
-  const [loadingGrades, setLoadingGrades] = useState(true);
   const [loadingTeachers, setLoadingTeachers] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showPageInfo, setShowPageInfo] = useState(false);
@@ -302,30 +290,17 @@ export default function SubjectsManager() {
     name: "",
     code: "",
     description: "",
-    gradeLevel: "",
     isActive: true,
     teachers: [],
   });
 
   const normalizeSubjectItem = useCallback(
-    (s: any, teacherCatalog: Teacher[], gradeCatalog: Grade[]): Subject => {
-      const primaryGrade = s.gradeLevel?.[0] || s.grades?.[0];
-      const gradeId =
-        typeof primaryGrade === "string"
-          ? primaryGrade
-          : primaryGrade?._id || primaryGrade?.id || "";
-      const gradeTitle =
-        (typeof primaryGrade === "object" ? primaryGrade?.title : undefined) ||
-        gradeCatalog.find((g) => g._id === gradeId)?.title ||
-        "—";
-
+    (s: any, teacherCatalog: Teacher[]): Subject => {
       return {
         _id: s._id,
         name: s.name || "",
         code: s.code || "",
         description: s.description,
-        gradeLevelTitle: gradeTitle,
-        gradeLevelId: gradeId,
         isActive: s.isActive ?? true,
         teachers: normalizeTeachers(s.teachers, teacherCatalog),
         children: s.children ?? [],
@@ -345,7 +320,7 @@ export default function SubjectsManager() {
       .unwrap()
       .then((subjectsFromApi: any[]) => {
         const normalized = subjectsFromApi.map((s) =>
-          normalizeSubjectItem(s, teachers, grades),
+          normalizeSubjectItem(s, teachers),
         );
         setSubjects(normalized);
         setLoading(false);
@@ -356,37 +331,11 @@ export default function SubjectsManager() {
         toast.error(msg);
         setLoading(false);
       });
-  }, [dispatch, normalizeSubjectItem, teachers, grades]);
+  }, [dispatch, normalizeSubjectItem, teachers]);
 
   useEffect(() => {
     loadSubjects();
   }, [loadSubjects]);
-
-  /* ---------- Load Grades ---------- */
-  useEffect(() => {
-    if (!token) {
-      setLoadingGrades(false);
-      return;
-    }
-    const fetchGrades = async () => {
-      try {
-        setLoadingGrades(true);
-        const res = await axios.get(GRADES_API, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        const fetched = res.data.data || res.data || [];
-        setGrades(fetched);
-      } catch (err: any) {
-        const msg =
-          err.response?.data?.message || "Failed to load grade levels";
-        setError(msg);
-        toast.error(msg);
-      } finally {
-        setLoadingGrades(false);
-      }
-    };
-    fetchGrades();
-  }, [token]);
 
   /* ---------- Load Teachers ---------- */
   useEffect(() => {
@@ -419,7 +368,6 @@ export default function SubjectsManager() {
         name: editingSubject.name,
         code: editingSubject.code,
         description: editingSubject.description ?? "",
-        gradeLevel: editingSubject.gradeLevelId,
         isActive: editingSubject.isActive,
         teachers: editingSubject.teachers.map((t) => t._id),
       });
@@ -428,7 +376,6 @@ export default function SubjectsManager() {
         name: "",
         code: "",
         description: "",
-        gradeLevel: "",
         isActive: true,
         teachers: [],
       });
@@ -504,12 +451,10 @@ export default function SubjectsManager() {
     }
     setFormLoading(true);
 
-    const hasGrade = Boolean(form.gradeLevel);
     const payload = {
       name: form.name.trim(),
       code: form.code.trim(),
       description: form.description.trim() || undefined,
-      gradeLevel: hasGrade ? [form.gradeLevel] : [],
       teachers: form.teachers,
       isActive: form.isActive,
     };
@@ -529,19 +474,8 @@ export default function SubjectsManager() {
           Array.isArray(rawSubject?.teachers) && rawSubject.teachers.length > 0
             ? rawSubject.teachers
             : form.teachers,
-        gradeLevel:
-          Array.isArray(rawSubject?.gradeLevel) &&
-          rawSubject.gradeLevel.length > 0
-            ? rawSubject.gradeLevel
-            : hasGrade
-              ? [form.gradeLevel]
-              : [],
       };
-      const normalizedResult = normalizeSubjectItem(
-        mergedRaw,
-        teachers,
-        grades,
-      );
+      const normalizedResult = normalizeSubjectItem(mergedRaw, teachers);
 
       if (editingSubject) {
         setSubjects((prev) =>
@@ -618,7 +552,7 @@ export default function SubjectsManager() {
     return "No subjects are available yet.";
   };
 
-  const isInitialLoading = loading || loadingGrades || loadingTeachers;
+  const isInitialLoading = loading || loadingTeachers;
 
   const renderSubjectActions = (subject: Subject) => (
     <div className="flex items-center gap-1.5 shrink-0">
@@ -1035,34 +969,6 @@ export default function SubjectsManager() {
                           Code is required
                         </p>
                       )}
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <label className="form-label block">
-                          Grade level{" "}
-                          <span className="text-[var(--color-muted)] font-normal">
-                            (optional)
-                          </span>
-                        </label>
-                      </div>
-                      <Select
-                        name="gradeLevel"
-                        value={form.gradeLevel}
-                        onChange={handleChange}
-                        className="form-input w-full"
-                      >
-                        <option value="">No grade / General (optional)</option>
-                        {grades.map((g) => (
-                          <option key={g._id} value={g._id}>
-                            {g.title}
-                          </option>
-                        ))}
-                      </Select>
-                      <p className="text-[11px] text-[var(--color-muted)]">
-                        Leave blank to create a general subject not tied to a
-                        specific grade level.
-                      </p>
                     </div>
 
                     <div className="flex flex-col-reverse sm:flex-row gap-2.5 pt-2">

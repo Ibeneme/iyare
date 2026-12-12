@@ -179,17 +179,6 @@ export const makeEmptyClassForm = (): ClassFormState => ({
   schedules: [makeEmptySchedule()],
 });
 
-const getOptionalGradeTitle = (subjectData: any): string => {
-  const firstGrade =
-    (Array.isArray(subjectData?.gradeLevel) && subjectData.gradeLevel[0]) ||
-    (Array.isArray(subjectData?.grades) && subjectData.grades[0]) ||
-    null;
-
-  if (!firstGrade) return "";
-  if (typeof firstGrade === "string") return firstGrade.trim();
-  return String(firstGrade?.title || firstGrade?.name || "").trim();
-};
-
 const isActiveEntity = (item: any): boolean => {
   if (!item) return false;
   if (typeof item === "string") return Boolean(item.trim());
@@ -550,14 +539,14 @@ export default function ScheduleClassPage() {
             .unwrap()
             .catch(() => [] as SubjectStudentInfo[]),
           axiosInstance
-            .get("/api/teachers")
+            .get("/api/grades/grades/teachers/all")
             .then((r) => r.data?.data || r.data?.teachers || r.data || [])
             .catch(() => []),
         ]);
         if (!active) return;
 
         setSubjectName(subjectData?.name || "");
-        setGradeTitle(getOptionalGradeTitle(subjectData));
+        setGradeTitle("");
 
         const subjectTeachers = normalizeTeachersList(subjectData?.teachers);
         const allTeachers = normalizeTeachersList(

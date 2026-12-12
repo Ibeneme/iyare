@@ -187,8 +187,8 @@ export const createSubject = createAsyncThunk<
     log("RES", "Subject created", { id: data._id, name: data.name });
     return data;
   } catch (err: unknown) {
-    const e = err as { response?: { data?: { message?: string }; status?: number } };
-    const msg = e.response?.data?.message || "Failed to create subject";
+    const e = err as { response?: { data?: { message?: string; error?: string }; status?: number } };
+    const msg = e.response?.data?.message || e.response?.data?.error || "Failed to create subject";
     log("ERR", "Create subject failed", {
       error: msg,
       status: e.response?.status,
@@ -209,8 +209,8 @@ export const updateSubject = createAsyncThunk<
     log("RES", "Subject updated", { id, name: updated.name });
     return updated;
   } catch (err: unknown) {
-    const e = err as { response?: { data?: { message?: string }; status?: number } };
-    const msg = e.response?.data?.message || "Failed to update subject";
+    const e = err as { response?: { data?: { message?: string; error?: string }; status?: number } };
+    const msg = e.response?.data?.message || e.response?.data?.error || "Failed to update subject";
     log("ERR", "Update failed", {
       id,
       error: msg,
