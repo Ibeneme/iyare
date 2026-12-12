@@ -10,11 +10,9 @@ import {
   Trash2,
   Loader2,
   X,
-  User,
   Lock,
   Search,
   AlertTriangle,
-  ChevronRight,
   CheckSquare,
   Square,
 } from "lucide-react";
@@ -25,11 +23,10 @@ import {
   createGrade,
   updateGrade,
   deleteGrade,
-  fetchSubjectsByGrade,
 } from "../../../store/features/grades/grades.slice";
 import { useToast } from "../../../contexts/ToastContext";
 import { getUserType } from "../../../utils/userType";
-import { PageHeader, Panel, EmptyState, Avatar } from "../../../components/ui";
+import { PageHeader, Panel, EmptyState } from "../../../components/ui";
 
 type ToastType = "success" | "error" | "info" | "warning";
 
@@ -43,14 +40,6 @@ interface Grade {
   description?: string;
 }
 
-interface Subject {
-  _id: string;
-  name: string;
-  code: string;
-  description?: string;
-  teachers?: { firstName: string; lastName: string }[];
-}
-
 const GradesManagement: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { addToast } = useToast();
@@ -59,12 +48,8 @@ const GradesManagement: React.FC = () => {
   const navigate = useNavigate();
 
   const [grades, setGrades] = useState<Grade[]>([]);
-  const [subjectsCache, setSubjectsCache] = useState<Record<string, Subject[]>>(
-    {},
-  );
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
-  const [subjectSearch, setSubjectSearch] = useState("");
 
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [isBulkDeleteOpen, setIsBulkDeleteOpen] = useState(false);
@@ -75,7 +60,6 @@ const GradesManagement: React.FC = () => {
 
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [isEditOpen, setIsEditOpen] = useState(false);
-  const [isViewOpen, setIsViewOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   useEffect(() => {
@@ -92,23 +76,6 @@ const GradesManagement: React.FC = () => {
     };
     load();
   }, [dispatch]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const loadSubjects = async (gradeId: string) => {
-    if (subjectsCache[gradeId]) return;
-    try {
-      const result = await dispatch(fetchSubjectsByGrade(gradeId)).unwrap();
-      setSubjectsCache((p) => ({ ...p, [gradeId]: result || [] }));
-    } catch {
-      addToast("error", "Failed to load subjects");
-    }
-  };
-
-  const openView = async (grade: Grade) => {
-    setSelectedGrade(grade);
-    setSubjectSearch("");
-    await loadSubjects(grade._id);
-    setIsViewOpen(true);
-  };
 
   const openDelete = (grade: Grade) => {
     setSelectedGrade(grade);
@@ -152,10 +119,6 @@ const GradesManagement: React.FC = () => {
       await dispatch(deleteGrade(selectedGrade._id)).unwrap();
       setGrades((p) => p.filter((g) => g._id !== selectedGrade._id));
       setSelectedIds((p) => p.filter((id) => id !== selectedGrade._id));
-      setSubjectsCache((p) => {
-        const { [selectedGrade._id]: _, ...rest } = p;
-        return rest;
-      });
       addToast("success", "Grade deleted");
       setIsDeleteOpen(false);
       setSelectedGrade(null);
@@ -220,11 +183,6 @@ const GradesManagement: React.FC = () => {
       const deletedSet = new Set(deletedIds);
       setGrades((prev) => prev.filter((g) => !deletedSet.has(g._id)));
       setSelectedIds((prev) => prev.filter((id) => !deletedSet.has(id)));
-      setSubjectsCache((prev) => {
-        const next = { ...prev };
-        deletedIds.forEach((id) => delete next[id]);
-        return next;
-      });
       addToast(
         "success",
         `Deleted ${deletedIds.length} level${deletedIds.length === 1 ? "" : "s"}`,
@@ -242,22 +200,6 @@ const GradesManagement: React.FC = () => {
     setIsBulkDeleteOpen(false);
   };
 
-  const currentSubjects = selectedGrade
-    ? subjectsCache[selectedGrade._id] || []
-    : [];
-
-  const filteredSubjects = useMemo(() => {
-    if (!subjectSearch.trim()) return currentSubjects;
-    const q = subjectSearch.toLowerCase();
-    return currentSubjects.filter(
-      (s) =>
-        s.name.toLowerCase().includes(q) || s.code.toLowerCase().includes(q),
-    );
-  }, [currentSubjects, subjectSearch]);
-
-  const getSubjectCount = (gradeId: string) =>
-    subjectsCache[gradeId]?.length || 0;
-
   return (
     <div className="page space-y-3 sm:space-y-4">
       <PageHeader
@@ -266,8 +208,8 @@ const GradesManagement: React.FC = () => {
         highlight="levels"
         subtitle={
           isAdmin
-            ? "Organize and manage academic levels and their subjects."
-            : "Browse academic levels and their assigned subjects."
+            ? "Manage student grade levels used when adding a child."
+            : "Browse student grade levels."
         }
         actions={
           isAdmin ? (
@@ -361,7 +303,6 @@ const GradesManagement: React.FC = () => {
           <div className="rounded-xl border border-[var(--color-card-border)] bg-[var(--color-card)] divide-y divide-[var(--color-card-border)] overflow-hidden">
             {filteredGrades.map((grade) => {
               const isChecked = selectedIds.includes(grade._id);
-              const subjectCount = getSubjectCount(grade._id);
 
               return (
                 <div
@@ -407,23 +348,8 @@ const GradesManagement: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => openView(grade)}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-muted)] hover:text-[var(--color-text)] px-2 py-1 rounded-lg hover:bg-[var(--row-bg)] transition-colors"
-                    >
-                      <span className="hidden xs:inline sm:inline">
-                        {subjectCount}{" "}
-                        {subjectCount === 1 ? "subject" : "subjects"}
-                      </span>
-                      <span className="text-[var(--color-text)] inline-flex items-center gap-0.5">
-                        <span>Subjects</span>
-                        <ChevronRight size={13} />
-                      </span>
-                    </button>
-
                     {isAdmin ? (
-                      <div className="flex items-center gap-0.5 border-l border-[var(--color-card-border)] pl-2">
+                      <div className="flex items-center gap-0.5 pl-2">
                         <button
                           type="button"
                           onClick={() =>
@@ -621,79 +547,6 @@ const GradesManagement: React.FC = () => {
                   : `Yes, delete (${selectedIds.length})`}
               </span>
             </button>
-          </div>
-        </div>
-      </Modal>
-
-      {/* VIEW SUBJECTS */}
-      <Modal
-        title={`Subjects — ${selectedGrade?.title || ""}`}
-        isOpen={isViewOpen}
-        onClose={() => setIsViewOpen(false)}
-      >
-        <div className="space-y-4">
-          <div className="relative">
-            <Search
-              size={15}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-muted)] pointer-events-none"
-            />
-            <input
-              type="text"
-              placeholder="Search subjects…"
-              aria-label="Search subjects in level"
-              value={subjectSearch}
-              onChange={(e) => setSubjectSearch(e.target.value)}
-              className="form-input w-full !pl-9 text-sm"
-            />
-          </div>
-
-          <div className="max-h-96 overflow-y-auto rounded-2xl border border-[var(--color-card-border)] bg-[var(--row-bg)] divide-y divide-[var(--color-card-border)]">
-            {filteredSubjects.length === 0 ? (
-              <div className="py-10 px-4">
-                <EmptyState
-                  title="No subjects found"
-                  text="No subjects match this level or search query."
-                />
-              </div>
-            ) : (
-              filteredSubjects.map((subject) => {
-                const teachersLabel = subject.teachers?.length
-                  ? subject.teachers
-                      .map((t) => `${t.firstName} ${t.lastName}`.trim())
-                      .join(", ")
-                  : "Unassigned";
-
-                return (
-                  <div key={subject._id} className="p-4 space-y-2">
-                    <div className="flex items-start justify-between gap-2">
-                      <h4 className="font-semibold text-sm text-[var(--color-text)]">
-                        {subject.name}
-                      </h4>
-                      {subject.code && (
-                        <span className="text-[11px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-[var(--color-card)] border border-[var(--color-card-border)] text-[var(--color-muted)] shrink-0">
-                          {subject.code}
-                        </span>
-                      )}
-                    </div>
-
-                    {subject.description && (
-                      <p className="text-xs text-[var(--color-muted)] leading-relaxed">
-                        {subject.description}
-                      </p>
-                    )}
-
-                    <div className="flex items-center gap-2 text-xs text-[var(--color-muted)] pt-0.5">
-                      {subject.teachers?.length ? (
-                        <Avatar name={teachersLabel} size={20} />
-                      ) : (
-                        <User size={13} />
-                      )}
-                      <span className="truncate">{teachersLabel}</span>
-                    </div>
-                  </div>
-                );
-              })
-            )}
           </div>
         </div>
       </Modal>

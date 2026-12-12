@@ -1,11 +1,8 @@
-import { getCookie } from "../../../utils/cookies";
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "../../../store/index";
 import { fetchUserById } from "../../../store/features/users/users.slice";
-import axios from "axios";
-import { BASE_URL } from "../../../lib/baseUrl";
 import Loader from "../../../components/common/Loader";
 import { format } from "date-fns";
 import {
@@ -19,8 +16,6 @@ import {
   MoreHorizontal,
   CheckSquare,
 } from "lucide-react";
-
-const GRADES_API = `${BASE_URL}/api/grades/grades`;
 
 interface Subject {
   _id: string;
@@ -94,8 +89,6 @@ const UserDetailsPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [subjects, setSubjects] = useState<Subject[]>([]);
 
-  const token = getCookie("token");
-
   useEffect(() => {
     const loadUser = async () => {
       if (!id || !userType) {
@@ -123,35 +116,11 @@ const UserDetailsPage: React.FC = () => {
   }, [id, userType, dispatch]);
 
   useEffect(() => {
-    if (!user || !token || subjects.length > 0) return;
-
-    const gradeIds: string[] = [];
-    if (user.userType === "teacher" && user.gradeIds?.length)
-      gradeIds.push(...user.gradeIds);
-    if (user.userType === "student" && user.gradeId)
-      gradeIds.push(user.gradeId);
-
-    if (gradeIds.length === 0) return;
-
-    const fetchedIds = new Set<string>();
-    gradeIds.forEach(async (gradeId) => {
-      if (!gradeId) return;
-      try {
-        const res = await axios.get(`${GRADES_API}/subjects/${gradeId}`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        const newSubs: Subject[] = res.data.data || [];
-        const unique = newSubs.filter((s) => {
-          if (fetchedIds.has(s._id)) return false;
-          fetchedIds.add(s._id);
-          return true;
-        });
-        setSubjects((prev) => [...prev, ...unique]);
-      } catch (err) {
-        console.error("Failed to fetch subjects");
-      }
-    });
-  }, [user, token, subjects.length]);
+    if (!user) return;
+    if (Array.isArray(user.subjects) && user.subjects.length > 0) {
+      setSubjects(user.subjects.filter((s: any) => s && typeof s === "object" && s._id));
+    }
+  }, [user]);
 
   if (loading)
     return (

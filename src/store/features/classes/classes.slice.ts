@@ -259,7 +259,7 @@ export const createClass = createAsyncThunk<
             });
             return response.data.data as ClassModel;
         } catch (err: any) {
-            const msg = err.response?.data?.message || 'Failed to create class';
+            const msg = err.response?.data?.message || err.response?.data?.error || 'Failed to create class';
             log('ERR', 'Create class failed', { error: msg, status: err.response?.status });
             return rejectWithValue(msg);
         }
@@ -287,7 +287,7 @@ export const updateClass = createAsyncThunk<
             });
             return response.data.data as ClassModel;
         } catch (err: any) {
-            const msg = err.response?.data?.message || 'Failed to update class';
+            const msg = err.response?.data?.message || err.response?.data?.error || 'Failed to update class';
             log('ERR', 'Update failed', { id, error: msg, status: err.response?.status });
             return rejectWithValue(msg);
         }
@@ -310,7 +310,7 @@ export const deleteClass = createAsyncThunk<
             log('RES', 'Class deleted', { id });
             return id;
         } catch (err: any) {
-            const msg = err.response?.data?.message || 'Failed to delete class';
+            const msg = err.response?.data?.message || err.response?.data?.error || 'Failed to delete class';
             log('ERR', 'Delete failed', { id, error: msg, status: err.response?.status });
             return rejectWithValue(msg);
         }

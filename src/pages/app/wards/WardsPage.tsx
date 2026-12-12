@@ -45,15 +45,6 @@ const extractId = (val: any): string => {
   return "";
 };
 
-const subjectMatchesGrade = (subj: any, gradeId: string): boolean => {
-  if (!gradeId) return true;
-  if (Array.isArray(subj?.gradeLevel) && subj.gradeLevel.length > 0) {
-    return subj.gradeLevel.map(extractId).includes(String(gradeId));
-  }
-  const singleGrade = extractId(subj?.gradeLevel ?? subj?.gradeId);
-  return !singleGrade || singleGrade === String(gradeId);
-};
-
 export default function WardsPage() {
   const dispatch = useAppDispatch();
   const { items, status, catalogue } = useAppSelector((s) => s.wards);
@@ -111,16 +102,9 @@ export default function WardsPage() {
   const handleEditGradeChange = (nextGradeId: string) => {
     setEditingWard((prev) => {
       if (!prev) return prev;
-      const validSubjectsForGrade = prev.subjectIds.filter((subId) => {
-        const subjObj = (catalogue?.subjects ?? []).find(
-          (s: any) => String(s._id) === String(subId),
-        );
-        return !subjObj || subjectMatchesGrade(subjObj, nextGradeId);
-      });
       return {
         ...prev,
         gradeId: nextGradeId,
-        subjectIds: validSubjectsForGrade,
       };
     });
   };
@@ -178,9 +162,7 @@ export default function WardsPage() {
     }
   };
 
-  const availableSubjectsForEdit = (catalogue?.subjects ?? []).filter(
-    (s: any) => subjectMatchesGrade(s, editingWard?.gradeId || ""),
-  );
+  const availableSubjectsForEdit = catalogue?.subjects ?? [];
 
   return (
     <div className="page">
@@ -410,7 +392,7 @@ export default function WardsPage() {
                 <div className="grid gap-2 sm:grid-cols-2 max-h-48 overflow-y-auto pr-1">
                   {availableSubjectsForEdit.length === 0 ? (
                     <p className="text-xs text-[var(--color-muted)] col-span-2 py-2">
-                      No subjects available for the selected grade.
+                      No subjects available yet.
                     </p>
                   ) : (
                     availableSubjectsForEdit.map((s: any) => {

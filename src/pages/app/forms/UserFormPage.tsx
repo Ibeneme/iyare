@@ -6,7 +6,7 @@ import { ChevronDown, Search, Check } from "lucide-react";
 import { useAppDispatch, useAppSelector } from "../../../store";
 import { createUser, updateUser, fetchUserById, fetchAllUsersByType } from "../../../store/features/users/users.slice";
 import { addAdmin } from "../../../store/features/auth/auth.slice";
-import { fetchGrades, fetchSubjectsByGrade } from "../../../store/features/grades/grades.slice";
+import { fetchSubjects } from "../../../store/features/subjects/subjects.slice";
 import { FormShell, Avatar } from "../../../components/ui";
 import { buildPath, PATHS } from "../../../routes/paths";
 
@@ -175,7 +175,6 @@ export default function UserFormPage() {
   const nav = useNavigate();
   const dispatch = useAppDispatch();
   const back = buildPath(PATHS.users, { userType: kind, filter: "all" });
-  const grades = useAppSelector((s) => (s as any).grades.grades) as Array<{ _id: string; title: string }>;
   const rawParents = useAppSelector((s) => (s.users as any).allUsers?.parent ?? []) as ParentOption[];
   const parents = useMemo(
     () =>
@@ -188,12 +187,17 @@ export default function UserFormPage() {
     [rawParents]
   );
   const [subjects, setSubjects] = useState<Array<{ _id: string; name: string }>>([]);
-  const [f, setF] = useState({ firstName: "", lastName: "", email: "", phoneNumber: "", password: "", parentId: "", gradeIds: [] as string[], subjectIds: [] as string[], username: "" });
+  const [f, setF] = useState({ firstName: "", lastName: "", email: "", phoneNumber: "", password: "", parentId: "", subjectIds: [] as string[], username: "" });
   const [usernameStatus, setUsernameStatus] = useState<UsernameStatus>("empty");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (kind === "teacher") dispatch(fetchGrades());
+    if (kind === "teacher") {
+      dispatch(fetchSubjects()).then((r: any) => {
+        const list = Array.isArray(r.payload) ? r.payload : [];
+        setSubjects(list.map((s: any) => ({ _id: s._id, name: s.name || s.code || "Subject" })));
+      });
+    }
     if (kind === "student") dispatch(fetchAllUsersByType("parent"));
     if (editing) {
       dispatch(fetchUserById({ id: id!, userType: kind })).then((r: any) => {
@@ -207,7 +211,6 @@ export default function UserFormPage() {
             email: u.email || "",
             phoneNumber: u.phoneNumber || "",
             parentId: u.parentId || "",
-            gradeIds: (u.gradeIds || []).map(String),
             subjectIds: (u.subjectIds || []).map(String),
           }));
         }
@@ -215,29 +218,19 @@ export default function UserFormPage() {
     }
   }, [dispatch, kind, id, editing]);
 
-  useEffect(() => {
-    if (kind !== "teacher") return;
-    Promise.all(f.gradeIds.map((g) => dispatch(fetchSubjectsByGrade(g)).then((r: any) => r.payload || []))).then((lists) => {
-      const m = new Map<string, any>();
-      lists.flat().forEach((s: any) => m.set(s._id, s));
-      setSubjects([...m.values()]);
-    });
-  }, [dispatch, kind, f.gradeIds.join(",")]); // eslint-disable-line
-
-  const toggle = (key: "gradeIds" | "subjectIds", v: string) => setF((x) => ({ ...x, [key]: x[key].includes(v) ? x[key].filter((y) => y !== v) : [...x[key], v] }));
+  const toggle = (v: string) => setF((x) => ({ ...x, subjectIds: x.subjectIds.includes(v) ? x.subjectIds.filter((y) => y !== v) : [...x.subjectIds, v] }));
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (kind === "teacher" && !f.gradeIds.length) return toast.error("Pick at least one class level");
     setBusy(true);
     try {
       if (editing) {
-        await dispatch(updateUser({ id: id!, userType: kind, updateData: { firstName: f.firstName, lastName: f.lastName, phoneNumber: f.phoneNumber, ...(kind === "teacher" && { gradeIds: f.gradeIds, subjectIds: f.subjectIds }) } })).unwrap();
+        await dispatch(updateUser({ id: id!, userType: kind, updateData: { firstName: f.firstName, lastName: f.lastName, phoneNumber: f.phoneNumber, ...(kind === "teacher" && { subjectIds: f.subjectIds }) } })).unwrap();
       } else if (kind === "admin") {
         const r: any = await dispatch(addAdmin({ email: f.email, password: f.password, role: "admin", firstName: f.firstName, lastName: f.lastName, ...(f.username && { username: f.username }) })).unwrap();
         if (r?.success === false) throw new Error(r.message);
       } else {
-        const r: any = await dispatch(createUser({ firstName: f.firstName, lastName: f.lastName, email: f.email, phoneNumber: f.phoneNumber, userType: kind, ...(f.username && { username: f.username }), ...(kind === "student" && f.parentId && { parentId: f.parentId }), ...(kind === "teacher" && { gradeIds: f.gradeIds, subjectIds: f.subjectIds }) })).unwrap();
+        const r: any = await dispatch(createUser({ firstName: f.firstName, lastName: f.lastName, email: f.email, phoneNumber: f.phoneNumber, userType: kind, ...(f.username && { username: f.username }), ...(kind === "student" && f.parentId && { parentId: f.parentId }), ...(kind === "teacher" && { subjectIds: f.subjectIds }) })).unwrap();
         if (r?.success === false) throw new Error(r.message);
       }
       toast.success(editing ? "Saved" : `${LABEL[kind]} added`);
@@ -270,13 +263,9 @@ export default function UserFormPage() {
             />
           </div>
         )}
-        {kind === "teacher" && (
-          <>
-            <fieldset className="md:col-span-2"><legend className="form-label">Class levels</legend>
-              <div className="grid gap-2 sm:grid-cols-3">{grades.map((g) => <label key={g._id} className="flex items-center gap-3 rounded-2xl bg-[var(--row-bg)] px-4 py-2.5 cursor-pointer"><input type="checkbox" checked={f.gradeIds.includes(g._id)} onChange={() => toggle("gradeIds", g._id)} />{g.title}</label>)}</div></fieldset>
-            {subjects.length > 0 && <fieldset className="md:col-span-2"><legend className="form-label">Subjects</legend>
-              <div className="grid gap-2 sm:grid-cols-3">{subjects.map((s) => <label key={s._id} className="flex items-center gap-3 rounded-2xl bg-[var(--row-bg)] px-4 py-2.5 cursor-pointer"><input type="checkbox" checked={f.subjectIds.includes(s._id)} onChange={() => toggle("subjectIds", s._id)} />{s.name}</label>)}</div></fieldset>}
-          </>
+        {kind === "teacher" && subjects.length > 0 && (
+          <fieldset className="md:col-span-2"><legend className="form-label">Subjects (optional)</legend>
+            <div className="grid gap-2 sm:grid-cols-3">{subjects.map((s) => <label key={s._id} className="flex items-center gap-3 rounded-2xl bg-[var(--row-bg)] px-4 py-2.5 cursor-pointer"><input type="checkbox" checked={f.subjectIds.includes(s._id)} onChange={() => toggle(s._id)} />{s.name}</label>)}</div></fieldset>
         )}
         <div className="md:col-span-2 flex justify-end gap-3"><button type="button" className="btn btn-secondary" onClick={() => nav(back)}>Cancel</button><button className="btn btn-primary" disabled={busy || (!editing && !usernameSubmittable(usernameStatus))}>{busy ? "Saving…" : editing ? "Save changes" : `Add ${LABEL[kind]}`}</button></div>
       </form>

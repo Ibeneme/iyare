@@ -52,7 +52,6 @@ import {
   Subject,
   StudentDetail,
   ClassRecording,
-  GradeSummary,
 } from "../../../store/features/subjects/subjects.slice";
 import {
   fetchClasses,
@@ -68,6 +67,7 @@ import {
 import { fetchAllUsersByType } from "../../../store/features/users/users.slice";
 import { useParams, useNavigate } from "react-router-dom";
 import { getUserType } from "../../../utils/userType";
+import { getCookie } from "../../../utils/cookies";
 import {
   PageHeader,
   Panel,
@@ -239,6 +239,39 @@ const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 const getCurrentUserIdentity = (): CurrentUserIdentity => {
   try {
+    const cookieUserRaw = getCookie("user");
+    if (cookieUserRaw) {
+      const parsed = JSON.parse(cookieUserRaw);
+      const u = parsed?.user || parsed?.data || parsed;
+      if (u && typeof u === "object") {
+        const id = u._id || u.id || u.userId || getCookie("userId") || undefined;
+        const email =
+          typeof u.email === "string"
+            ? u.email.trim().toLowerCase()
+            : getCookie("userEmail")?.trim().toLowerCase() || undefined;
+        if (id || email) return { id, email };
+      }
+    }
+    const cookieId = getCookie("userId") || undefined;
+    const cookieEmail = getCookie("userEmail")?.trim().toLowerCase() || undefined;
+    if (cookieId || cookieEmail) {
+      return { id: cookieId, email: cookieEmail };
+    }
+    const token = getCookie("token");
+    if (token && token.includes(".")) {
+      const payload = JSON.parse(
+        atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")),
+      );
+      if (payload?.id) {
+        return {
+          id: String(payload.id),
+          email:
+            typeof payload.email === "string"
+              ? payload.email.trim().toLowerCase()
+              : undefined,
+        };
+      }
+    }
     for (const key of ["user", "currentUser", "authUser", "profile"]) {
       const raw = localStorage.getItem(key) || sessionStorage.getItem(key);
       if (!raw) continue;
@@ -255,7 +288,7 @@ const getCurrentUserIdentity = (): CurrentUserIdentity => {
       }
     }
   } catch {
-    // ignore storage parse errors
+    // ignore storage/cookie parse errors
   }
   return {};
 };
@@ -528,22 +561,6 @@ const extractUsersFromThunkResult = (res: unknown): PersonSummary[] => {
     if (Array.isArray(obj.data)) return obj.data as PersonSummary[];
   }
   return [];
-};
-
-const extractGradeTitle = (subj: Subject | null): string => {
-  if (!subj) return "—";
-  if (Array.isArray(subj.gradeLevel) && subj.gradeLevel.length > 0) {
-    const first = subj.gradeLevel[0] as GradeSummary;
-    if (first?.title?.trim()) return first.title.trim();
-  }
-  if (Array.isArray(subj.grades) && subj.grades.length > 0) {
-    const first = subj.grades[0];
-    if (first?.title?.trim()) return first.title.trim();
-  }
-  if (typeof subj.gradeLevelTitle === "string" && subj.gradeLevelTitle.trim()) {
-    return subj.gradeLevelTitle.trim();
-  }
-  return "—";
 };
 
 const hasClassStudents = (
@@ -1134,7 +1151,6 @@ export default function SubjectDetails() {
     }
   };
 
-  const gradeTitle = extractGradeTitle(subject);
   const isActive = Boolean(subject?.isActive);
   const anyError = subjectError || classesError || resourcesError;
   const anyLoading = subjectLoading || classesLoading || resourcesLoading;
@@ -1731,9 +1747,7 @@ export default function SubjectDetails() {
 
       {subject && !subjectError && (
         <PageHeader
-          eyebrow={
-            subject.code ? `${gradeTitle} · ${subject.code}` : gradeTitle
-          }
+          eyebrow={subject.code || "Subject"}
           title={subjectDisplayName}
           highlight={subjectDisplayName}
           subtitle={subject.description || roleInfo.subtitle}
@@ -1825,12 +1839,6 @@ export default function SubjectDetails() {
               <Panel title="Subject overview">
                 <div className="divide-y divide-[var(--color-card-border)] text-sm">
                   <div className="py-2.5 first:pt-0 flex items-center justify-between gap-2">
-                    <span className="text-[var(--color-muted)]">Grade</span>
-                    <span className="font-medium text-[var(--color-text)]">
-                      {gradeTitle}
-                    </span>
-                  </div>
-                  <div className="py-2.5 flex items-center justify-between gap-2">
                     <span className="text-[var(--color-muted)]">Code</span>
                     <span className="font-medium text-[var(--color-text)]">
                       {subject?.code || "—"}
@@ -2071,7 +2079,7 @@ export default function SubjectDetails() {
                     <GraduationCap size={14} /> Grade
                   </span>
                   <span className="font-medium text-[var(--color-text)]">
-                    {selectedStudentDetail.gradeTitle || gradeTitle || "—"}
+                    {selectedStudentDetail.gradeTitle || "—"}
                   </span>
                 </div>
 

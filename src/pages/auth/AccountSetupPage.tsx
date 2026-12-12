@@ -84,9 +84,7 @@ const UserSetup: React.FC = () => {
 
   // ───── Data ─────
   const [grades, setGrades] = useState<Grade[]>([]);
-  const [subjectsByGrade, setSubjectsByGrade] = useState<
-    Record<string, Subject[]>
-  >({});
+  const [allSubjects, setAllSubjects] = useState<Subject[]>([]);
   const [loadingGrades, setLoadingGrades] = useState(true);
   const [loadingSubjects, setLoadingSubjects] = useState(false);
 
@@ -171,23 +169,23 @@ const UserSetup: React.FC = () => {
     fetchGrades();
   }, [token]);
 
-  /* ───── Fetch Subjects for Grade ───── */
-  const fetchSubjectsForGrade = async (gradeId: string) => {
-    if (subjectsByGrade[gradeId] || !token) return;
-
-    try {
-      setLoadingSubjects(true);
-      const config = { headers: { Authorization: `Bearer ${token}` } };
-      const res = await axios.get(`${GRADES_API}/subjects/${gradeId}`, config);
-      const subjects = res.data.data || [];
-      setSubjectsByGrade((prev) => ({ ...prev, [gradeId]: subjects }));
-      console.log(`Subjects for Grade ${gradeId}:`, subjects);
-    } catch (err) {
-      console.error(`Failed to fetch subjects for grade ${gradeId}:`, err);
-    } finally {
-      setLoadingSubjects(false);
-    }
-  };
+  /* ───── Fetch All Active Subjects (independent of grade) ───── */
+  useEffect(() => {
+    if (!token) return;
+    const fetchAllSubjects = async () => {
+      try {
+        setLoadingSubjects(true);
+        const config = { headers: { Authorization: `Bearer ${token}` } };
+        const res = await axios.get(`${BASE_URL}/api/wards/catalogue`, config);
+        setAllSubjects(res.data?.data?.subjects || []);
+      } catch (err) {
+        console.error("Failed to fetch subjects:", err);
+      } finally {
+        setLoadingSubjects(false);
+      }
+    };
+    fetchAllSubjects();
+  }, [token]);
 
   // ───── Safe children ─────
   const children = user?.children ?? [];
@@ -222,17 +220,8 @@ const UserSetup: React.FC = () => {
     ? `custom:${studentCustomClass.trim()}`
     : studentClass;
 
-  // ───── Current Grade Subjects ─────
-  const currentGradeId = currentSetup?.class || studentClass;
-  const currentSubjects = currentGradeId
-    ? subjectsByGrade[currentGradeId] || []
-    : [];
-
-  useEffect(() => {
-    if (currentGradeId && !isStudentCustom && token) {
-      fetchSubjectsForGrade(currentGradeId);
-    }
-  }, [currentGradeId, isStudentCustom, token]);
+  // ───── All Active Subjects (independent of grade) ─────
+  const currentSubjects = allSubjects;
 
   // ───── Filtered Subjects ─────
   const filteredSubjects = useMemo(() => {
